@@ -1,0 +1,26 @@
+python leduc_gui.py --players 3 --stacks 40,80,150 --nickname Dominik --bots heuristic,heuristic
+
+
+
+
+
+2 players dealt in:
+both preflop and postflop:
+- our hand rank - "J", "Q", "K" - do not encode as number, this is strictly class
+- what is pot size
+- what is our stack size
+- what is our opponent stack size
+- what is the size of the bet we are facing right now relative to pot? So can be values like 0.0 if not facing a bet (we can check instead of call), 0.2 when 20% pot etc
+- is the bet we are facing right now, first raise this street, 2-bet, 3-bet or 4-bet plus? Encode as categories, not nubmers. Also if we are NOT facing a bet then thats anohter class too right.
+- what is our position? Are we first or last to act in the game?
+- SPR - so we take smallest stack of players and divide it by what is the pot currently
+- last agreesor, if pot is just antes its null class. If its us then "hero", if oponent then "oponent", class with 3 classes
+
+preflop:
+- nothing preflop specific needed i guess
+
+postflop:
+- community card - "J", "Q", "K" - do not encode as number, this is strictly class
+- do we have the nuts "pair" boolean
+- who closed the action preflop? Class, for either us or our opponent (the one who made last call or check right), class with 2 options
+- how big was the pot preflop?
