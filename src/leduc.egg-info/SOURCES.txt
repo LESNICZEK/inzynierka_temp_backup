@@ -1,0 +1,11 @@
+pyproject.toml
+src/leduc/__init__.py
+src/leduc/__main__.py
+src/leduc/cli.py
+src/leduc/paths.py
+src/leduc.egg-info/PKG-INFO
+src/leduc.egg-info/SOURCES.txt
+src/leduc.egg-info/dependency_links.txt
+src/leduc.egg-info/requires.txt
+src/leduc.egg-info/top_level.txt
+tests/test_smoke.py

@@ -1,0 +1,23 @@
+Install the package and test tools in the local environment.
+.venv/bin/python -m pip install -e '.[test]'
+
+Run the complete test suite without opening windows.
+QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q
+
+Play heads-up against a heuristic opponent.
+.venv/bin/python -m leduc gui --players 2 --nickname Dominik --bots heuristic --bot-names Kuba
+
+Play three-handed with two heuristic opponents.
+.venv/bin/python -m leduc gui --players 3 --stacks 100,80,60 --bots heuristic,heuristic --bot-names Kuba,Alice
+
+Run a reproducible two-player fair-rotation simulation.
+.venv/bin/python -m leduc simulate --spots 100 --players 2 --bots heuristic,heuristic --names A,B --threads 10 --seed 42
+
+Train a fresh Dominik tree artifact (quick search shown).
+.venv/bin/python -m leduc train-tree --name Dominik --log games.jsonl --quick
+
+Train immutable population, Dominik, and heuristic range foundations.
+.venv/bin/python -m leduc train-foundation --log games.jsonl
+
+Show the command dispatcher and all options.
+.venv/bin/python -m leduc --help

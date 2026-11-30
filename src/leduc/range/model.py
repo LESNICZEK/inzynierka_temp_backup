@@ -1,0 +1,155 @@
+import math
+from collections import defaultdict
+
+from .. import model_spec as spec
+from ..game import DECK
+from .contexts import context_keys
+
+SIZE_OUTCOMES = [spec.size_outcome(ratio, all_in)
+                 for ratio in [0.1, 0.3, 0.5, 0.8, 1.2] for all_in in [False, True]]
+
+
+def normalize(weights, allowed=None):
+    allowed = set(allowed or weights)
+    result = {key: max(0.0, value) for key, value in weights.items() if key in allowed}
+    total = sum(result.values())
+    if not result or total <= 0:
+        if not allowed:
+            raise ValueError("No legal outcomes")
+        return {key: 1 / len(allowed) for key in allowed}
+    return {key: value / total for key, value in result.items()}
+
+
+class CountModel:
+    def __init__(self, data=None):
+        self.counts = data or {}
+
+    def add(self, context, rank, action, size=None, weight=1.0):
+        for level, key in enumerate(context_keys(context)):
+            self._add(self.counts, level, key, rank, action, weight)
+            if action in ("bet", "raise") and size:
+                self._add(self.counts, level, key, rank, action + "|" + size, weight)
+
+    def _add(self, counts, level, key, rank, outcome, weight):
+        level_counts = counts.setdefault(str(level), {})
+        key_counts = level_counts.setdefault(repr(key), {})
+        rank_counts = key_counts.setdefault(rank, {})
+        rank_counts[outcome] = rank_counts.get(outcome, 0.0) + weight
+
+    def _prior(self, outcomes):
+        return {outcome: 1 / len(outcomes) for outcome in outcomes}
+
+    def _distribution(self, context, rank, outcomes, legal=None, aggressive=None):
+        keys = context_keys(context)
+        probabilities = self._prior(outcomes)
+        trace = []
+        for level in range(10, -1, -1):
+            prefix = aggressive + "|" if aggressive else ""
+            counts = self.counts.get(str(level), {}).get(repr(keys[level]), {}).get(rank, {})
+            matching = {outcome[len(prefix):]: count for outcome, count in counts.items()
+                        if outcome.startswith(prefix) and outcome[len(prefix):] in outcomes}
+            total = sum(matching.values())
+            probabilities = {outcome: (matching.get(outcome, 0.0) + spec.RANGE_ALPHA *
+                                       probabilities[outcome]) / (total + spec.RANGE_ALPHA)
+                             for outcome in outcomes}
+            if total:
+                trace.append({"level": level, "support": total})
+        result = normalize(probabilities, legal)
+        return (result, trace) if legal is not None else result
+
+    def action_distribution(self, rank, context, legal=None, trace=False):
+        legal = legal or spec.RANGE_ACTIONS
+        result = self._distribution(context, rank, spec.RANGE_ACTIONS, legal)
+        return result if trace else result[0]
+
+    def size_distribution(self, rank, context, action, legal=None, trace=False):
+        result = self._distribution(context, rank, SIZE_OUTCOMES,
+                                    legal or SIZE_OUTCOMES, aggressive=action)
+        return result if trace else result[0]
+
+    def action_probability(self, rank, context, action, legal):
+        return self.action_distribution(rank, context, legal).get(action, 0.0)
+
+    def size_probability(self, rank, context, action, size):
+        return self.size_distribution(rank, context, action).get(size, 0.0)
+
+
+def event_size(event):
+    if event["action"] not in ("bet", "raise"):
+        return None
+    ratio = ((event["to"] - event.get("current_bet_before", 0))
+             / max(1, event["pot_before"]))
+    return spec.size_outcome(ratio, event.get("all_in", False))
+
+
+class RangeInference:
+    def __init__(self, model, observer_card, board=None):
+        self.model = model
+        self.observer_card = observer_card
+        self.board = board
+        self.weights = self._blockers(DECK, board)
+        self.frozen = False
+        self.trace = []
+
+    def _blockers(self, cards, board):
+        blocked = {self.observer_card}
+        if board:
+            blocked.add(board)
+        return normalize({card: 1.0 for card in cards if card not in blocked})
+
+    def reveal_board(self, board):
+        self.board = board
+        self.weights = normalize({card: weight for card, weight in self.weights.items()
+                                  if card != board})
+
+    def update(self, context, action, legal, size=None):
+        if self.frozen:
+            return self.range()
+        before = self.range()
+        for card in list(self.weights):
+            rank = card[0]
+            probability = self.model.action_probability(rank, context, action, legal)
+            if action in ("bet", "raise") and size:
+                probability *= self.model.size_probability(rank, context, action, size)
+            self.weights[card] *= probability
+        self.weights = normalize(self.weights)
+        after = self.range()
+        self.trace.append({"before": before, "after": after, "action": action, "size": size})
+        if action == "fold":
+            self.frozen = True
+        return after
+
+    def reveal_target(self, card):
+        self.weights = normalize({candidate: weight for candidate, weight in self.weights.items()
+                                  if candidate == card})
+
+    def range(self):
+        ranks = {rank: 0.0 for rank in "JQK"}
+        for card, weight in self.weights.items():
+            ranks[card[0]] += weight
+        return normalize(ranks)
+
+    def likelihood(self):
+        return sum(self.weights.values())
+
+
+def hand_candidate_weights(model, observer_card, rows, board=None, shown_card=None):
+    available = [card for card in DECK if card != observer_card and card != board]
+    weights = {card: 1 / len(available) for card in available}
+    for row in rows:
+        for card in list(weights):
+            rank = card[0]
+            context = row["context"]
+            factor = model.action_probability(rank, context, row["action"], row["legal_actions"])
+            size = event_size(row["event"])
+            if size:
+                factor *= model.size_probability(rank, context, row["action"], size)
+            weights[card] *= factor
+    if shown_card:
+        weights = {card: weight for card, weight in weights.items() if card == shown_card}
+    return weights
+
+
+def public_hand_nll(model, observer_card, rows, board=None, shown_card=None):
+    likelihood = sum(hand_candidate_weights(model, observer_card, rows, board, shown_card).values())
+    return -math.log(max(likelihood, 1e-300))

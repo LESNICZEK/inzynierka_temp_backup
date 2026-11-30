@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leduc"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "PyQt6",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "joblib",
+    "threadpoolctl",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-qt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.setuptools.packages.find]
+where = ["src"]
