@@ -1,2 +1,0 @@
-Deep analyze the code that i generated before with some dogshit model. Then use planning mode to ask me questions and shit, so you can write a file named "architecture.md" and "refactor.md" inside DOCUMENTATION/
-

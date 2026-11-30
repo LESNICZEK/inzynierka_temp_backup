@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "explore": {
+      "model": "nvidia/z-ai/glm-5.3-flash#thinking"
+    },
+    "general": {
+      "description": "Runs focused research, tests, program commands, log checks, and multi-step mechanical work. For difficult reasoning, the parent may explicitly override this agent's model with a full-power model.",
+      "model": "nvidia/z-ai/glm-5.3-flash#thinking"
+    }
+  }
+}
