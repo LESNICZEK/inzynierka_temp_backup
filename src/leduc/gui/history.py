@@ -1,16 +1,18 @@
-import json
-
 from PyQt6.QtCore import QTimer
 from PyQt6.QtWidgets import (QHBoxLayout, QLabel, QListWidget, QPushButton,
-                             QTextEdit, QVBoxLayout, QWidget)
+                             QSlider, QSplitter, QTextEdit, QVBoxLayout, QWidget)
+from PyQt6.QtCore import Qt
 
 from ..records import read_jsonl
+from .narration import deal_lines, event_line, record_state, result_lines
+from .table import TableWidget
 
 
 class HistoryWindow(QWidget):
     def __init__(self, log_path, predictor=None):
         super().__init__()
         self.setWindowTitle("Full server history")
+        self.resize(1050, 720)
         self.records, self.issues = read_jsonl(log_path)
         self.records.reverse()
         self.predictor = predictor
@@ -18,43 +20,82 @@ class HistoryWindow(QWidget):
         self.event_index = 0
         self.list = QListWidget()
         for record in self.records:
-            self.list.addItem(record["game_id"])
+            names = " vs ".join(player["name"] for player in record["players"]
+                                if player.get("participated", True))
+            result = ", ".join(record["result"]["winner_names"]) or "No contested winner"
+            self.list.addItem(f"{record['finished_at'][:16]}  {names}\n{result}")
         self.details = QTextEdit()
         self.details.setReadOnly(True)
-        self.previous = QPushButton("Previous")
-        self.next = QPushButton("Next")
+        self.previous = QPushButton("← Action")
+        self.next = QPushButton("Action →")
+        self.previous_hand = QPushButton("← Hand")
+        self.next_hand = QPushButton("Hand →")
         self.play = QPushButton("Autoplay")
         self.add = QPushButton("Add to current predictor")
+        self.position = QLabel()
+        self.slider = QSlider(Qt.Orientation.Horizontal)
         self.previous.clicked.connect(lambda: self.step(-1))
         self.next.clicked.connect(lambda: self.step(1))
+        self.previous_hand.clicked.connect(lambda: self.select_hand(self.index - 1))
+        self.next_hand.clicked.connect(lambda: self.select_hand(self.index + 1))
         self.play.clicked.connect(self.autoplay)
         self.add.clicked.connect(self.add_record)
         self.list.currentRowChanged.connect(self.select)
+        self.slider.valueChanged.connect(self.seek)
         buttons = QHBoxLayout()
-        for button in [self.previous, self.next, self.play, self.add]:
+        for button in [self.previous_hand, self.previous, self.next, self.next_hand,
+                       self.play, self.add]:
             buttons.addWidget(button)
+        right = QWidget()
+        right_layout = QVBoxLayout(right)
+        self.table = TableWidget(3)
+        right_layout.addWidget(self.table, 1)
+        right_layout.addWidget(self.details)
+        right_layout.addWidget(self.position)
+        right_layout.addWidget(self.slider)
+        right_layout.addLayout(buttons)
+        splitter = QSplitter()
+        splitter.addWidget(self.list)
+        splitter.addWidget(right)
+        splitter.setSizes([300, 750])
         layout = QVBoxLayout(self)
-        layout.addWidget(self.list)
-        layout.addWidget(self.details)
-        layout.addLayout(buttons)
+        layout.addWidget(splitter)
         self.timer = QTimer(self)
-        self.timer.timeout.connect(lambda: self.step(1))
+        self.timer.timeout.connect(self.autoplay_step)
         if self.records:
             self.list.setCurrentRow(0)
+        else:
+            self.add.setEnabled(False)
+
+    def select_hand(self, index):
+        if self.records:
+            self.list.setCurrentRow(max(0, min(len(self.records) - 1, index)))
 
     def select(self, index):
+        if index < 0:
+            return
         self.index = index
         self.event_index = 0
+        self.slider.setRange(0, len(self.records[index]["events"]))
         self.show_prefix()
 
     def show_prefix(self):
         if not self.records:
-            self.add.setEnabled(False)
             return
         record = self.records[self.index]
-        prefix = dict(record)
-        prefix["events"] = record["events"][:self.event_index]
-        self.details.setPlainText(json.dumps(prefix, indent=2))
+        state = record_state(record, self.event_index)
+        names = [player["name"] for player in record["players"]]
+        cards = [player.get("hole_cards") for player in record["players"]]
+        self.table.show_state(state, names, cards)
+        lines = deal_lines(record)
+        lines += [event_line(event) for event in record["events"][:self.event_index]]
+        if self.event_index == len(record["events"]):
+            lines += result_lines(record)
+        self.details.setPlainText("\n".join(lines))
+        self.details.verticalScrollBar().setValue(self.details.verticalScrollBar().maximum())
+        self.position.setText(f"Action {self.event_index} / {len(record['events'])}")
+        if self.slider.value() != self.event_index:
+            self.slider.setValue(self.event_index)
         humans = [player for player in record["players"]
                   if player.get("participated", True) and player.get("kind") == "human"]
         self.add.setEnabled(bool(self.predictor and record["player_count"] == 2
@@ -66,11 +107,27 @@ class HistoryWindow(QWidget):
                                           self.event_index + amount))
             self.show_prefix()
 
+    def seek(self, value):
+        if self.records and value != self.event_index:
+            self.event_index = value
+            self.show_prefix()
+
+    def autoplay_step(self):
+        if self.event_index < len(self.records[self.index]["events"]):
+            self.step(1)
+        else:
+            self.timer.stop()
+            self.play.setText("Autoplay")
+
     def autoplay(self):
         if self.timer.isActive():
             self.timer.stop()
+            self.play.setText("Autoplay")
         else:
-            self.timer.start(400)
+            if self.event_index == len(self.records[self.index]["events"]):
+                self.event_index = 0
+            self.timer.start(500)
+            self.play.setText("Pause")
 
     def add_record(self):
         record = self.records[self.index]

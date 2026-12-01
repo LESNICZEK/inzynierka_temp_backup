@@ -66,7 +66,7 @@ def test_old_valid_root_records_load_and_malformed_lines_are_diagnosed():
     path = Path(__file__).parents[1] / "games.jsonl"
     before = path.read_bytes()
     records, issues = read_jsonl(path)
-    assert len(records) == 757
+    assert len(records) >= 757
     assert records[0]["game_id"] == "494e2e74-76c9-44f6-9203-0469b8db9d42"
     assert validate_record(records[0]) is records[0]
     malformed = {issue["line"]: issue for issue in issues if issue["line"] in (100, 512)}

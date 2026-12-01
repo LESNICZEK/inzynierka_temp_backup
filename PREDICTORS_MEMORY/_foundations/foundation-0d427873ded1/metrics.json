@@ -1,0 +1,2190 @@
+{
+  "decisions": {
+    "population_decisions": 868,
+    "Dominik_decisions": 405,
+    "heuristic_decisions": 445,
+    "excluded_tree_decisions": 6
+  },
+  "eligible_hands": 230,
+  "excluded_records": 540,
+  "issues": [
+    {
+      "line": 1,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 2,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 3,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 4,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 5,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 6,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 7,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 8,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 9,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 10,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 11,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 12,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 13,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 14,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 15,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 16,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 17,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 18,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 19,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 20,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 21,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 22,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 23,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 24,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 25,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 26,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 27,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 28,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 29,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 30,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 31,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 32,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 33,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 34,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 35,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 36,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 37,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 59,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 60,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 61,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 62,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 63,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 64,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 65,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 66,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 67,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 68,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 69,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 70,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 71,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 72,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 73,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 74,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 75,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 76,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 77,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 78,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 79,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 80,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 81,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 82,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 83,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 84,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 85,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 86,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 87,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 88,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 89,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 90,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 91,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 92,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 93,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 94,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 95,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 96,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 97,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 98,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 99,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 100,
+      "reason": "Extra data: line 1 column 3410 (char 3409)"
+    },
+    {
+      "line": 101,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 102,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 103,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 104,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 105,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 106,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 107,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 108,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 109,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 110,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 111,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 112,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 113,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 114,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 115,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 116,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 122,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 123,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 124,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 125,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 126,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 127,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 128,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 129,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 130,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 131,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 132,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 133,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 134,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 135,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 136,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 137,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 138,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 139,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 140,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 141,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 142,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 143,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 144,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 145,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 146,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 147,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 148,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 149,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 150,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 151,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 152,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 153,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 154,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 155,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 156,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 157,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 158,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 159,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 160,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 161,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 162,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 163,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 164,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 165,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 166,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 167,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 168,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 169,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 170,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 171,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 172,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 173,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 174,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 175,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 176,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 177,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 178,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 179,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 180,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 181,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 182,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 183,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 184,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 185,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 186,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 187,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 189,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 190,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 191,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 192,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 193,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 194,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 195,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 196,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 197,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 198,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 199,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 200,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 201,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 202,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 203,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 204,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 205,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 206,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 207,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 208,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 209,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 210,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 211,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 212,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 221,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 222,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 223,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 224,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 225,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 226,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 227,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 228,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 229,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 230,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 231,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 232,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 233,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 234,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 235,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 236,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 237,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 238,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 239,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 240,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 241,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 242,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 243,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 244,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 245,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 246,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 247,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 248,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 249,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 250,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 251,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 252,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 253,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 254,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 255,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 256,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 257,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 258,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 259,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 260,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 261,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 262,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 263,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 264,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 265,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 266,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 267,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 268,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 269,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 270,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 271,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 272,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 273,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 274,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 275,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 276,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 277,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 278,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 279,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 280,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 281,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 282,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 283,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 284,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 285,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 286,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 287,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 288,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 289,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 290,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 291,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 292,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 293,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 294,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 295,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 296,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 297,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 298,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 299,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 300,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 301,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 302,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 303,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 304,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 305,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 306,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 307,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 308,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 309,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 310,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 311,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 312,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 315,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 316,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 317,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 318,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 319,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 320,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 321,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 322,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 323,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 324,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 325,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 326,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 327,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 328,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 329,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 330,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 331,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 332,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 333,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 334,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 335,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 336,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 337,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 338,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 339,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 340,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 341,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 342,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 343,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 344,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 345,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 346,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 347,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 348,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 349,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 350,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 351,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 352,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 353,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 354,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 355,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 356,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 357,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 358,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 359,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 360,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 361,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 362,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 363,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 364,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 365,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 366,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 367,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 368,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 369,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 370,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 371,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 372,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 373,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 374,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 375,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 376,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 377,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 378,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 379,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 380,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 381,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 382,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 383,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 384,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 385,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 386,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 387,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 388,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 389,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 390,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 391,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 392,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 393,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 394,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 395,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 396,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 397,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 398,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 399,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 400,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 401,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 402,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 403,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 404,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 405,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 406,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 407,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 408,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 409,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 410,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 411,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 412,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 413,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 414,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 415,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 416,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 417,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 418,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 419,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 420,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 421,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 422,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 423,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 424,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 425,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 426,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 427,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 428,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 429,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 430,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 431,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 432,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 433,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 434,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 435,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 436,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 456,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 457,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 458,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 459,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 460,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 461,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 462,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 463,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 464,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 465,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 466,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 467,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 468,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 469,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 470,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 471,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 472,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 473,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 474,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 475,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 476,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 477,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 478,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 479,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 480,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 481,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 482,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 483,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 484,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 485,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 486,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 512,
+      "reason": "Extra data: line 1 column 1773 (char 1772)"
+    },
+    {
+      "line": 552,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 553,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 554,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 555,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 556,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 557,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 558,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 559,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 560,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 561,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 562,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 563,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 564,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 565,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 566,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 567,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 568,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 569,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 570,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 571,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 572,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 573,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 574,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 575,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 576,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 577,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 578,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 579,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 580,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 581,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 582,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 583,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 584,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 585,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 586,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 587,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 588,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 589,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 590,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 591,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 592,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 593,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 594,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 595,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 651,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 652,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 653,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 654,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 655,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 656,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 657,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 658,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 659,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 660,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 661,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 662,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 663,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 664,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 665,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 666,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 667,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 668,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 669,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 670,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 671,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 672,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 673,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 674,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 675,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 676,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 677,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 678,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 679,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 680,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 681,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 682,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 683,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 684,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 685,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 686,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 687,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 688,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 689,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 690,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 691,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 692,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 693,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 694,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 695,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 696,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 697,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 698,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 699,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 700,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 701,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 702,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 703,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 704,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 705,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 706,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 707,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 708,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 709,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 710,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 711,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 712,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 762,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 763,
+      "reason": "Wrong initial player count"
+    },
+    {
+      "line": 764,
+      "reason": "Wrong initial player count"
+    }
+  ],
+  "normalization_checked": true,
+  "public_evaluation": {
+    "population": {
+      "full_hand_nll": 716.004356288554,
+      "nll_per_hand": 1.577102106362454,
+      "evaluation_label": "in-sample diagnostic"
+    },
+    "Dominik": {
+      "full_hand_nll": 295.5710468964341,
+      "nll_per_hand": 1.302075096460062,
+      "evaluation_label": "in-sample diagnostic"
+    },
+    "heuristic": {
+      "full_hand_nll": 314.48472248224067,
+      "nll_per_hand": 1.4360032990056653,
+      "evaluation_label": "in-sample diagnostic"
+    }
+  }
+}

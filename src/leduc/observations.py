@@ -3,7 +3,7 @@ from copy import deepcopy
 
 def public_state(game):
     return {
-        "game_id": game.game_id, "dealer": game.dealer,
+        "game_id": game.game_id, "dealer": game.dealer, "actor": game.actor,
         "street": game.street, "board": game.board, "pot": game.pot,
         "stacks": list(game.stacks), "street_bets": list(game.street_bets),
         "contributions": list(game.contributed), "folded": list(game.folded),

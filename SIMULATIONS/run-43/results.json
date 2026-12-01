@@ -1,0 +1,76 @@
+{
+  "status": "completed",
+  "base_spots": 500,
+  "rotations": 2,
+  "completed_hands": 1000,
+  "failed_hands": 0,
+  "policies": {
+    "Heuristic": {
+      "hands": 1000,
+      "net_chips": -146,
+      "fold_wins": 320,
+      "showdowns": 221,
+      "split_pots": 92,
+      "all_ins": 32,
+      "actions": {
+        "preflop": {
+          "check": 559,
+          "fold": 372,
+          "call": 142,
+          "bet": 272,
+          "raise": 53
+        },
+        "postflop": {
+          "bet": 164,
+          "check": 198,
+          "fold": 87,
+          "call": 47,
+          "raise": 11
+        }
+      },
+      "mean_net_chips": -0.146,
+      "net_chips_95_ci_by_spot": [
+        -0.405,
+        0.127
+      ]
+    },
+    "TreeDominik": {
+      "hands": 1000,
+      "net_chips": 146,
+      "fold_wins": 459,
+      "showdowns": 221,
+      "split_pots": 92,
+      "all_ins": 20,
+      "actions": {
+        "preflop": {
+          "bet": 516,
+          "check": 331,
+          "fold": 167,
+          "call": 107,
+          "raise": 51
+        },
+        "postflop": {
+          "check": 238,
+          "fold": 153,
+          "bet": 138,
+          "call": 15,
+          "raise": 7
+        }
+      },
+      "mean_net_chips": 0.146,
+      "net_chips_95_ci_by_spot": [
+        -0.144,
+        0.395
+      ]
+    }
+  },
+  "paired_comparison": {
+    "policy": "Heuristic",
+    "opponent": "TreeDominik",
+    "mean_net_difference": -0.292,
+    "difference_95_ci_by_spot": [
+      -0.814,
+      0.21
+    ]
+  }
+}

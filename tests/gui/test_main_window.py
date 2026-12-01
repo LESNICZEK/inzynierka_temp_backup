@@ -40,10 +40,13 @@ def test_startup_layout_and_clean_completion(qtbot, tmp_path, players):
     window.show()
     qtbot.wait(20)
     assert window.centralWidget().sizes()[1] > window.centralWidget().sizes()[0]
+    assert not window.range_bars["J"].isVisibleTo(window)
     if players == 3:
-        assert not window.range_bars["J"].isVisibleTo(window)
+        assert "heads-up only" in window.reasons.text()
     finish_hand(qtbot, window)
     assert control.record
+    assert "is dealt in on the button" in window.action_feed.toPlainText()
+    assert "checks" in window.action_feed.toPlainText()
     window.close()
 
 
@@ -54,7 +57,9 @@ def test_duplicate_click_and_short_call_text(qtbot, tmp_path):
     window.decision = {"legal_actions": ["fold", "check_call"], "to_call": 10,
                        "min_raise_to": None, "max_raise_to": None}
     window.update_state({"public": {"pot": 12, "board": None, "dealer": 0,
-                                    "stacks": [1, 20], "street_bets": [0, 10]},
+                                    "stacks": [1, 20], "street_bets": [0, 10],
+                                    "folded": [False, False], "actor": 0,
+                                    "game_id": "test", "events": []},
                          "decision": window.decision})
     assert window.call_button.text() == "Call 1"
     assert not control.submit({"action": "check_call"})

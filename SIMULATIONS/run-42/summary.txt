@@ -1,0 +1,4 @@
+Seed: 42
+Hands: 200
+Heuristic: -56 chips, -0.280/hand
+TreeDominik: 56 chips, 0.280/hand

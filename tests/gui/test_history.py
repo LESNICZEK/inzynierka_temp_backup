@@ -25,7 +25,12 @@ def test_history_and_predictor_views_are_different(qtbot, tmp_path):
     memory = PredictorMemory("one", foundation, root=tmp_path)
     history = HistoryWindow(log, memory)
     qtbot.addWidget(history)
-    assert "Js" in history.details.toPlainText()
+    assert history.table.seats[1].cards.text() == "J♠"
+    assert "Target bets 2." not in history.details.toPlainText()
+    history.next.click()
+    assert "Target bets 2." in history.details.toPlainText()
+    history.next.click()
+    assert "Human folds." in history.details.toPlainText()
     history.add.click()
     predictor = PredictorWindow(memory)
     qtbot.addWidget(predictor)

@@ -1,23 +1,16 @@
 Install the package and test tools in the local environment.
 .venv/bin/python -m pip install -e '.[test]'
-
 Run the complete test suite without opening windows.
 QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q
-
-Play heads-up against a heuristic opponent.
-.venv/bin/python -m leduc gui --players 2 --nickname Dominik --bots heuristic --bot-names Kuba
-
-Play three-handed with two heuristic opponents.
-.venv/bin/python -m leduc gui --players 3 --stacks 100,80,60 --bots heuristic,heuristic --bot-names Kuba,Alice
-
-Run a reproducible two-player fair-rotation simulation.
-.venv/bin/python -m leduc simulate --spots 100 --players 2 --bots heuristic,heuristic --names A,B --threads 10 --seed 42
-
-Train a fresh Dominik tree artifact (quick search shown).
+Train Dominik's heads-up tree with quick search (omit --quick for full).
 .venv/bin/python -m leduc train-tree --name Dominik --log games.jsonl --quick
-
-Train immutable population, Dominik, and heuristic range foundations.
+Train the heuristic tree with full search; output is TREE_MODELS/Heuristic/heads_up.
+.venv/bin/python -m leduc train-tree --name 'Bot 2 (Heuristic)' --kind heuristic --log games.jsonl --output TREE_MODELS/Heuristic/heads_up
+Train immutable population, Dominik, and heuristic foundations; note the printed path.
 .venv/bin/python -m leduc train-foundation --log games.jsonl
-
-Show the command dispatcher and all options.
-.venv/bin/python -m leduc --help
+Play using a Dominik tree, foundation ranges, and explicit predictor memory.
+.venv/bin/python -m leduc gui --players 2 --nickname Dominik --bots tree:Dominik --bot-names TreeDominik --foundation PREDICTORS_MEMORY/_foundations/foundation-SOURCE_HASH --predictor predictor1
+Run a reproducible two-player fair-rotation simulation (100 spots = 200 hands).
+.venv/bin/python -m leduc simulate --spots 100 --players 2 --bots heuristic,tree:Dominik --names A,TreeDominik --threads 10 --seed 42
+Evaluate approved predictor memory through the CLI using the same foundation path.
+.venv/bin/python -m leduc evaluate-predictor --predictor predictor1 --foundation PREDICTORS_MEMORY/_foundations/foundation-SOURCE_HASH

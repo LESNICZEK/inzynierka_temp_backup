@@ -1,7 +1,10 @@
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import (QHBoxLayout, QLabel, QMainWindow, QPushButton,
-                             QProgressBar, QSpinBox, QSplitter, QTextEdit,
-                             QVBoxLayout, QWidget)
+from PyQt6.QtWidgets import (QGridLayout, QHBoxLayout, QLabel, QMainWindow,
+                             QPushButton, QProgressBar, QSpinBox, QSplitter,
+                             QTextEdit, QVBoxLayout, QWidget)
+
+from .narration import deal_lines, event_line, result_lines
+from .table import TableWidget
 
 
 class MainWindow(QMainWindow):
@@ -10,8 +13,12 @@ class MainWindow(QMainWindow):
         self.controller = controller
         self.setWindowTitle("Leduc Research")
         self.resize(1000, 650)
-        self.table = QTextEdit()
-        self.table.setReadOnly(True)
+        self.table = TableWidget(len(controller.players))
+        self.action_feed = QTextEdit()
+        self.action_feed.setReadOnly(True)
+        self.action_feed.setMaximumHeight(150)
+        self.current_game_id = None
+        self.event_count = 0
         self.history_button = QPushButton("History")
         self.predictor_button = QPushButton("Predictor memory")
         self.new_button = QPushButton("New hand")
@@ -29,7 +36,8 @@ class MainWindow(QMainWindow):
         left = QWidget()
         left_layout = QVBoxLayout(left)
         left_layout.addLayout(header)
-        left_layout.addWidget(self.table)
+        left_layout.addWidget(self.table, 1)
+        left_layout.addWidget(self.action_feed)
         self.range_bars = {}
         self.range_labels = {}
         range_panel = QVBoxLayout()
@@ -61,15 +69,21 @@ class MainWindow(QMainWindow):
         self.min_button.clicked.connect(lambda: self.raise_input.setValue(self.minimum))
         self.pot_button.clicked.connect(self.pot_raise)
         self.all_in_button.clicked.connect(lambda: self.raise_input.setValue(self.maximum))
-        for button in [self.fold_button, self.call_button, self.raise_button,
-                       self.min_button, self.pot_button, self.all_in_button]:
-            range_panel.addWidget(button)
-        range_panel.addWidget(self.raise_input)
+        controls = QGridLayout()
+        controls.addWidget(self.fold_button, 0, 0)
+        controls.addWidget(self.call_button, 0, 1)
+        controls.addWidget(self.raise_button, 0, 2)
+        controls.addWidget(self.raise_input, 1, 0)
+        controls.addWidget(self.min_button, 1, 1)
+        controls.addWidget(self.pot_button, 1, 2)
+        controls.addWidget(self.all_in_button, 1, 3)
+        range_panel.addLayout(controls)
         range_panel.addWidget(self.restart_button)
         range_panel.addWidget(self.add_button)
         range_panel.addWidget(self.status)
         self.activity = QTextEdit()
         self.activity.setReadOnly(True)
+        self.activity.setMaximumHeight(90)
         range_panel.addWidget(self.activity)
         right = QWidget()
         right.setLayout(range_panel)
@@ -88,12 +102,14 @@ class MainWindow(QMainWindow):
         controller.hand_finished.connect(self.finished)
         controller.failed.connect(self.show_error)
         controller.range_changed.connect(self.update_range)
-        if len(controller.players) == 3:
+        if len(controller.players) == 3 or not controller.foundation:
             for bar in self.range_bars.values():
                 bar.hide()
             for label in self.range_labels.values():
                 label.hide()
-            self.reasons.setText("Range is heads-up only")
+            self.reasons.setText("Range is heads-up only" if len(controller.players) == 3
+                                 else "Range unavailable: train and select a foundation.")
+        self.setStyleSheet("QMainWindow {background: #f3f1eb;} QPushButton {padding: 6px;}")
 
     def submit(self, action):
         self.set_controls(False)
@@ -117,19 +133,31 @@ class MainWindow(QMainWindow):
 
     def update_state(self, state):
         public = state["public"]
-        lines = [f"Pot: {public['pot']}  Board: {public['board'] or '-'}"]
-        for seat, name in enumerate(self.controller.nicknames):
-            marker = "D" if seat == public["dealer"] else " "
-            card = "?"
+        cards = []
+        for seat in range(len(self.controller.nicknames)):
+            card = None
             if seat == 0 and self.controller.game:
                 card = self.controller.game.hole_cards[seat]
             elif self.controller.record and self.controller.record["result"]["reason"] == "showdown":
                 player = self.controller.record["players"][seat]
                 if not player["folded"]:
                     card = player["hole_cards"]
-            lines.append(f"{marker} {name}: {card}  stack={public['stacks'][seat]} "
-                         f"bet={public['street_bets'][seat]}")
-        self.table.setPlainText("\n".join(lines))
+            cards.append(card)
+        self.table.show_state(public, self.controller.nicknames, cards)
+        if public["game_id"] != self.current_game_id:
+            self.current_game_id = public["game_id"]
+            self.event_count = 0
+            self.action_feed.clear()
+            deal_record = {"dealer_button": public["dealer"], "events": [],
+                           "players": [{"seat": seat, "name": name, "participated": True}
+                                       for seat, name in enumerate(self.controller.nicknames)]}
+            for line in deal_lines(deal_record):
+                self.action_feed.append(line)
+        for event in public["events"][self.event_count:]:
+            self.action_feed.append(event_line(event))
+        self.event_count = len(public["events"])
+        self.action_feed.verticalScrollBar().setValue(
+            self.action_feed.verticalScrollBar().maximum())
         self.decision = state.get("decision")
         if self.decision:
             self.minimum = self.decision["min_raise_to"] or 0
@@ -148,18 +176,16 @@ class MainWindow(QMainWindow):
             self.range_labels[rank].setText(f"{rank}: {probability * 100:.1f}%")
             self.range_bars[rank].setValue(round(probability * 1000))
         if self.controller.inference and self.controller.inference.trace:
-            latest = self.controller.inference.trace[-1]
-            changes = latest["after"]
-            rank = max("JQK", key=lambda value: changes[value])
-            self.reasons.setText(f"Latest action leaves {rank} at {changes[rank] * 100:.1f}%.")
+            from ..range.explain import explain_range
+            explanation = explain_range(self.controller.inference)
+            self.reasons.setText("\n".join(explanation["reasons"]))
 
     def finished(self, record):
         self.new_button.setEnabled(True)
         self.add_button.setEnabled(bool(self.controller.predictor and record["player_count"] == 2))
         self.activity.append(f"Hand complete: {record['result']['reason']}")
-        for event in record["events"]:
-            if event.get("type") == "action":
-                self.activity.append(f"{event['player_name']}: {event['action']}")
+        for line in result_lines(record):
+            self.action_feed.append(line)
 
     def open_history(self):
         from .history import HistoryWindow

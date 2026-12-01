@@ -1,0 +1,5 @@
+Strategy: Dominik
+Decisions: 389
+Features: compact (58)
+Evaluation: untouched_test
+Action accuracy: 0.6800

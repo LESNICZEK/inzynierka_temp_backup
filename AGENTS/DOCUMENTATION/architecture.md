@@ -1439,6 +1439,16 @@ It also shows the statistics in section 11.15, current target adaptation stage/w
 
 A user must be able to inspect any stored observer hand and verify that no unrevealed target card is present.
 
+### 12.6 Agreed live-table and replay presentation
+
+The planned visual presentation uses a green poker table with the human seat anchored at the bottom and bot seats across the top. It preserves the existing information boundaries: live seats show only the human card, public cards, and genuine showdown reveals.
+
+A readable live action feed presents chronological actions with street, actor, action, and relevant amount context. It supplements the table and legal controls rather than replacing the underlying public event record.
+
+The full server-history browser provides action-by-action replay through Previous/Next and Autoplay. Because it is explicitly the completed-server view, it shows **all dealt cards**, including folded and uncontested cards, while reconstructing each action state from the selected event prefix. This display privilege never passes server-hidden cards into live inference or predictor memory.
+
+Heads-up range bars display normalized J/Q/K probabilities summing to 100% within display rounding. The bars are hidden when no foundation is loaded; an empty predictor or missing foundation must not produce fabricated equal-probability bars. Three-handed range UI remains unavailable under the existing scope contract.
+
 ---
 
 ## 13. CLI and artifact lifecycle
@@ -1484,10 +1494,13 @@ python -m leduc simulate --spots 100 --players 3 \
 ```bash
 python -m leduc train-tree --name Dominik --log games.jsonl
 python -m leduc train-foundation --log games.jsonl
-python -m leduc evaluate-predictor --predictor predictor1
+python -m leduc evaluate-predictor --predictor predictor1 \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-SOURCE_HASH
 ```
 
 Training writes fresh versioned artifacts atomically. It never trains silently during GUI startup. The cheatsheet exposes only the most useful subset of these commands.
+
+Predictor evaluation remains a CLI workflow. `evaluate-predictor` requires both an explicit predictor ID and foundation path, evaluates only that predictor's explicitly approved observer memory, and does not import hands, retrain a foundation, or become an implicit GUI training action. Public-behavior metrics and showdown-only rank metrics retain the distinct interpretations in section 11.15.
 
 ---
 
