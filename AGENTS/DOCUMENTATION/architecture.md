@@ -359,6 +359,8 @@ Used for personal range memory and live range inference. For heads-up play it co
 
 The observer's own card is legal information and is persisted for future blocker-aware learning. It is not called “public table information”; it is observer-private information.
 
+A spectator view instead represents a non-participating audience member. `observer.role = "spectator"` and `observer.private_card = null`; the observer seat merely identifies the non-target participant for context construction. Spectator inference removes only the public board and genuine showdown cards, never a participant hole-card blocker. One watched hand creates one redacted record for each target, allowing both players to learn from the same public sequence without sharing hidden cards.
+
 ### 5.4 Conversion is one-way and explicit
 
 Only a dedicated redaction function converts a completed server record into an observer record. Predictor memory APIs accept observer records, not arbitrary server dictionaries.
@@ -437,6 +439,7 @@ The hidden style is not written to the public log. It is not a stable nickname o
 - supports initially heads-up games only in this release;
 - rejects a three-player configuration loudly rather than falling back to another model;
 - builds features through the same module used in training;
+- uses `FastModel` for exact tree/encoder inference without reconstructing a pandas prediction frame at each decision; this is an implementation path, not a promised benchmark speedup;
 - always chooses the highest-probability learned action;
 - never samples actions;
 - maps an illegal predicted fold or raise to continue, as the old deterministic imitation did;
@@ -566,6 +569,8 @@ Nicknames and model identities rotate with policies. Cards and stacks stay with 
 - The coordinator orders output by `(spot_index, rotation)` regardless of completion order.
 
 Threads share no mutable player or engine instance. Model payloads may be read-only shared; each hand receives independent policy state.
+
+The coordinator prints simulation progress every 100 completed base spots and once at the end. Progress is reporting only; it does not affect ordering, seeds, or results.
 
 ### 8.3 Output and failure behavior
 
@@ -701,7 +706,7 @@ There is one deterministic runtime mode: choose the most likely action/size. No 
 - malformed, duplicate, nonstandard-rule, unfinished, and non-heads-up records are reported and excluded;
 - simulations require a separate explicit provenance option and are never mixed accidentally.
 
-The authoritative default source is root `games.jsonl`, using all currently valid eligible hands, not the old artifacts' apparent prefix.
+The authoritative default source is root `games.jsonl`, using all currently valid eligible hands, not the old artifacts' apparent prefix. Optional ISO `--before`/`--after` filters select by `finished_at`: before excludes hands finished at/after its cutoff, and after excludes hands finished before its cutoff. Cutoffs are recorded in provenance.
 
 ### 10.3 Original 58 feature set
 
@@ -853,15 +858,15 @@ ColumnTransformer(
 
 Preprocessing is fitted inside each training fold. Numeric scaling is unnecessary for trees.
 
-Initial defaults preserve the effective prototype method:
+Current search defaults are:
 
-- 160 random configurations per action/sizing search;
-- 5 folds and 4 repeats when data supports them;
-- smoothing grid `0, .5, 1, 2, 4, 8`;
+- action and conditional sizing have separate random hyperparameter searches;
+- 160 random configurations plus the default configuration in full mode;
+- hand-grouped `GroupKFold`, with at most three folds, for every candidate;
 - one-standard-error preference for simpler trees;
 - action seed 44 and sizing seed 144 for heads-up;
-- quick mode: 8 configurations and one repeat;
-- parallel candidate evaluation without nested BLAS/OpenMP oversubscription.
+- quick mode: 8 random configurations plus the default configuration;
+- deployment leaf smoothing alpha 0.
 
 Search space:
 
@@ -917,7 +922,7 @@ Action section:
 - majority-class accuracy baseline;
 - uniform-probability log-loss baseline.
 
-Sizing section, on actual raises only:
+Sizing section, conditional on actual raises only and evaluated with the same hand-grouped protocol as action search:
 
 - exact joint bucket/all-in accuracy;
 - balanced accuracy;
@@ -1251,7 +1256,7 @@ Every predictor directory contains:
 - personal target models, weights, and diagnostics;
 - no hidden target card unless genuinely shown.
 
-Imports are idempotent by `game_id`. A duplicate click changes no model or counts. Model/cache writes use temporary files and atomic replacement. Import errors do not partially update counts.
+Imports are idempotent by `game_id`. A duplicate click changes no model or counts. Model/cache writes use temporary files and atomic replacement. A per-predictor thread/file write lock serializes the complete read-fit-append-cache operation across GUI entry points and processes. Import errors do not partially update counts. The current implementation deliberately rebuilds from observer source records: import `k` performs expert NLL and every EM iteration over all `k` hands, so sequential imports have roughly quadratic cumulative work. Timestamped start/finish logs expose this cost rather than hiding it.
 
 ### 11.13 Import rules
 
@@ -1260,9 +1265,9 @@ A hand may enter personal memory only through an explicit user action:
 - “Add to predictor” after a completed live hand; or
 - “Add to predictor” on a completed record in the full history browser.
 
-There is no automatic import at startup, hand completion, history opening, or predictor training.
+There is no automatic import at startup, hand completion, history opening, or predictor training. The explicit `observe-range --log ... --hands N --predictor ID` command is the spectator exception: it imports each watched heads-up hand twice, once per target, with no private-card blocker. Duplicate identity is `(game_id, target seat)` so both targets can learn while repeated watches remain idempotent.
 
-The import service requires:
+The participant import service requires:
 
 - completed valid server record;
 - exactly two initial participants;
@@ -1273,7 +1278,7 @@ The import service requires:
 
 Live observer defaults to the human player. History defaults to the unique human participant; ambiguous records require explicit observer selection. Replaying only a prefix does not create a partial import—the selected record must still be complete.
 
-After import, the button becomes “Added” or “Already in predictor.” A failure leaves it available for retry and displays the reason.
+Live and History imports share one controller-owned background worker. During fitting the button shows “Adding...” and New hand/Restart are blocked. After import, the button becomes “Added” or “Already in predictor,” and the next hand loads the upgraded cache. The active hand never changes its own inference. A failure leaves import available for retry and displays the reason.
 
 ### 11.14 Range explanation contract
 
@@ -1283,39 +1288,31 @@ For action `t` and rank `r`:
 
 ```text
 evidence = log P(r | history_t) - log P(r | history_t-1)
-impact = Σ_r abs(P(r | history_t) - P(r | history_t-1))
+impact = 0.5 × Σ_r abs(P(r | history_t) - P(r | history_t-1))
 ```
 
 Evidence says which ranks an action supported or weakened. Impact ranks evidence items by total percentage-point movement.
 
 The main panel contains:
 
-- 2–3 highest-impact items;
-- at most one short sentence per item;
-- plain language understandable to an average poker player;
-- final normalized J/Q/K percentages;
-- explicit “went all-in for X% pot” wording with ratio bucket retained.
+- a scrollable table with up to three highest-impact rows;
+- `Situation`, `Impact %`, and `What Happened` columns;
+- target street, position, board, prior line, and current action/size in `Situation`;
+- exact before/after percentages for all of J, Q, and K in `What Happened`;
+- final normalized J/Q/K percentages.
 
-An expandable section contains 4–5 smaller contributors and technical details:
+Per-expert movement, joint-sizing explanations, and supporting prose are not duplicated in the live panel. The compact expert table above the range bars remains the sole expert-weight/range summary.
 
-- exact before/after percentages;
-- action versus all-in versus ratio-size effects;
-- observer/board blockers;
-- effective support and backoff level;
-- population/archetype/personal weights;
-- limited-data warnings.
-
-Good visible wording:
+A visible row is telegraphic rather than generated prose:
 
 ```text
-K is unlikely. He only called before the public card; this player type usually raises with K there.
-J is likely. His very big bet after the J came fits J much more than K.
-Q is still possible. He makes this bet with Q often enough.
+PREFLOP · OUT OF POSITION · SMALL CALL | 13.0% |
+J: 33.0% → 40.0%; Q: 33.0% → 50.0%; K: 34.0% → 10.0%
 ```
 
 The main panel does not use “Bayes,” “posterior,” “log loss,” “likelihood,” or formulas.
 
-Every sentence is generated from actual model values. It must not claim “K is impossible” unless blockers make it impossible, and must not interpret a high raw action frequency as support without comparison against other ranks.
+Every table cell is generated from actual model values. It must not claim “K is impossible” unless blockers make it impossible, and must not interpret a high raw action frequency as support without comparison against other ranks.
 
 History replay computes explanations using only the timeline prefix. Predictor-memory replay of an imported hand is labelled in-sample interpretation, not held-out accuracy.
 
@@ -1339,7 +1336,9 @@ Genuine showdowns only, using the pre-reveal range:
 - ten-bin reliability table and expected calibration error;
 - showdown sample count beside every value.
 
-No rank accuracy is reported for hidden cards. Showdown metrics are explicitly a selected subset, not evidence of performance on all hands.
+No rank accuracy is reported for hidden cards in the predictor browser. Showdown metrics are explicitly a selected subset, not evidence of performance on all hands.
+
+The separate `evaluate-range` simulation is an explicitly privileged offline oracle experiment, not a live-information metric. Required `--target-bot`, `--observer-bot`, `--target-name`, and `--observer-name` arguments declare the matchup; either side may be heuristic or a tree. It sequentially predicts the target from the participant observer's view before importing each hand, saves the final range on the last observed street, and uses the server rank only to score probability-mass error. Folded cards remain excluded from observer memory. It reports every simulated hand, an availability-only baseline, cumulative and 20-hand rolling means, and the actual pre-hand archetype/mixture in CSV, JSON, and SVG artifacts. By default it uses fresh isolated memory; `--predictor` resumes a persistent on-disk predictor. `--no-learn` disables every import for paused evaluation with fixed archetype and mixture weights; a fresh named predictor therefore remains population-only. Already-imported experiment IDs are rejected to prevent current-hand leakage. Timestamped progress identifies the matchup and selected archetype separately from its weight, and each import records its hand count and elapsed fitting time.
 
 Personal diagnostics:
 
@@ -1382,10 +1381,8 @@ The table shows only seats, dealer, own/public cards, legitimate showdown cards,
 The right panel prioritizes:
 
 1. Opponent range as normalized J/Q/K bars and percentages.
-2. Two or three short explanation sentences.
-3. Collapsed “More evidence” and “Technical details.”
-4. Current hand status and compact legal action controls.
-5. A small activity log.
+2. A scrollable three-column table for two or three highest-impact evidence rows.
+3. Current hand status and compact legal action controls.
 
 Three-handed live play works with heuristic players. Range and tree panels do not pretend to support three players; range UI is hidden or marked “heads-up only,” and selecting a tree player for three players is a configuration error.
 
@@ -1441,13 +1438,19 @@ A user must be able to inspect any stored observer hand and verify that no unrev
 
 ### 12.6 Agreed live-table and replay presentation
 
-The planned visual presentation uses a green poker table with the human seat anchored at the bottom and bot seats across the top. It preserves the existing information boundaries: live seats show only the human card, public cards, and genuine showdown reveals.
+The visual presentation uses a green poker table with the human seat anchored at the bottom and bot seats across the top. It preserves the existing information boundaries: live seats show only the human card, public cards, and genuine showdown reveals.
 
 A readable live action feed presents chronological actions with street, actor, action, and relevant amount context. It supplements the table and legal controls rather than replacing the underlying public event record.
 
 The full server-history browser provides action-by-action replay through Previous/Next and Autoplay. Because it is explicitly the completed-server view, it shows **all dealt cards**, including folded and uncontested cards, while reconstructing each action state from the selected event prefix. This display privilege never passes server-hidden cards into live inference or predictor memory.
 
 Heads-up range bars display normalized J/Q/K probabilities summing to 100% within display rounding. The bars are hidden when no foundation is loaded; an empty predictor or missing foundation must not produce fabricated equal-probability bars. Three-handed range UI remains unavailable under the existing scope contract.
+
+Live inference combines population, selected-archetype, and personal candidate weights before normalization whenever approved target memory exists. A compact text table shows every expert's mixture weight and J/Q/K percentages above the large final blended-range bars. Concentration is not displayed during live play. Approved target-hand support remains visible.
+
+Explanations show up to three highest-impact rows. Each table row describes the target opponent's exact street, position, board, relevant prior line, call or aggressive size, and all-in state, with exact before/after percentages for all three ranks. Range impact is `0.5 × sum(abs(after - before))`: probability mass moved, not accuracy or confidence. The table scrolls so long content remains accessible. Generic stereotypes are forbidden when the matched rank-conditional distributions do not support them.
+
+Full history supports filtering by game-ID/nickname substring and minimum final pot. Predictor inspection is part of the GUI; importing approved hands rebuilds personal caches in the background. The separate `evaluate-range` command creates fresh experimental memory and never imports the user's predictor implicitly.
 
 ---
 
@@ -1487,20 +1490,23 @@ python -m leduc simulate --spots 100 --players 3 \
   --threads 10 --seed 42
 ```
 
-`--spots 100` means 200 records for two players and 300 for three. Human players are rejected in simulation. Tree players reject three-player simulation until corresponding artifacts exist.
+`--spots 100` means 200 records for two players and 300 for three. Human players are rejected in simulation. Tree players reject three-player simulation until corresponding artifacts exist. Runtime tree preprocessing is compiled to direct numpy operations with output-equivalence tests against the training pipeline. Progress is printed every 100 completed spots; worker scheduling never changes deals, actions, records, or reports.
 
 ### 13.3 Training and evaluation
 
 ```bash
 python -m leduc train-tree --name Dominik --log games.jsonl
+python -m leduc train-tree --name Dominik --log games.jsonl \
+  --before 2026-11-01 --output TREE_MODELS/DominikOctober/heads_up
 python -m leduc train-foundation --log games.jsonl
-python -m leduc evaluate-predictor --predictor predictor1 \
-  --foundation PREDICTORS_MEMORY/_foundations/foundation-SOURCE_HASH
+python -m leduc analyze-human --name Dominik --log games.jsonl
+python -m leduc observe-range --hands 100 --log SIMULATIONS/run-99/games.jsonl --foundation FOUNDATION_PATH --predictor audienceA
+python -m leduc evaluate-range --hands 200 --target-bot heuristic --observer-bot tree:DominikOctober --target-name Heuristic --observer-name TreeDominik --foundation FOUNDATION_PATH --seed 42
 ```
 
 Training writes fresh versioned artifacts atomically. It never trains silently during GUI startup. The cheatsheet exposes only the most useful subset of these commands.
 
-Predictor evaluation remains a CLI workflow. `evaluate-predictor` requires both an explicit predictor ID and foundation path, evaluates only that predictor's explicitly approved observer memory, and does not import hands, retrain a foundation, or become an implicit GUI training action. Public-behavior metrics and showdown-only rank metrics retain the distinct interpretations in section 11.15.
+Tree training supports inclusive `--after` and exclusive `--before` UTC cutoffs recorded in provenance. `analyze-human` reports observed chip baselines and bootstrap intervals without fitting a policy. Public-behavior metrics and showdown-only rank metrics retain the distinct interpretations in section 11.15.
 
 ---
 

@@ -1,0 +1,20 @@
+{
+  "hands": 60,
+  "mean_error": 0.3959858638631749,
+  "baseline_mean_error": 0.6658333333333334,
+  "first_20_mean_error": 0.4225775128777163,
+  "last_20_mean_error": 0.38254454162319573,
+  "showdown_hands": 30,
+  "postflop_hands": 37,
+  "archetype_counts": {
+    "none": 1,
+    "heuristic": 59
+  },
+  "next_hand_archetype": "heuristic",
+  "next_hand_weights": {
+    "population": 0.025641025641025605,
+    "archetype": 0.30769230769230776,
+    "personal": 0.6666666666666666
+  },
+  "metric": "0 = exact rank; 1 = no probability assigned to actual rank"
+}

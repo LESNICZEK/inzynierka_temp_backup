@@ -7,6 +7,8 @@ class PredictorWindow(QWidget):
     def __init__(self, memory):
         super().__init__()
         self.setWindowTitle("Predictor observer memory")
+        self.setStyleSheet("QWidget {background: #f3f1eb; color: #202520;} "
+                           "QTextEdit, QListWidget {background: white; color: #202520;}")
         self.memory = memory
         self.list = QListWidget()
         self.details = QTextEdit()

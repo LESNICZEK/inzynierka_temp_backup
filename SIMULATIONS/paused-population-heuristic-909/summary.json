@@ -1,0 +1,22 @@
+{
+  "hands": 500,
+  "starting_target_hands": 0,
+  "predictor": "populationB",
+  "mean_error": 0.47973223074283244,
+  "baseline_mean_error": 0.61,
+  "first_20_mean_error": 0.5463310762233873,
+  "last_20_mean_error": 0.47376543903180907,
+  "first_20_baseline_mean_error": 0.58,
+  "last_20_baseline_mean_error": 0.6075,
+  "first_20_mean_gain": 0.033668923776612764,
+  "last_20_mean_gain": 0.13373456096819092,
+  "showdown_hands": 187,
+  "postflop_hands": 312,
+  "archetype_counts": {
+    "none": 500
+  },
+  "next_target_hands": 0,
+  "next_hand_archetype": null,
+  "next_hand_weights": null,
+  "metric": "0 = exact rank; 1 = no probability assigned to actual rank"
+}

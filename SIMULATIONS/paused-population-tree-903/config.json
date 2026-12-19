@@ -1,0 +1,14 @@
+{
+  "hands": 500,
+  "seed": 903,
+  "target": "TreeDominik",
+  "target_bot": "tree:DominikOctober",
+  "observer": "Bot 2 (Heuristic)",
+  "observer_bot": "heuristic",
+  "predictor": "populationB",
+  "starting_target_hands": 0,
+  "learning": false,
+  "foundation_path": "/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player/PREDICTORS_MEMORY/_foundations/foundation-4ace41bc5518",
+  "error": "0.5 * sum(abs(prediction - one_hot_actual_rank))",
+  "protocol": "read-only paused evaluation"
+}

@@ -1,7 +1,8 @@
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import (QGridLayout, QHBoxLayout, QLabel, QMainWindow,
-                             QPushButton, QProgressBar, QSpinBox, QSplitter,
-                             QTextEdit, QVBoxLayout, QWidget)
+from PyQt6.QtWidgets import (QAbstractItemView, QGridLayout, QHBoxLayout,
+                             QHeaderView, QLabel, QMainWindow, QPushButton,
+                             QProgressBar, QSpinBox, QSplitter, QTableWidget,
+                             QTableWidgetItem, QTextEdit, QVBoxLayout, QWidget)
 
 from .narration import deal_lines, event_line, result_lines
 from .table import TableWidget
@@ -18,6 +19,7 @@ class MainWindow(QMainWindow):
         self.action_feed.setReadOnly(True)
         self.action_feed.setMaximumHeight(150)
         self.current_game_id = None
+        self.importing_game_id = None
         self.event_count = 0
         self.history_button = QPushButton("History")
         self.predictor_button = QPushButton("Predictor memory")
@@ -41,6 +43,18 @@ class MainWindow(QMainWindow):
         self.range_bars = {}
         self.range_labels = {}
         range_panel = QVBoxLayout()
+        self.expert_panel = QWidget()
+        expert_grid = QGridLayout(self.expert_panel)
+        for column, text in enumerate(["Expert", "Weight", "J", "Q", "K"]):
+            expert_grid.addWidget(QLabel(f"<b>{text}</b>"), 0, column)
+        self.expert_cells = {}
+        for row, key in enumerate(["population", "archetype", "personal"], 1):
+            cells = [QLabel("-") for _ in range(5)]
+            cells[0].setText(key.capitalize())
+            for column, cell in enumerate(cells):
+                expert_grid.addWidget(cell, row, column)
+            self.expert_cells[key] = cells
+        range_panel.addWidget(self.expert_panel)
         for rank in "JQK":
             row = QHBoxLayout()
             label = QLabel(f"{rank}: 33.3%")
@@ -53,7 +67,27 @@ class MainWindow(QMainWindow):
             self.range_labels[rank] = label
         self.reasons = QLabel("No target actions yet")
         self.reasons.setWordWrap(True)
+        self.reasons.setAlignment(Qt.AlignmentFlag.AlignTop)
         range_panel.addWidget(self.reasons)
+        self.evidence_table = QTableWidget(0, 3)
+        self.evidence_table.setHorizontalHeaderLabels(
+            ["Situation", "Impact %", "What Happened"])
+        self.evidence_table.verticalHeader().hide()
+        self.evidence_table.setWordWrap(True)
+        self.evidence_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.evidence_table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+        self.evidence_table.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.evidence_table.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.evidence_table.horizontalHeader().setSectionResizeMode(
+            0, QHeaderView.ResizeMode.Stretch)
+        self.evidence_table.horizontalHeader().setSectionResizeMode(
+            1, QHeaderView.ResizeMode.ResizeToContents)
+        self.evidence_table.horizontalHeader().setSectionResizeMode(
+            2, QHeaderView.ResizeMode.Stretch)
+        self.evidence_table.setMinimumHeight(130)
+        self.evidence_table.setMaximumHeight(200)
+        self.evidence_table.hide()
+        range_panel.addWidget(self.evidence_table)
         self.status = QLabel("Waiting")
         self.fold_button = QPushButton("Fold")
         self.call_button = QPushButton("Check")
@@ -81,10 +115,6 @@ class MainWindow(QMainWindow):
         range_panel.addWidget(self.restart_button)
         range_panel.addWidget(self.add_button)
         range_panel.addWidget(self.status)
-        self.activity = QTextEdit()
-        self.activity.setReadOnly(True)
-        self.activity.setMaximumHeight(90)
-        range_panel.addWidget(self.activity)
         right = QWidget()
         right.setLayout(range_panel)
         splitter = QSplitter()
@@ -102,6 +132,10 @@ class MainWindow(QMainWindow):
         controller.hand_finished.connect(self.finished)
         controller.failed.connect(self.show_error)
         controller.range_changed.connect(self.update_range)
+        controller.predictor_import_succeeded.connect(self.import_finished)
+        controller.predictor_import_failed.connect(self.import_failed)
+        available = bool(controller.foundation and len(controller.players) == 2)
+        self.expert_panel.setVisible(available)
         if len(controller.players) == 3 or not controller.foundation:
             for bar in self.range_bars.values():
                 bar.hide()
@@ -109,7 +143,11 @@ class MainWindow(QMainWindow):
                 label.hide()
             self.reasons.setText("Range is heads-up only" if len(controller.players) == 3
                                  else "Range unavailable: train and select a foundation.")
-        self.setStyleSheet("QMainWindow {background: #f3f1eb;} QPushButton {padding: 6px;}")
+        self.setStyleSheet("QMainWindow {background: #f3f1eb;} "
+                           "QLabel {color: #202520; background: transparent;} "
+                           "QPushButton {padding: 6px;} "
+                           "QTextEdit, QTableWidget {background: white; color: #202520;} "
+                           "QHeaderView::section {background: white; color: #202520;}")
 
     def submit(self, action):
         self.set_controls(False)
@@ -172,25 +210,53 @@ class MainWindow(QMainWindow):
         self.set_controls(bool(self.decision))
 
     def update_range(self, ranges):
+        from ..range.explain import explain_range
+        inference = self.controller.inference
+        if inference:
+            expert_ranges = inference.expert_ranges()
+            names = getattr(inference, "expert_names", {})
+            for key, cells in self.expert_cells.items():
+                cells[0].setText(names.get(key, key.capitalize()))
+                weight = inference.mixture.get(key, 0.0)
+                cells[1].setText(f"{weight:.1%}")
+                for column, rank in enumerate("JQK", 2):
+                    if key in expert_ranges:
+                        cells[column].setText(f"{expert_ranges[key][rank]:.1%}")
+                    else:
+                        cells[column].setText("—")
         for rank, probability in ranges.items():
             self.range_labels[rank].setText(f"{rank}: {probability * 100:.1f}%")
             self.range_bars[rank].setValue(round(probability * 1000))
-        if self.controller.inference and self.controller.inference.trace:
-            from ..range.explain import explain_range
-            explanation = explain_range(self.controller.inference)
-            self.reasons.setText("\n".join(explanation["reasons"]))
+        explanation = explain_range(inference) if inference and inference.trace else None
+        items = explanation["evidence"] if explanation else []
+        self.evidence_table.setRowCount(len(items))
+        for row, item in enumerate(items):
+            values = [item["situation"], f"{item['impact']:.1%}",
+                      item["what_happened"]]
+            for column, value in enumerate(values):
+                self.evidence_table.setItem(row, column, QTableWidgetItem(value))
+        self.evidence_table.resizeRowsToContents()
+        self.evidence_table.setVisible(bool(items))
+        self.reasons.setVisible(not items)
+        if not items:
+            hands = getattr(self.controller, "range_hand_count", 0)
+            message = "No range-changing target actions yet." if inference and inference.trace \
+                else "No target actions yet."
+            self.reasons.setText(f"Approved target hands: {hands}. {message}")
 
     def finished(self, record):
-        self.new_button.setEnabled(True)
-        self.add_button.setEnabled(bool(self.controller.predictor and record["player_count"] == 2))
-        self.activity.append(f"Hand complete: {record['result']['reason']}")
+        busy = self.controller.predictor_import_busy
+        self.new_button.setEnabled(not busy)
+        self.restart_button.setEnabled(not busy)
+        self.add_button.setEnabled(bool(self.controller.predictor
+                                        and record["player_count"] == 2 and not busy))
         for line in result_lines(record):
             self.action_feed.append(line)
 
     def open_history(self):
         from .history import HistoryWindow
         self.history_window = HistoryWindow(self.controller.log_path,
-                                            self.controller.predictor)
+                                            self.controller)
         self.history_window.show()
 
     def open_predictor(self):
@@ -202,16 +268,34 @@ class MainWindow(QMainWindow):
         self.predictor_window.show()
 
     def add_record(self):
-        try:
-            result = self.controller.add_to_predictor()
-            self.add_button.setText("Already in predictor" if not result["changed"] else "Added")
+        if self.controller.add_to_predictor():
+            self.importing_game_id = self.controller.record["game_id"]
+            self.add_button.setText("Adding...")
             self.add_button.setEnabled(False)
-        except Exception as error:
-            self.show_error(str(error))
+            self.new_button.setEnabled(False)
+            self.restart_button.setEnabled(False)
+
+    def import_finished(self, result):
+        if result["game_id"] != self.importing_game_id:
+            return
+        self.importing_game_id = None
+        self.add_button.setText("Added" if result["changed"] else "Already in predictor")
+        self.new_button.setEnabled(True)
+        self.restart_button.setEnabled(True)
+        self.status.setText("Predictor updated; the next hand will use it")
+
+    def import_failed(self, message):
+        if not self.importing_game_id:
+            return
+        self.importing_game_id = None
+        self.add_button.setText("Add to predictor")
+        self.add_button.setEnabled(True)
+        self.new_button.setEnabled(True)
+        self.restart_button.setEnabled(True)
+        self.show_error("Predictor import failed: " + message)
 
     def show_error(self, message):
         self.status.setText(message)
-        self.activity.append("Error: " + message)
 
     def resizeEvent(self, event):
         super().resizeEvent(event)

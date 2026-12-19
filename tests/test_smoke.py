@@ -34,7 +34,7 @@ def test_cli_help_lists_commands():
     )
     assert result.returncode == 0
     for command in [
-        "gui", "simulate", "train-tree", "train-foundation",
-        "evaluate-predictor",
+        "gui", "simulate", "train-tree", "train-foundation", "analyze-human",
+        "evaluate-range", "observe-range",
     ]:
         assert command in result.stdout

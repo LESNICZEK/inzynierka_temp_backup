@@ -101,6 +101,10 @@ def size_outcome(ratio, all_in):
     return f"{size_bucket(ratio)}|{str(bool(all_in)).lower()}"
 
 
+def range_impact(before, after):
+    return 0.5 * sum(abs(after[rank] - before[rank]) for rank in "JQK")
+
+
 def recency_weight(age):
     return 0.5 ** (age / RECENCY_HALF_LIFE)
 

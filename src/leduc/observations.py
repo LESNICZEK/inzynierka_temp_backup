@@ -43,7 +43,7 @@ def result_view(record, seat):
             "events": deepcopy(record["events"]), "board": record["board"]}
 
 
-def observer_record(record, observer_seat):
+def redacted_record(record, observer_seat, target_seat, observer_card, role):
     if not record.get("finished_at") or not record.get("result"):
         raise ValueError("Only completed hands can be redacted")
     players = [player for player in record.get("players", [])
@@ -51,10 +51,10 @@ def observer_record(record, observer_seat):
     if record.get("player_count") != 2 or len(players) != 2:
         raise ValueError("Observer conversion currently supports exactly two players")
     seats = [player["seat"] for player in players]
-    if observer_seat not in seats:
-        raise ValueError("Observer did not participate")
+    if observer_seat not in seats or target_seat not in seats or observer_seat == target_seat:
+        raise ValueError("Observer and target must be different participants")
     observer = next(player for player in players if player["seat"] == observer_seat)
-    target = next(player for player in players if player["seat"] != observer_seat)
+    target = next(player for player in players if player["seat"] == target_seat)
     showdown = record["result"].get("reason") == "showdown"
     shown = showdown and not target.get("folded", False)
     public_players = []
@@ -68,8 +68,8 @@ def observer_record(record, observer_seat):
         "started_at": record["started_at"], "finished_at": record["finished_at"],
         "variant": record["variant"], "dealer_button": record["dealer_button"],
         "player_count": 2, "players": public_players,
-        "observer": {"seat": observer["seat"], "name": observer["name"],
-                     "private_card": observer["hole_cards"]},
+        "observer": {"seat": observer["seat"], "name": "Spectator" if role == "spectator"
+                     else observer["name"], "private_card": observer_card, "role": role},
         "target": {"seat": target["seat"], "name": target["name"],
                    "kind": target["kind"], "bot_type": target["bot_type"],
                    "private_card": target["hole_cards"] if shown else None,
@@ -77,3 +77,23 @@ def observer_record(record, observer_seat):
         "board": record.get("board"), "events": deepcopy(record["events"]),
         "result": deepcopy(record["result"]),
     }
+
+
+def observer_record(record, observer_seat):
+    players = [player for player in record.get("players", [])
+               if player.get("participated")]
+    if len(players) != 2 or observer_seat not in [player["seat"] for player in players]:
+        raise ValueError("Observer did not participate")
+    observer = next(player for player in players if player["seat"] == observer_seat)
+    target = next(player for player in players if player["seat"] != observer_seat)
+    return redacted_record(record, observer_seat, target["seat"],
+                           observer["hole_cards"], "participant")
+
+
+def spectator_record(record, target_seat):
+    players = [player for player in record.get("players", [])
+               if player.get("participated")]
+    if len(players) != 2 or target_seat not in [player["seat"] for player in players]:
+        raise ValueError("Target did not participate")
+    observer = next(player for player in players if player["seat"] != target_seat)
+    return redacted_record(record, observer["seat"], target_seat, None, "spectator")

@@ -10,7 +10,9 @@ def build_parser():
         ("simulate", "Run fair policy-rotation simulations"),
         ("train-tree", "Train a heads-up tree imitation player"),
         ("train-foundation", "Train immutable range foundations"),
-        ("evaluate-predictor", "Evaluate explicit predictor memory"),
+        ("analyze-human", "Measure a human's dataset baseline"),
+        ("evaluate-range", "Measure sequential range-prediction error"),
+        ("observe-range", "Train both target models as a spectator"),
     ]:
         commands.add_parser(name, help=help_text)
     simulate = commands.choices["simulate"]
@@ -28,6 +30,31 @@ def build_parser():
     train.add_argument("--output")
     train.add_argument("--quick", action="store_true")
     train.add_argument("--kind", choices=["human", "heuristic"], default="human")
+    train.add_argument("--before", help="Exclude hands finished at/after this ISO date")
+    train.add_argument("--after", help="Exclude hands finished before this ISO date")
+    baseline = commands.choices["analyze-human"]
+    baseline.add_argument("--name", default="Dominik")
+    baseline.add_argument("--log", required=True)
+    baseline.add_argument("--before")
+    baseline.add_argument("--after")
+    evaluation = commands.choices["evaluate-range"]
+    evaluation.add_argument("--hands", type=int, required=True)
+    evaluation.add_argument("--foundation", required=True)
+    evaluation.add_argument("--target-bot", required=True)
+    evaluation.add_argument("--observer-bot", required=True)
+    evaluation.add_argument("--target-name", required=True)
+    evaluation.add_argument("--observer-name", required=True)
+    evaluation.add_argument("--seed", type=int, default=42)
+    evaluation.add_argument("--log-every", type=int, default=10)
+    evaluation.add_argument("--output-dir")
+    evaluation.add_argument("--predictor", help="Resume and update an existing predictor ID")
+    evaluation.add_argument("--no-learn", action="store_true",
+                            help="Evaluate without importing or changing predictor memory")
+    observation = commands.choices["observe-range"]
+    observation.add_argument("--hands", type=int, required=True)
+    observation.add_argument("--log", required=True)
+    observation.add_argument("--foundation", required=True)
+    observation.add_argument("--predictor", required=True)
     foundation = commands.choices["train-foundation"]
     foundation.add_argument("--log", required=True)
     foundation.add_argument("--output")
@@ -42,9 +69,6 @@ def build_parser():
     gui.add_argument("--foundation")
     gui.add_argument("--seed", type=int)
     gui.add_argument("--log")
-    evaluate = commands.choices["evaluate-predictor"]
-    evaluate.add_argument("--predictor", required=True)
-    evaluate.add_argument("--foundation", required=True)
     return parser
 
 
@@ -67,7 +91,8 @@ def main(argv=None):
     if args.command == "train-tree":
         from .tree.train import train_tree
         _, metrics = train_tree(args.log, args.name, output=args.output,
-                                quick=args.quick, source_kind=args.kind)
+                                quick=args.quick, source_kind=args.kind,
+                                before=args.before, after=args.after)
         summary = {key: value for key, value in metrics["dataset"].items()
                    if key != "issues"}
         summary["excluded_records"] = len(metrics["dataset"]["issues"])
@@ -80,10 +105,25 @@ def main(argv=None):
         print(destination)
         print(json.dumps(metrics["decisions"], indent=2))
         return 0
-    if args.command == "evaluate-predictor":
-        from .range.memory import PredictorMemory
-        memory = PredictorMemory(args.predictor, args.foundation)
-        print(memory.stats_path.read_text(encoding="utf-8"))
+    if args.command == "analyze-human":
+        from .analysis import human_baseline
+        report = human_baseline(args.log, args.name, args.before, args.after)
+        print(json.dumps(report, indent=2))
+        return 0
+    if args.command == "observe-range":
+        from .range.observe import observe_hands
+        run = observe_hands(args.log, args.predictor, args.foundation, args.hands)
+        print(json.dumps(run["summary"], indent=2))
+        return 0
+    if args.command == "evaluate-range":
+        from .range.evaluation import evaluate_predictions
+        run = evaluate_predictions(
+            args.hands, args.foundation, args.target_bot, args.observer_bot,
+            args.target_name, args.observer_name, seed=args.seed,
+            log_every=args.log_every, output_dir=args.output_dir,
+            predictor=args.predictor, no_learn=args.no_learn)
+        print(json.dumps(run["summary"], indent=2))
+        print(run["output_dir"])
         return 0
     if args.command == "gui":
         from .gui.app import run_gui
@@ -98,11 +138,14 @@ def main(argv=None):
             parser.error("Provide one stack per seat")
         predictor = None
         foundation = None
+        foundations = None
         if args.foundation:
             from .range.foundation import load_foundation
             from .range.memory import PredictorMemory
-            foundation = load_foundation(args.foundation)["population"]
+            foundations = load_foundation(args.foundation)
+            foundation = foundations["population"]
             predictor = PredictorMemory(args.predictor, args.foundation)
         return run_gui(names, stacks, ["human"] + bots, predictor=predictor,
-                       seed=args.seed, log_path=args.log, foundation=foundation)
+                       seed=args.seed, log_path=args.log, foundation=foundation,
+                       foundations=foundations)
     parser.error(f"{args.command} is not available yet")

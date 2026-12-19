@@ -1,0 +1,4 @@
+Seed: 77
+Hands: 100
+TreeDominik: 154 chips, 1.540/hand
+Bot 2 (Heuristic): -154 chips, -1.540/hand

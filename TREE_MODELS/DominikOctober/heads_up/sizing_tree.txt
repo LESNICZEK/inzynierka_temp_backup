@@ -1,0 +1,40 @@
+|--- numeric__hero_stack_to_pot <= 72.75
+|   |--- numeric__hero_stack_to_pot <= 22.60
+|   |   |--- numeric__preflop_pot <= 7.00
+|   |   |   |--- class: very_big|true
+|   |   |--- numeric__preflop_pot >  7.00
+|   |   |   |--- numeric__effective_stack_to_pot <= 1.68
+|   |   |   |   |--- class: very_big|true
+|   |   |   |--- numeric__effective_stack_to_pot >  1.68
+|   |   |   |   |--- class: medium|false
+|   |--- numeric__hero_stack_to_pot >  22.60
+|   |   |--- numeric__effective_stack <= 41.50
+|   |   |   |--- numeric__opp1_stack_to_pot <= 4.75
+|   |   |   |   |--- class: medium|false
+|   |   |   |--- numeric__opp1_stack_to_pot >  4.75
+|   |   |   |   |--- class: medium|false
+|   |   |--- numeric__effective_stack >  41.50
+|   |   |   |--- numeric__effective_stack_to_pot <= 12.33
+|   |   |   |   |--- class: very_big|false
+|   |   |   |--- numeric__effective_stack_to_pot >  12.33
+|   |   |   |   |--- categorical__private_rank_Q <= 0.50
+|   |   |   |   |   |--- numeric__effective_stack <= 76.50
+|   |   |   |   |   |   |--- class: big|false
+|   |   |   |   |   |--- numeric__effective_stack >  76.50
+|   |   |   |   |   |   |--- class: medium|false
+|   |   |   |   |--- categorical__private_rank_Q >  0.50
+|   |   |   |   |   |--- class: very_big|false
+|--- numeric__hero_stack_to_pot >  72.75
+|   |--- categorical__last_raise_to_pot_bucket_1 <= 0.50
+|   |   |--- class: very_big|false
+|   |--- categorical__last_raise_to_pot_bucket_1 >  0.50
+|   |   |--- numeric__opp1_stack_to_pot <= 42.00
+|   |   |   |--- numeric__max_raise_increment <= 271.50
+|   |   |   |   |--- class: big|false
+|   |   |   |--- numeric__max_raise_increment >  271.50
+|   |   |   |   |--- class: big|false
+|   |   |--- numeric__opp1_stack_to_pot >  42.00
+|   |   |   |--- numeric__max_raise_increment_to_pot <= 93.25
+|   |   |   |   |--- class: big|false
+|   |   |   |--- numeric__max_raise_increment_to_pot >  93.25
+|   |   |   |   |--- class: very_big|false

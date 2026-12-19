@@ -90,6 +90,8 @@ class RangeInference:
         self.weights = self._blockers(DECK, board)
         self.frozen = False
         self.trace = []
+        self.models = {"population": model}
+        self.mixture = {"population": 1.0}
 
     def _blockers(self, cards, board):
         blocked = {self.observer_card}
@@ -102,22 +104,40 @@ class RangeInference:
         self.weights = normalize({card: weight for card, weight in self.weights.items()
                                   if card != board})
 
-    def update(self, context, action, legal, size=None):
+    def update(self, context, action, legal, size=None, event=None):
         if self.frozen:
             return self.range()
         before = self.range()
+        probabilities = {"population": {}}
+        support = {"population": {}}
+        for rank in "JQK":
+            _, matched = self.model.action_distribution(rank, context, legal, trace=True)
+            support["population"][rank] = matched[0] if matched else {"level": 10, "support": 0}
+            probabilities["population"][rank] = {
+                "action": self.model.action_probability(rank, context, action, legal),
+                "size": self.model.size_probability(rank, context, action, size)
+                if size else None,
+            }
         for card in list(self.weights):
-            rank = card[0]
-            probability = self.model.action_probability(rank, context, action, legal)
-            if action in ("bet", "raise") and size:
-                probability *= self.model.size_probability(rank, context, action, size)
-            self.weights[card] *= probability
+            self.weights[card] *= probabilities["population"][card[0]]["action"]
         self.weights = normalize(self.weights)
+        after_action = self.range()
+        if action in ("bet", "raise") and size:
+            for card in list(self.weights):
+                self.weights[card] *= probabilities["population"][card[0]]["size"]
+            self.weights = normalize(self.weights)
         after = self.range()
-        self.trace.append({"before": before, "after": after, "action": action, "size": size})
+        self.trace.append({"before": before, "after_action": after_action,
+                           "after": after, "action": action, "size": size,
+                           "context": dict(context), "event": event,
+                           "probabilities": probabilities, "support": support,
+                           "expert_ranges": {"population": {"before": before, "after": after}}})
         if action == "fold":
             self.frozen = True
         return after
+
+    def expert_ranges(self):
+        return {"population": self.range()}
 
     def reveal_target(self, card):
         self.weights = normalize({candidate: weight for candidate, weight in self.weights.items()

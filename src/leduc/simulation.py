@@ -10,6 +10,7 @@ from pathlib import Path
 from .game import DECK, Game
 from .paths import simulation_runs
 from .players import HeuristicPlayer
+from .progress import log_progress
 from .records import append_jsonl
 from .session import play_hand
 
@@ -173,6 +174,9 @@ def run_simulation(spots, policies, names=None, seed=None, workers=10, root=None
             for task, future in zip(tasks, futures):
                 try:
                     records.append(future.result())
+                    if len(records) % (100 * len(policies)) == 0:
+                        log_progress(f"Progress: {len(records)}/{len(tasks)} hands "
+                                     f"({len(records) // len(policies)}/{spots} spots)")
                 except Exception as error:
                     failures.append({"spot": task[0], "rotation": task[1],
                                      "error": str(error)})

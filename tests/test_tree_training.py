@@ -66,11 +66,17 @@ def test_rare_merging_never_crosses_all_in():
         assert row["size_target"].rsplit("|", 1)[1] == original.rsplit("|", 1)[1]
 
 
-def test_fast_training_artifact_metrics_and_deterministic_player(tmp_path):
+def test_fast_training_artifact_metrics_and_deterministic_player(tmp_path, capsys):
     log = tmp_path / "games.jsonl"
     make_log(log)
     output = tmp_path / "TREE_MODELS" / "Dominik" / "heads_up"
     payload, metrics = train_tree(log, "Dominik", output=output, quick=True)
+    progress = capsys.readouterr().out
+    assert "Training data:" in progress
+    assert "Action search (original features): 0/9 configurations" in progress
+    assert "Action search (original features): 9/9 configurations" in progress
+    assert "Action search (compact features): 9/9 configurations" in progress
+    assert "Fitting deployment models and writing artifacts" in progress
     assert metrics["dataset"]["eligible_decisions"] > 10
     assert metrics["selected_feature_set"] in ("original", "compact")
     for key in ["feature_specification_version", "model_format_version",
@@ -79,6 +85,8 @@ def test_fast_training_artifact_metrics_and_deterministic_player(tmp_path):
     for filename in ["model.joblib", "metrics.json", "report.txt", "action_tree.txt",
                      "sizing_tree.txt", "provenance.json"]:
         assert (output / filename).is_file()
+    assert "feature_14" not in (output / "action_tree.txt").read_text()
+    assert "categorical__" in (output / "action_tree.txt").read_text()
     assert load_artifact(output / "model.joblib")["scope"] == "heads_up"
     game = Game([30, 30], dealer=0, hole_cards=["Ks", "Qh"], board="Jh")
     players = [TreePlayer("Dominik", output / "model.joblib"),
@@ -90,6 +98,24 @@ def test_fast_training_artifact_metrics_and_deterministic_player(tmp_path):
     run = run_simulation(1, ["heuristic", "tree:Dominik"], ["Bot", "Tree"],
                          seed=7, workers=2, root=tmp_path, run_id="tree-sim")
     assert run["results"]["completed_hands"] == 2
+
+
+def test_date_filter_selects_october_only(tmp_path):
+    log = tmp_path / "games.jsonl"
+    make_log(log)
+    records = []
+    import json
+    for index, line in enumerate(log.read_text().splitlines()):
+        record = json.loads(line)
+        record["finished_at"] = ("2026-10-15T00:00:00+00:00" if index % 2
+                                 else "2026-11-15T00:00:00+00:00")
+        records.append(record)
+    log.write_text("\n".join(json.dumps(record) for record in records) + "\n")
+    _, metrics = train_tree(log, "Dominik", output=tmp_path / "october",
+                            quick=True, before="2026-11-01")
+    assert metrics["dataset"]["unique_hands"] == 9
+    assert metrics["dataset"]["exclusions"]["after_date_limit"] == 9
+    assert metrics["provenance"]["configuration"]["before"].startswith("2026-11-01")
 
 
 def test_incompatible_artifact_is_loud(tmp_path):

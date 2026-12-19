@@ -1,0 +1,196 @@
+.venv/bin/python -m leduc evaluate-range   --hands 500 --seed 902 --log-every 20 --no-learn   --target-bot heuristi
+c   --observer-bot tree:DominikOctober   --target-name 'Bot 2 (Heuristic)'   --observer-name TreeDominik   --predictor predictor1   --foundation PREDICTORS
+_MEMORY/_foundations/foundation-4ace41bc5518/   --output-dir SIMULATIONS/paused-trained-heuristic-902
+2026-12-03 09:26:44 | Matchup: observer=TreeDominik [tree:DominikOctober] vs target=Bot 2 (Heuristic) [heuristic]; predicting target
+2026-12-03 09:26:44 | Hand 20/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.289 mean=0.371
+2026-12-03 09:26:45 | Hand 40/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.697 mean=0.385
+2026-12-03 09:26:45 | Hand 60/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.064 mean=0.448
+2026-12-03 09:26:46 | Hand 80/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.465 mean=0.448
+2026-12-03 09:26:46 | Hand 100/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.438 mean=0.460
+2026-12-03 09:26:47 | Hand 120/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.697 mean=0.469
+2026-12-03 09:26:47 | Hand 140/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.330 mean=0.459
+2026-12-03 09:26:48 | Hand 160/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.697 mean=0.452
+2026-12-03 09:26:48 | Hand 180/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.482 mean=0.441
+2026-12-03 09:26:49 | Hand 200/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.482 mean=0.436
+2026-12-03 09:26:49 | Hand 220/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.697 mean=0.435
+2026-12-03 09:26:50 | Hand 240/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.283 mean=0.441
+2026-12-03 09:26:51 | Hand 260/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.487 mean=0.441
+2026-12-03 09:26:51 | Hand 280/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.319 mean=0.445
+2026-12-03 09:26:52 | Hand 300/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.188 mean=0.447
+2026-12-03 09:26:52 | Hand 320/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.374 mean=0.450
+2026-12-03 09:26:53 | Hand 340/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.303 mean=0.444
+2026-12-03 09:26:53 | Hand 360/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.274 mean=0.446
+2026-12-03 09:26:54 | Hand 380/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.319 mean=0.446
+2026-12-03 09:26:54 | Hand 400/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=1.000 mean=0.451
+2026-12-03 09:26:55 | Hand 420/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.698 mean=0.454
+2026-12-03 09:26:56 | Hand 440/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.274 mean=0.451
+2026-12-03 09:26:56 | Hand 460/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.189 mean=0.453
+2026-12-03 09:26:57 | Hand 480/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.166 mean=0.451
+2026-12-03 09:26:57 | Hand 500/500 | selected=heuristic | population=0.9% archetype_weight=19.9% personal=79.2% | error=0.215 mean=0.447
+{
+  "hands": 500,
+  "starting_target_hands": 105,
+  "predictor": "predictor1",
+  "mean_error": 0.4474284285179933,
+  "baseline_mean_error": 0.6192000000000001,
+  "first_20_mean_error": 0.3714019769451059,
+  "last_20_mean_error": 0.3692139379910623,
+  "first_20_baseline_mean_error": 0.605,
+  "last_20_baseline_mean_error": 0.62,
+  "first_20_mean_gain": 0.23359802305489413,
+  "last_20_mean_gain": 0.2507860620089377,
+  "showdown_hands": 220,
+  "postflop_hands": 317,
+  "archetype_counts": {
+    "heuristic": 500
+  },
+  "next_target_hands": 105,
+  "next_hand_archetype": "heuristic",
+  "next_hand_weights": {
+    "population": 0.009469696969696961,
+    "archetype": 0.1988636363636364,
+    "personal": 0.7916666666666666
+  },
+  "metric": "0 = exact rank; 1 = no probability assigned to actual rank"
+}
+SIMULATIONS/paused-trained-heuristic-902
+(.venv) [lesnik@tpx13 leduc2or3player]$ .venv/bin/python -m leduc evaluate-range   --hands 500 --seed 902 --log-every 20 --no-learn   --target-bot heuristic   --observer-bot tree:DominikOctober   --target-name 'Bot 2 (Heuristic)'   --observer-name TreeDominik   --predictor predictor1   --foundation PREDICTORS_MEMORY/_foundations/foundation-4ace41bc5518/   --output-dir SIMULATIONS/paused-trained-heuristic-902^C
+(.venv) [lesnik@tpx13 leduc2or3player]$ .venv/bin/python -m leduc evaluate-range \
+  --hands 500 --seed 905 --log-every 40 --no-learn \
+  --target-bot tree:DominikOctober \
+  --observer-bot heuristic \
+  --target-name TreeDominik \
+  --observer-name 'Bot 2 (Heuristic)' \
+  --predictor predictor1 \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-4ace41bc5518/ \
+  --output-dir SIMULATIONS/paused-trained-tree-905
+2026-12-03 09:29:02 | Matchup: observer=Bot 2 (Heuristic) [heuristic] vs target=TreeDominik [tree:DominikOctober]; predicting target
+2026-12-03 09:29:03 | Hand 40/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=0.187 mean=0.371
+2026-12-03 09:29:04 | Hand 80/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=1.000 mean=0.395
+2026-12-03 09:29:05 | Hand 120/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=0.558 mean=0.379
+2026-12-03 09:29:06 | Hand 160/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=0.558 mean=0.395
+2026-12-03 09:29:07 | Hand 200/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=0.227 mean=0.379
+2026-12-03 09:29:09 | Hand 240/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=0.473 mean=0.375
+2026-12-03 09:29:10 | Hand 280/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=0.008 mean=0.387
+2026-12-03 09:29:11 | Hand 320/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=0.814 mean=0.389
+2026-12-03 09:29:12 | Hand 360/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=0.665 mean=0.394
+2026-12-03 09:29:13 | Hand 400/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=0.433 mean=0.396
+2026-12-03 09:29:14 | Hand 440/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=0.355 mean=0.400
+2026-12-03 09:29:15 | Hand 480/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=1.000 mean=0.400
+2026-12-03 09:29:16 | Hand 500/500 | selected=Dominik | population=1.0% archetype_weight=20.7% personal=78.3% | error=0.126 mean=0.404
+{
+  "hands": 500,
+  "starting_target_hands": 100,
+  "predictor": "predictor1",
+  "mean_error": 0.4043580679525681,
+  "baseline_mean_error": 0.6205,
+  "first_20_mean_error": 0.37788086669625554,
+  "last_20_mean_error": 0.5052104340182925,
+  "first_20_baseline_mean_error": 0.6025,
+  "last_20_baseline_mean_error": 0.6525000000000001,
+  "first_20_mean_gain": 0.22461913330374447,
+  "last_20_mean_gain": 0.14728956598170756,
+  "showdown_hands": 224,
+  "postflop_hands": 318,
+  "archetype_counts": {
+    "Dominik": 500
+  },
+  "next_target_hands": 100,
+  "next_hand_archetype": "Dominik",
+  "next_hand_weights": {
+    "population": 0.010351966873705987,
+    "archetype": 0.20703933747412007,
+    "personal": 0.782608695652174
+  },
+  "metric": "0 = exact rank; 1 = no probability assigned to actual rank"
+}
+SIMULATIONS/paused-trained-tree-905
+(.venv) [lesnik@tpx13 leduc2or3player]$ =================================================================
+bash: =================================================================: command not found
+(.venv) [lesnik@tpx13 leduc2or3player]$ .venv/bin/python -m leduc evaluate-range \
+  --hands 500 --seed 909 --log-every 50 --no-learn \
+  --target-bot heuristic \
+  --observer-bot tree:DominikOctober \
+  --target-name 'Bot 2 (Heuristic)' \
+  --observer-name TreeDominik \
+  --predictor populationB \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-4ace41bc5518/ \
+  --output-dir SIMULATIONS/paused-population-heuristic-909
+2026-12-03 09:32:20 | Matchup: observer=TreeDominik [tree:DominikOctober] vs target=Bot 2 (Heuristic) [heuristic]; predicting target
+2026-12-03 09:32:20 | Hand 50/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.276 mean=0.466
+2026-12-03 09:32:21 | Hand 100/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.686 mean=0.451
+2026-12-03 09:32:21 | Hand 150/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.347 mean=0.441
+2026-12-03 09:32:22 | Hand 200/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.407 mean=0.450
+2026-12-03 09:32:23 | Hand 250/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.206 mean=0.468
+2026-12-03 09:32:24 | Hand 300/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.300 mean=0.479
+2026-12-03 09:32:25 | Hand 350/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.000 mean=0.481
+2026-12-03 09:32:26 | Hand 400/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.118 mean=0.476
+2026-12-03 09:32:27 | Hand 450/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.558 mean=0.481
+2026-12-03 09:32:28 | Hand 500/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.522 mean=0.480
+{
+  "hands": 500,
+  "starting_target_hands": 0,
+  "predictor": "populationB",
+  "mean_error": 0.47973223074283244,
+  "baseline_mean_error": 0.61,
+  "first_20_mean_error": 0.5463310762233873,
+  "last_20_mean_error": 0.47376543903180907,
+  "first_20_baseline_mean_error": 0.58,
+  "last_20_baseline_mean_error": 0.6075,
+  "first_20_mean_gain": 0.033668923776612764,
+  "last_20_mean_gain": 0.13373456096819092,
+  "showdown_hands": 187,
+  "postflop_hands": 312,
+  "archetype_counts": {
+    "none": 500
+  },
+  "next_target_hands": 0,
+  "next_hand_archetype": null,
+  "next_hand_weights": null,
+  "metric": "0 = exact rank; 1 = no probability assigned to actual rank"
+}
+SIMULATIONS/paused-population-heuristic-909
+(.venv) [lesnik@tpx13 leduc2or3player]$ .venv/bin/python -m leduc evaluate-range \
+  --hands 500 --seed 903 --log-every 50 --no-learn \
+  --target-bot tree:DominikOctober \
+  --observer-bot heuristic \
+  --target-name TreeDominik \
+  --observer-name 'Bot 2 (Heuristic)' \
+  --predictor populationB \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-4ace41bc5518/ \
+  --output-dir SIMULATIONS/paused-population-tree-903
+2026-12-03 09:33:43 | Matchup: observer=Bot 2 (Heuristic) [heuristic] vs target=TreeDominik [tree:DominikOctober]; predicting target
+2026-12-03 09:33:43 | Hand 50/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.646 mean=0.553
+2026-12-03 09:33:43 | Hand 100/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.153 mean=0.525
+2026-12-03 09:33:44 | Hand 150/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.625 mean=0.529
+2026-12-03 09:33:44 | Hand 200/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.000 mean=0.510
+2026-12-03 09:33:45 | Hand 250/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.895 mean=0.519
+2026-12-03 09:33:46 | Hand 300/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.535 mean=0.528
+2026-12-03 09:33:47 | Hand 350/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.195 mean=0.526
+2026-12-03 09:33:48 | Hand 400/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.535 mean=0.522
+2026-12-03 09:33:50 | Hand 450/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.000 mean=0.522
+2026-12-03 09:33:51 | Hand 500/500 | selected=none | population=100.0% archetype_weight=0.0% personal=0.0% | error=0.584 mean=0.518
+{
+  "hands": 500,
+  "starting_target_hands": 0,
+  "predictor": "populationB",
+  "mean_error": 0.5182593214733089,
+  "baseline_mean_error": 0.6237,
+  "first_20_mean_error": 0.5296310196301122,
+  "last_20_mean_error": 0.4828343096381092,
+  "first_20_baseline_mean_error": 0.595,
+  "last_20_baseline_mean_error": 0.5875,
+  "first_20_mean_gain": 0.06536898036988778,
+  "last_20_mean_gain": 0.10466569036189081,
+  "showdown_hands": 202,
+  "postflop_hands": 316,
+  "archetype_counts": {
+    "none": 500
+  },
+  "next_target_hands": 0,
+  "next_hand_archetype": null,
+  "next_hand_weights": null,
+  "metric": "0 = exact rank; 1 = no probability assigned to actual rank"
+}
+SIMULATIONS/paused-population-tree-903
+(.venv) [lesnik@tpx13 leduc2or3player]$ 

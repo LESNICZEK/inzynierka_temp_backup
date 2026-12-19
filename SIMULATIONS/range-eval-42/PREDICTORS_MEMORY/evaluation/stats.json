@@ -1,0 +1,49 @@
+{
+  "approved_hands": 60,
+  "unique_game_ids": 60,
+  "targets": {
+    "Heuristic": {
+      "archetype": "heuristic",
+      "hand_count": 60,
+      "effective_hands": 32.837082463779836,
+      "weights": {
+        "population": 0.025641025641025605,
+        "archetype": 0.30769230769230776,
+        "personal": 0.6666666666666666
+      },
+      "expert_nll": {
+        "population": 2.0843056855824824,
+        "Dominik": 2.9715597772310023,
+        "heuristic": 2.462682665899217
+      },
+      "mean_unrevealed_entropy": 0.6093401554567237
+    }
+  },
+  "em": {
+    "Heuristic": {
+      "iterations": 16,
+      "weighted_log_likelihood": -59.900104407704056,
+      "likelihood_trace": [
+        -97.37891287644793,
+        -60.40342969482706,
+        -60.11327969558828,
+        -59.98041762685297,
+        -59.92838756748471,
+        -59.90980174704235,
+        -59.9033995576404,
+        -59.90122431068921,
+        -59.900486784057115,
+        -59.90023581657203,
+        -59.90014986089599,
+        -59.900120178324414,
+        -59.900109829367906,
+        -59.90010618137714,
+        -59.90010487926413,
+        -59.900104407704056
+      ],
+      "improvement": 37.47880846874387,
+      "tolerance": 1e-06
+    }
+  },
+  "foundation_path": "PREDICTORS_MEMORY/_foundations/foundation-27ed616ba139"
+}

@@ -1,0 +1,10 @@
+{
+  "hands": 60,
+  "seed": 42,
+  "tree": "DominikOctober",
+  "target": "Heuristic",
+  "observer": "TreeDominik",
+  "foundation_path": "/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player/PREDICTORS_MEMORY/_foundations/foundation-27ed616ba139",
+  "error": "0.5 * sum(abs(prediction - one_hot_actual_rank))",
+  "protocol": "prequential; server rank used only for offline scoring"
+}

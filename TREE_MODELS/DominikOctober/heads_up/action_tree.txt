@@ -1,0 +1,19 @@
+|--- numeric__equity <= 0.65
+|   |--- categorical__call_price_bucket_0_1 <= 0.50
+|   |   |--- numeric__equity <= 0.10
+|   |   |   |--- class: fold
+|   |   |--- numeric__equity >  0.10
+|   |   |   |--- class: continue
+|   |--- categorical__call_price_bucket_0_1 >  0.50
+|   |   |--- categorical__history_last_2_preflop:opp1:check <= 0.50
+|   |   |   |--- class: continue
+|   |   |--- categorical__history_last_2_preflop:opp1:check >  0.50
+|   |   |   |--- class: raise
+|--- numeric__equity >  0.65
+|   |--- numeric__raise_count_this_street <= 1.50
+|   |   |--- numeric__opp1_stack <= 230.00
+|   |   |   |--- class: raise
+|   |   |--- numeric__opp1_stack >  230.00
+|   |   |   |--- class: continue
+|   |--- numeric__raise_count_this_street >  1.50
+|   |   |--- class: continue

@@ -1,6 +1,7 @@
 from PyQt6.QtCore import QTimer
-from PyQt6.QtWidgets import (QHBoxLayout, QLabel, QListWidget, QPushButton,
-                             QSlider, QSplitter, QTextEdit, QVBoxLayout, QWidget)
+from PyQt6.QtWidgets import (QHBoxLayout, QLabel, QLineEdit, QListWidget,
+                             QPushButton, QSlider, QSpinBox, QSplitter,
+                             QTextEdit, QVBoxLayout, QWidget)
 from PyQt6.QtCore import Qt
 
 from ..records import read_jsonl
@@ -9,13 +10,15 @@ from .table import TableWidget
 
 
 class HistoryWindow(QWidget):
-    def __init__(self, log_path, predictor=None):
+    def __init__(self, log_path, controller):
         super().__init__()
         self.setWindowTitle("Full server history")
         self.resize(1050, 720)
-        self.records, self.issues = read_jsonl(log_path)
-        self.records.reverse()
-        self.predictor = predictor
+        self.all_records, self.issues = read_jsonl(log_path)
+        self.all_records.reverse()
+        self.records = list(self.all_records)
+        self.controller = controller
+        self.predictor = controller.predictor
         self.index = 0
         self.event_index = 0
         self.list = QListWidget()
@@ -40,6 +43,8 @@ class HistoryWindow(QWidget):
         self.next_hand.clicked.connect(lambda: self.select_hand(self.index + 1))
         self.play.clicked.connect(self.autoplay)
         self.add.clicked.connect(self.add_record)
+        controller.predictor_import_succeeded.connect(self.import_finished)
+        controller.predictor_import_failed.connect(self.import_failed)
         self.list.currentRowChanged.connect(self.select)
         self.slider.valueChanged.connect(self.seek)
         buttons = QHBoxLayout()
@@ -54,8 +59,20 @@ class HistoryWindow(QWidget):
         right_layout.addWidget(self.position)
         right_layout.addWidget(self.slider)
         right_layout.addLayout(buttons)
+        self.id_filter = QLineEdit()
+        self.id_filter.setPlaceholderText("Game ID or nickname")
+        self.pot_filter = QSpinBox()
+        self.pot_filter.setRange(0, 1000000)
+        self.pot_filter.setPrefix("Minimum pot: ")
+        self.id_filter.textChanged.connect(self.apply_filters)
+        self.pot_filter.valueChanged.connect(self.apply_filters)
+        left = QWidget()
+        left_layout = QVBoxLayout(left)
+        left_layout.addWidget(self.id_filter)
+        left_layout.addWidget(self.pot_filter)
+        left_layout.addWidget(self.list)
         splitter = QSplitter()
-        splitter.addWidget(self.list)
+        splitter.addWidget(left)
         splitter.addWidget(right)
         splitter.setSizes([300, 750])
         layout = QVBoxLayout(self)
@@ -66,6 +83,25 @@ class HistoryWindow(QWidget):
             self.list.setCurrentRow(0)
         else:
             self.add.setEnabled(False)
+
+    def apply_filters(self):
+        text = self.id_filter.text().strip().casefold()
+        minimum = self.pot_filter.value()
+        self.records = [record for record in self.all_records
+                        if record["result"]["pot"] >= minimum
+                        and (not text or text in record["game_id"].casefold()
+                             or any(text in player["name"].casefold()
+                                    for player in record["players"]))]
+        self.list.clear()
+        for record in self.records:
+            names = " vs ".join(player["name"] for player in record["players"]
+                                if player.get("participated", True))
+            result = ", ".join(record["result"]["winner_names"]) or "No contested winner"
+            self.list.addItem(f"{record['finished_at'][:16]}  {names}\n{result}")
+        self.details.setPlainText("No matching hands" if not self.records else "")
+        self.add.setEnabled(False)
+        if self.records:
+            self.list.setCurrentRow(0)
 
     def select_hand(self, index):
         if self.records:
@@ -98,8 +134,11 @@ class HistoryWindow(QWidget):
             self.slider.setValue(self.event_index)
         humans = [player for player in record["players"]
                   if player.get("participated", True) and player.get("kind") == "human"]
+        if not self.controller.predictor_import_busy:
+            self.add.setText("Add to current predictor")
         self.add.setEnabled(bool(self.predictor and record["player_count"] == 2
-                                 and len(humans) == 1))
+                                 and len(humans) == 1
+                                 and not self.controller.predictor_import_busy))
 
     def step(self, amount):
         if self.records:
@@ -133,6 +172,18 @@ class HistoryWindow(QWidget):
         record = self.records[self.index]
         human = next(player for player in record["players"]
                      if player.get("participated", True) and player.get("kind") == "human")
-        result = self.predictor.import_hand(record, human["seat"])
-        self.add.setText("Added" if result["changed"] else "Already in predictor")
-        self.add.setEnabled(False)
+        if self.controller.import_to_predictor(record, human["seat"]):
+            self.add.setText("Adding...")
+            self.add.setEnabled(False)
+
+    def import_finished(self, result):
+        record = self.records[self.index]
+        if record["game_id"] == result["game_id"]:
+            self.add.setText("Added" if result["changed"] else "Already in predictor")
+        else:
+            self.show_prefix()
+
+    def import_failed(self, message):
+        self.add.setText("Add to current predictor")
+        self.show_prefix()
+        self.position.setText("Predictor import failed: " + message)

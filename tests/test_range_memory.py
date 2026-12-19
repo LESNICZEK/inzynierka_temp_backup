@@ -1,4 +1,5 @@
 import json
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -65,3 +66,17 @@ def test_no_memory_is_created_without_explicit_import(tmp_path):
     assert memory.records() == []
     assert not memory.games_path.exists()
     assert memory.targets() == {}
+
+
+def test_concurrent_imports_are_serialized_across_instances(tmp_path):
+    shared_foundation = foundation(tmp_path)
+    first = PredictorMemory("one", shared_foundation, root=tmp_path)
+    second = PredictorMemory("one", shared_foundation, root=tmp_path)
+    record = server_record()
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        results = list(executor.map(
+            lambda memory: memory.import_hand(record, 0), [first, second]))
+    assert sum(result["changed"] for result in results) == 1
+    assert len(first.records()) == 1
+    assert first.stats_path.is_file()
+    assert first.models_path.is_file()

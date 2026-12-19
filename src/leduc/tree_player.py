@@ -1,7 +1,7 @@
 from .players import Player
 from .tree.artifacts import load_artifact
+from .tree.fast import FastModel
 from .tree.features import build_features
-from .tree.train import frame, smoothed_proba
 
 
 class TreePlayer(Player):
@@ -11,13 +11,16 @@ class TreePlayer(Player):
             raise ValueError("TreePlayer currently supports heads-up games only")
         self.artifact = payload if payload is not None else load_artifact(artifact_path)
         self.features = self.artifact["features"]
+        self.action_model = FastModel(self.artifact["action_model"], self.features,
+                                      self.artifact["action_alpha"])
+        sizing = self.artifact["sizing_model"]
+        self.sizing_model = FastModel(sizing, self.features,
+                                      self.artifact.get("sizing_alpha", 0)) if sizing else None
 
     def choose_action(self, view):
         row = build_features(view)
-        model = self.artifact["action_model"]
-        probabilities = smoothed_proba(model, [row], self.features,
-                                       self.artifact["action_alpha"])[0]
-        action = model.named_steps["tree"].classes_[probabilities.argmax()]
+        probabilities = self.action_model.probabilities(row)
+        action = self.action_model.classes[probabilities.argmax()]
         if action == "continue":
             return {"action": "check_call"}
         if action == "fold":
@@ -26,10 +29,10 @@ class TreePlayer(Player):
             return {"action": "check_call"}
         if "raise" not in view["legal_actions"]:
             return {"action": "check_call"}
-        sizing = self.artifact["sizing_model"]
+        sizing = self.sizing_model
         if sizing is not None:
-            probabilities = smoothed_proba(sizing, [row], self.features)[0]
-            outcome = sizing.named_steps["tree"].classes_[probabilities.argmax()]
+            probabilities = sizing.probabilities(row)
+            outcome = sizing.classes[probabilities.argmax()]
         else:
             outcomes = self.artifact["sizing_classes"]
             if not outcomes:

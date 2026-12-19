@@ -1,8 +1,8 @@
 # Leduc research workflow tutorial
 
-This tutorial starts with a fresh checkout and walks through playing, tree training,
-range-foundation training, explicit predictor imports, and CLI evaluation. Run every
-command from the project root, `leduc2or3player/`.
+This tutorial starts with a fresh checkout and walks through playing, human-results
+analysis, tree training, range-foundation training, and explicit predictor imports. Run
+every command from the project root, `leduc2or3player/`.
 
 ## 1. Scope and terminology
 
@@ -63,17 +63,26 @@ Quick search is useful for checking the complete workflow:
 .venv/bin/python -m leduc train-tree --name Dominik --log games.jsonl --quick
 ```
 
-For the slower, full hyperparameter search, omit `--quick`:
+For the slower, full hyperparameter search, omit `--quick`. Date filters select a
+snapshot: `--before 2026-11-01` excludes hands finished on or after that date, while
+`--after` excludes earlier hands. For example, train pre-November Dominik artifacts in
+a separate directory:
 
 ```bash
-.venv/bin/python -m leduc train-tree --name Dominik --log games.jsonl
+.venv/bin/python -m leduc train-tree --name Dominik --log games.jsonl \
+  --before 2026-11-01 --output TREE_MODELS/DominikOctober/heads_up
 ```
 
-These are the only two tree-search modes. Quick search tries fewer configurations and
+Add `--after 2026-10-01` as well to exclude September and earlier hands. These are the
+only two tree-search modes. Quick search tries fewer configurations and
 uses reduced repetition; full search explores the declared search space more
 thoroughly. Full search costs more time and does not guarantee better generalization.
 Both modes use hand-grouped validation and write a fresh deployment model fitted on all
-eligible decisions after evaluation.
+eligible decisions after evaluation. Full search uses five shuffled stratified
+hand-grouped folds with four repeats when data supports them; quick mode uses one
+three-fold pass. Leaf smoothing is selected from the declared grid inside validation.
+Training prints the eligible dataset size, original/compact action and sizing search
+phases, configuration progress, and deployment fitting so long searches are observable.
 
 Both commands write:
 
@@ -90,8 +99,14 @@ TREE_MODELS/Dominik/heads_up/
 ```
 
 `report.txt` is the short summary. `metrics.json` contains dataset exclusions, feature
-selection, evaluation labels, and available action metrics. `provenance.json` records
-the source hash and configuration. Load only trusted project-local joblib artifacts.
+selection, evaluation labels, and available action metrics. Action and conditional
+sizing searches both use hand-grouped validation; sizing is trained only on actual
+raises and has its own joint size/all-in metrics. The exported trees and importance
+CSVs use readable encoded feature names. `provenance.json` records the source hash and
+configuration. Load only trusted project-local joblib artifacts.
+
+A trained tree directory is self-contained for GUI/simulation inference; the original
+root `games.jsonl` is needed to retrain it, not to load and play it.
 
 ### 4.2 Heuristic bot tree
 
@@ -149,10 +164,17 @@ SIMULATIONS/<run_id>/
 └── summary.txt
 ```
 
+The CLI reports simulation progress every 100 completed base spots and at the end.
+Tree inference uses the fitted tree and encoder directly through the fast inference
+path; this avoids rebuilding a pandas/scikit-learn prediction frame for every decision,
+but is not a claim of a particular benchmark speedup.
+
 `summary.txt` is the convenient result overview. Chips per hand and the paired,
 base-spot-clustered confidence interval are more informative than raw win count. The
-interval accounts for rotations sharing cards, stacks, and positions. Tree policies
-remain invalid in three-player simulations.
+interval accounts for rotations sharing cards, stacks, and positions. A positive point
+estimate does **not** establish a reliable edge while its 95% interval includes zero;
+increase the number of base spots and inspect the paired interval. Tree policies remain
+invalid in three-player simulations.
 
 ## 5. Train and locate a range foundation
 
@@ -189,7 +211,12 @@ an explicit destination with `--output PATH`.
 Foundations are immutable: writing another model over an existing version is rejected.
 Changed source data produces a new hash-based version. Foundation metrics include
 in-sample public-hand NLL diagnostics, useful for sanity checks but not proof of
-held-out predictive quality.
+held-out predictive quality. NLL (negative log likelihood) measures how unlikely the
+observed public behavior is under a model: lower is better, but it is neither chip-win
+rate nor hidden-card accuracy.
+
+A saved foundation directory is self-contained for range inference; root `games.jsonl`
+is required to train a new foundation, not to load this artifact.
 
 ## 6. Play with ranges and explicit predictor memory
 
@@ -205,7 +232,7 @@ A tree opponent can be used in the same workflow:
 
 ```bash
 .venv/bin/python -m leduc gui --players 2 --nickname Dominik \
-  --bots tree:Dominik --bot-names TreeDominik \
+  --bots tree:DominikOctober --bot-names TreeDominikOctober \
   --foundation "$FOUNDATION" --predictor predictor1 --log games.jsonl
 ```
 
@@ -213,7 +240,12 @@ A tree opponent can be used in the same workflow:
 Without `--foundation`, play still works but the J/Q/K range bars are unavailable and
 should be hidden rather than displaying invented defaults. With a foundation, the bars
 are normalized J/Q/K probabilities and sum to 100% (apart from display rounding).
-Range UI and personal imports remain heads-up-only.
+Range UI and personal imports remain heads-up-only. With approved target memory,
+live prediction blends population, the selected archetype, and personal candidate
+weights before normalization. A minimalist table above the final bars shows each
+expert's mixture weight and J/Q/K percentages. Range statistics, support, expert NLL,
+and uncertainty are available in **Predictor memory**; there is no live Concentration
+display.
 
 During live play only the human's card, public information, and genuine showdown cards
 are visible. **No hand is imported automatically** at startup, at hand completion, or
@@ -222,8 +254,9 @@ when History is opened. To adapt a predictor:
 1. Finish an eligible heads-up hand and click **Add to predictor** in the live window;
    or open **History**, select a completed heads-up record, and click **Add to current
    predictor**.
-2. Wait for **Added**. A repeated import reports **Already in predictor** and does not
-   change hand counts or model weights.
+2. The import runs in the background and shows **Adding...**; New hand/Restart wait until
+   it finishes. **Added** means the upgraded model will be used by the next hand. A repeated
+   import reports **Already in predictor** and does not change hand counts or model weights.
 3. Inspect **Predictor memory** to see the approved observer records and statistics.
 
 The current live hand does not train the model that is predicting it. Failed imports
@@ -247,47 +280,40 @@ observer-view records. The other model/statistics files are derived caches. A fo
 uncontested target card stays unknown; a target card appears only after a genuine
 showdown reveal. Different predictor IDs have separate memories, and changing the
 foundation path creates a different experimental configuration rather than silently
-relabeling old observations.
+relabeling old observations. Personal rebuilds and subsequent imports require this
+observer log (plus the selected foundation and any new server hand being imported);
+root `games.jsonl` is not a substitute for approved observer memory.
 
-## 7. Evaluate a predictor from the CLI
+## 7. Analyze human results and inspect predictor learning
 
-Predictor evaluation is deliberately a **CLI workflow**, not a GUI training action:
+Measure Dominik's observed heads-up results against heuristic opponents with:
 
 ```bash
-.venv/bin/python -m leduc evaluate-predictor --predictor predictor1 \
-  --foundation "$FOUNDATION"
+.venv/bin/python -m leduc analyze-human --name Dominik --log games.jsonl
 ```
 
-Both options are required. Use the same foundation directory recorded for the
-predictor. The command prints the predictor's `stats.json`; no games are imported and
-no foundation is retrained by this command.
+Optional `--before` and `--after` ISO date filters have the same inclusive/exclusive
+meaning as tree training. The JSON report summarizes hands, net chips, mean and median
+net chips, and a bootstrap interval overall, by opponent, and by month. These observed
+results are not proof of a reliable edge.
 
-Interpret the report as follows:
+Range information is inspected in the GUI's **Predictor memory**, not by an evaluation
+CLI. Every successful Add immediately refits personal models and statistics; no
+evaluation or retraining command is needed after adding hands. `evaluate-predictor`
+has been removed. `analyze-human` analyzes dataset chip results and does not fit or
+evaluate a personal predictor.
 
-- `approved_hands` and `unique_game_ids`: explicit memory size and duplicate check.
-- Per-target `hand_count`: raw approved hands, which drive the population/archetype/
-  personal blend. `effective_hands`: recency-weighted sample size; it is not the raw
-  count and does not drive the blend thresholds.
-- `weights`: the current population, archetype, and personal mixture weights. Personal
-  weight starts only after the first 10 approved hands.
-- `expert_nll`: recency-weighted mean public-hand negative log likelihood for each
-  foundation expert. **Lower is better** for explaining observed public actions; it is
-  not a chip-win rate or direct hidden-card accuracy score.
-- `archetype`: the lower-NLL choice between Dominik and heuristic. Population remains
-  a separate blend component.
-- `em.iterations`, `improvement`, `tolerance`, and `weighted_log_likelihood`: fitting
-  diagnostics. Convergence means the optimizer stopped according to its criterion, not
-  that the inferred hidden cards are certainly correct.
-- `mean_unrevealed_entropy`: uncertainty over latent J/Q/K responsibilities. Lower
-  means more concentrated estimates, not necessarily more accurate estimates.
-
-Public-behavior NLL can be computed without knowing hidden cards. Rank log loss, Brier
-score, top-rank accuracy, and calibration are meaningful only for genuine showdowns
-using the pre-reveal range; showdown samples are selected and must not be presented as
-performance on every hand. Never assign rank accuracy to folded or otherwise hidden
-cards. In-sample replay, EM confidence, and a high bar percentage are not independent
-held-out evidence. Small memories, sparse contexts, backoff, and behavioral drift can
-all leave substantial uncertainty.
+In Predictor memory, raw approved-hand counts drive the population/archetype/personal
+blend, while effective hands reflect recency weighting. Expert NLL is recency-weighted
+public-hand negative log likelihood: lower means the expert assigned greater likelihood
+to the observed action sequence. For example, an observed action with probability 0.8
+has NLL `-ln(0.8) = 0.223`; probability 0.2 has NLL `1.609`. It is not a percentage or
+accuracy score. It does not measure chips won or directly reveal
+hidden-card accuracy. EM convergence and lower entropy describe optimization and
+uncertainty, not proof that an unrevealed card was inferred correctly. Any rank
+accuracy, log loss, Brier score, or calibration metric applies only to genuine
+showdowns using the pre-reveal range; never interpret it as accuracy on folded cards.
+In-sample replay, sparse support/backoff, and behavioral drift still limit confidence.
 
 ## 8. Live table and full-history presentation
 
@@ -295,8 +321,17 @@ The UI presents a green visual table with the human at the bottom and
 bots across the top. A readable live action feed states actions in chronological order
 with street and amount context, supplementing the compact table and legal controls.
 
-**History** is the objective full-server replay. Select a completed record and use
-Previous/Next or Autoplay to reconstruct it action by action. Unlike live play and
+Range explanations are evidence traces, not generic player stereotypes. Up to three
+highest-impact rows appear in a scrollable table with **Situation**, **Impact %**, and
+**What Happened** columns. Situation identifies the target opponent's street, position,
+board, prior line, and call or aggressive size/all-in details. What Happened always gives
+exact before/after percentages for all of J, Q, and K, including small changes. **Range
+impact** is `0.5 * sum(abs(after[rank] - before[rank]))` over J/Q/K: the probability mass
+moved by the evidence, not an accuracy score.
+
+**History** is the objective full-server replay. Filter by game ID/nickname or minimum
+final pot, select a completed record, and use Previous/Next or Autoplay to reconstruct
+it action by action. Unlike live play and
 Predictor memory, this explicitly privileged browser shows **all dealt cards**,
 including folded and uncontested cards. Replay still reconstructs the action timeline
 from its event prefix; seeing server cards in this browser does not make them legal
@@ -308,15 +343,134 @@ This distinction is intentional:
 - full server History: all cards and action-by-action replay;
 - Predictor memory: only explicitly imported observer-legitimate information.
 
-## 9. Practical checklist
+## 9. Train as a spectator
+
+An audience observer has no private-card blocker. It sees public actions, the revealed board,
+and genuine showdown cards only. Import 100 completed heads-up hands from a server log:
+
+```bash
+.venv/bin/python -m leduc observe-range --hands 100 \
+  --log SIMULATIONS/run-99/games.jsonl --predictor audienceA \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-SOURCE_HASH
+```
+
+Every watched hand creates two target-specific records: one for each player. Thus 100 games
+of X versus Y provide 100 examples for X and 100 for Y, stored as 200 target-hand records.
+Repeated imports are idempotent per game and target. Folded cards remain null, observer cards
+are null, and showdown reveals are the only target labels. Three-handed records are rejected.
+
+To compare audience training with a fresh predictor, evaluate both on the same new seed.
+Predictor A uses its persistent spectator memory:
+
+```bash
+.venv/bin/python -m leduc evaluate-range --hands 60 --seed 101 --log-every 10 \
+  --target-bot heuristic --observer-bot tree:DominikOctober \
+  --target-name Heuristic --observer-name TreeDominik \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-SOURCE_HASH \
+  --predictor audienceA --output-dir SIMULATIONS/audienceA-eval-101
+```
+
+Predictor B omits `--predictor` and therefore starts fresh:
+
+```bash
+.venv/bin/python -m leduc evaluate-range --hands 60 --seed 101 --log-every 10 \
+  --target-bot heuristic --observer-bot tree:DominikOctober \
+  --target-name Heuristic --observer-name TreeDominik \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-SOURCE_HASH \
+  --output-dir SIMULATIONS/freshB-eval-101
+```
+
+Compare `mean_error`, `baseline_mean_error`, and early/late mean gains in their summaries.
+The same seed gives the same deals and policy randomization. Spectator training can select
+different models and therefore does not promise improvement on every finite sample.
+
+Add `--no-learn` to any evaluation for a paused, read-only model. It writes reports and audit
+hands but never imports them, so archetype and mixture weights stay fixed. With a new
+`--predictor populationB --no-learn`, the named predictor remains empty and population-only.
+Evaluating two targets against both predictors requires four runs; at 200 hands each, that
+is 800 scored hands in total.
+
+## 10. Measure prediction error as memory grows
+
+Run a fresh sequential experiment where TreeDominik observes 200 hands against Heuristic:
+
+```bash
+.venv/bin/python -m leduc evaluate-range --hands 200 --seed 42 --log-every 10 \
+  --target-bot heuristic --observer-bot tree:DominikOctober \
+  --target-name Heuristic --observer-name TreeDominik \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-SOURCE_HASH
+```
+
+All four target/observer strategy and nickname arguments are required. `--target-bot` and
+`--observer-bot` accept `heuristic` or `tree:STRATEGY`. `--output-dir PATH` chooses an explicit
+new destination. Otherwise the command creates `SIMULATIONS/range-eval-SEED` and refuses
+to overwrite an existing run.
+
+Every hand is predicted **before** that hand is imported. The model sees only the observer
+card and public actions. After the final observed action, the server card scores the saved
+range offline and the redacted hand is then added to fresh experiment memory. Folded cards
+are scored only as an explicitly privileged simulation diagnostic; they are never inserted
+into predictor memory. Both seat rotations are used, and recency follows experiment order.
+
+The error is probability mass away from the actual rank:
+
+```text
+0.5 × (|ΔJ| + |ΔQ| + |ΔK|) between prediction and the actual one-hot rank
+```
+
+It ranges from 0 to 1. Exact prediction scores 0; assigning no probability to the actual
+rank scores 1. For example, `J=50%, Q=25%, K=25%` with an actual J scores 0.5.
+
+`prediction_error.svg` contains three lines:
+
+- **Blue cumulative mean:** average error through each hand; downward is improvement.
+- **Orange 20-hand rolling mean:** recent behavior; more responsive but noisier.
+- **Gray no-learning baseline:** the same measurement using card availability without
+  behavioral evidence. A lower blue/orange line than gray indicates learning is helping.
+
+Compare error reduction against the gray baseline, not just early versus late blue values:
+some groups of deals are intrinsically easier. `summary.json` includes first/last-20
+baseline errors and mean gains to make this distinction explicit.
+
+Console logs show the archetype and population/archetype/personal weights actually used
+for that hand. Archetype selection can begin with the first imported hand; it does not wait
+for five hands. At 20 approved hands the weights are 14.3% population, 57.1% archetype,
+and 28.6% personal. Selection compares public-action NLL, not revealed-card accuracy.
+
+The output also contains `predictions.csv`, `summary.json`, `config.json`, audit
+`games.jsonl`, and isolated observer memory under `PREDICTORS_MEMORY/evaluation/`.
+
+To build upon an existing on-disk predictor instead, provide its ID and a new seed/output:
+
+```bash
+.venv/bin/python -m leduc evaluate-range --hands 60 --seed 43 --log-every 10 \
+  --target-bot heuristic --observer-bot tree:DominikOctober \
+  --target-name 'Bot 2 (Heuristic)' --observer-name TreeDominik \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-SOURCE_HASH \
+  --predictor predictor1 --output-dir SIMULATIONS/range-eval-predictor1-43
+```
+
+New hands are appended to that persistent predictor; report files still go to the new output
+directory. Replaying game IDs already in
+memory is rejected because they would contaminate prediction-before-learning evaluation.
+`summary.json` reports the starting and final target-hand counts.
+
+Progress messages use local `YYYY-MM-DD hh:mm:ss` timestamps. Evaluation lines distinguish
+`selected=heuristic` from `archetype_weight=...`. Every import also logs its approved-hand
+count and elapsed fitting seconds. Import `k` refits EM over all `k` approved hands, so a
+sequence of imports has roughly quadratic cumulative work even with bounded EM iterations;
+larger existing memories therefore make later imports slower.
+
+## 11. Practical checklist
 
 1. Collect valid heads-up records with the exact target nickname.
 2. Train Dominik and/or Heuristic trees; use `--quick` only for the shorter search.
 3. Check `TREE_MODELS/<strategy>/heads_up/report.txt` and `metrics.json`.
 4. Train a foundation and preserve the actual printed version path.
 5. Start the GUI with explicit `--foundation` and `--predictor` values.
-6. Add completed hands only through the explicit Add buttons.
-7. Evaluate with `evaluate-predictor` and interpret NLL, uncertainty, sample selection,
-   and in-sample limitations together.
-8. Use fair-rotation simulations for policy performance; tree imitation accuracy and
-   range NLL do not measure chips won.
+6. Add completed hands only through the explicit Add buttons; each Add retrains
+   personal models automatically.
+7. Inspect range information in Predictor memory and interpret NLL, uncertainty,
+   showdown-only metrics, and in-sample limitations together.
+8. Use `analyze-human` for observed chip baselines and fair-rotation simulations for
+   policy performance; tree imitation accuracy and range NLL do not measure chips won.

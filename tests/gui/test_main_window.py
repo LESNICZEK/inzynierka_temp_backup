@@ -1,4 +1,7 @@
+import threading
+
 import pytest
+from PyQt6.QtCore import Qt
 
 from leduc.game import Game
 from leduc.gui.controller import GameController
@@ -23,7 +26,7 @@ def finish_hand(qtbot, window):
     try:
         qtbot.waitUntil(lambda: window.controller.record is not None, timeout=3000)
     except Exception:
-        raise AssertionError(window.activity.toPlainText() + " " + window.status.text() +
+        raise AssertionError(window.status.text() +
                              " " + str(window.controller.game.events) +
                              f" queue={window.controller.human.actions.qsize()} closed={window.controller.human.closed} running={window.controller.thread.isRunning()}")
 
@@ -80,6 +83,94 @@ def test_new_hand_carries_stacks_and_restart_resets(qtbot, tmp_path):
     control.restart()
     assert control.game.starting_stacks == [30, 30]
     assert control.dealer == 0
+    window.close()
+
+
+def test_range_panel_shows_expert_weights_and_precise_evidence(qtbot, tmp_path):
+    from leduc.range.model import CountModel, RangeInference
+    model = CountModel()
+    control = controller(tmp_path)
+    control.foundation = model
+    window = MainWindow(control)
+    qtbot.addWidget(window)
+    spot = {"street": "preflop", "board_rank": "none", "position": "first",
+            "facing": "yes", "call_to_pot_bucket": "(0,.25]", "spr_bucket": "8+",
+            "raise_count": "0", "last_aggressor": "observer",
+            "preflop_aggressor": "observer", "preflop_closer": "none",
+            "can_raise": True, "history_full": "preflop:observer:bet:false:very_small",
+            "history_last_3": "preflop:observer:bet:false:very_small",
+            "history_last_2": "preflop:observer:bet:false:very_small",
+            "history_last_1": "preflop:observer:bet:false:very_small",
+            "pot": 4, "to_call": 1}
+    for _ in range(20):
+        model.add(spot, "J", "call")
+        model.add(spot, "Q", "fold")
+        model.add(spot, "K", "fold")
+    control.inference = RangeInference(model, "Qh")
+    control.inference.update(spot, "call", ["fold", "call"], event={
+        "action": "call", "paid": 1, "pot_before": 4})
+    window.update_range(control.inference.range())
+    assert window.expert_cells["population"][1].text() == "100.0%"
+    assert not window.evidence_table.isHidden()
+    assert window.reasons.isHidden()
+    assert window.evidence_table.rowCount() == 1
+    headers = [window.evidence_table.horizontalHeaderItem(column).text()
+               for column in range(3)]
+    assert headers == ["Situation", "Impact %", "What Happened"]
+    situation = window.evidence_table.item(0, 0).text()
+    assert "PREFLOP" in situation
+    assert "SMALL CALL" in situation
+    assert window.evidence_table.item(0, 1).text().endswith("%")
+    movement = window.evidence_table.item(0, 2).text()
+    assert movement.count("→") == 3
+    assert all(rank + ":" in movement for rank in "JQK")
+    policy = window.evidence_table.verticalScrollBarPolicy()
+    assert policy == Qt.ScrollBarPolicy.ScrollBarAsNeeded
+    window.close()
+
+
+def test_predictor_import_runs_in_background_and_upgrades_next_hand(qtbot, tmp_path):
+    from leduc.range.foundation import atomic_gzip_json
+    from leduc.range.memory import PredictorMemory
+    from leduc.range.model import CountModel
+    foundation_path = tmp_path / "foundation"
+    foundation_path.mkdir()
+    atomic_gzip_json(foundation_path / "model.json.gz", {
+        "format": "leduc-range/1", "models": {
+            name: CountModel().counts for name in ["population", "Dominik", "heuristic"]}})
+    memory = PredictorMemory("one", foundation_path, root=tmp_path)
+    control = controller(tmp_path)
+    control.predictor = memory
+    control.foundation = memory.foundations["population"]
+    control.foundations = memory.foundations
+    game = Game([20, 20], hole_cards=["Qh", "Js"], board="Kh",
+                names=["Human", "Bot"], player_kinds=["human", "bot"])
+    while not game.complete:
+        game.apply({"action": "check_call"})
+    control.record = game.server_record()
+    window = MainWindow(control)
+    qtbot.addWidget(window)
+    window.add_button.setEnabled(True)
+    started = threading.Event()
+    release = threading.Event()
+    original_import = memory.import_hand
+
+    def slow_import(record, observer_seat):
+        started.set()
+        release.wait(3)
+        return original_import(record, observer_seat)
+
+    memory.import_hand = slow_import
+    window.add_button.click()
+    qtbot.waitUntil(started.is_set, timeout=1000)
+    assert window.add_button.text() == "Adding..."
+    assert not window.new_button.isEnabled()
+    assert not control.new_hand()
+    release.set()
+    qtbot.waitUntil(lambda: window.add_button.text() == "Added", timeout=3000)
+    assert window.new_button.isEnabled()
+    assert control.new_hand()
+    assert control.range_hand_count == 1
     window.close()
 
 
