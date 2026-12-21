@@ -134,7 +134,8 @@ def evaluate_predictions(hands, foundation_path, target_bot, observer_bot,
         elif policy != "heuristic":
             raise ValueError(f"Unknown policy: {policy}")
     memory_root = root if predictor else output
-    memory = PredictorMemory(predictor or "evaluation", foundation_path, root=memory_root)
+    memory = PredictorMemory(predictor or "evaluation", foundation_path,
+                             root=memory_root, read_only=no_learn)
     planned_ids = {f"range-eval-{seed}-{index:08d}" for index in range(hands)}
     existing_records = memory.records()
     existing_ids = {record["game_id"] for record in existing_records}
@@ -190,7 +191,7 @@ def evaluate_predictions(hands, foundation_path, target_bot, observer_bot,
                "archetype_weight": weights["archetype"],
                "personal_weight": weights["personal"]}
         rows.append(row)
-        append_jsonl(output / "games.jsonl", record)
+        append_jsonl(output / "games.jsonl", record, unique=False)
         if not no_learn:
             memory.import_hand(record, observer_seat)
         if (index + 1) % log_every == 0 or index + 1 == hands:

@@ -12,7 +12,3 @@ NEVER use python typing. Everything must be untyped.
 We need simple code python that even a first-year comp-sci student would be able to understand. Do not use overcomplicated stuff. Always aim for as few lines as possible, and as simplest lines as possible that get the job done exactly good.
 
 You treat git as read only - never add files, switch branches or make commits. I manage that myself.
-
-Use subagents for small, focused mechanical tasks instead of filling the main model's context with routine output. Use `explore` for directory browsing, code searches, and reading logs. Use `general` for tests, program runs, and batches of commands. Both default to GLM-5.3-Flash Thinking through the project opencode.jsonc.
-
-For difficult reasoning, architecture, statistical correctness, and ambiguous debugging, explicitly override the `general` subagent with the main session's full-power model instead of using Flash. Give every subagent a complete focused prompt and non-overlapping work. The main agent remains responsible for reviewing results, making design decisions, and ensuring that the complete test suite has actually run before handover.

@@ -86,7 +86,7 @@ class GameController(QObject):
         self.range_hand_count = 0
         if self.foundation and len(self.players) == 2:
             if self.predictor:
-                target_data = self.predictor.targets().get(self.nicknames[1])
+                target_data = self.predictor.snapshot(self.nicknames[1])
                 if target_data:
                     self.range_hand_count = target_data["hand_count"]
                     if self.foundations:

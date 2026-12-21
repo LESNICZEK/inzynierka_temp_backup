@@ -1123,28 +1123,26 @@ The sum over rank occurs after multiplying the whole sequence, not after averagi
 This marginal likelihood serves three purposes:
 
 - comparing population/Dominik/heuristic on public hands;
-- EM responsibilities for hidden personal cards;
+- posterior responsibilities for hidden personal cards;
 - public-information evaluation that needs no hidden label.
 
 At genuine showdown, the sum collapses to the shown rank. At non-showdown, every physically possible rank remains latent.
 
-### 11.8 Personal EM learning
+### 11.8 Online personal learning
 
-For each approved target nickname, personal statistics are fitted from its observer records:
+Each approved observer record updates one target exactly once, in import order.
+The settings live in `src/leduc/model_spec.py`. A showdown has weight 1.
+An unrevealed hand has weight `NON_SHOWDOWN_WEIGHT` (0.5).
 
-1. Initialize from the selected reference behavior and declared smoothing.
-2. **E-step:** compute each hand's public posterior responsibilities over J/Q/K using the complete public target sequence.
-3. **M-step:** add fractional action and sizing counts to every applicable backoff level.
-4. Recompute distributions and weighted public-hand likelihood.
-5. Repeat until the declared likelihood tolerance or iteration cap is reached.
+1. Update each foundation expert's weighted mean public NLL and select the archetype.
+2. Combine that immutable reference with the target's previous personal counts.
+3. For hidden cards, compute J/Q/K probabilities once from the complete public sequence.
+   A shown K gives exactly (0, 0, 1).
+4. Add the weighted probabilities to each target action and sizing at every backoff level.
+   For example, hidden probabilities (.14, .14, .72) add (.07, .07, .36).
 
-For a non-showdown hand with final responsibilities J=.14, Q=.14, K=.72, each target action contributes .14 to J's count for that action, .14 to Q, and .72 to K. It never becomes a fabricated hard K label.
-
-For a shown K, responsibilities are exactly J=0, Q=0, K=1.
-
-Live prediction uses only the current prefix. Retrospective training may use the complete approved public hand to calculate responsibilities, but never an unrevealed target card.
-
-EM cannot create information that is fundamentally unidentifiable. Smoothing, foundation anchors, genuine showdowns, nonzero legal priors, and uncertainty diagnostics are mandatory. A high-confidence soft assignment is not reported as an observed card.
+A later archetype change replaces only the reference. Earlier assignments stay fixed.
+Live prediction uses the observed prefix and a snapshot taken before the hand.
 
 ### 11.9 Recency
 
@@ -1162,9 +1160,10 @@ Examples:
 - 60 hands old: .25;
 - 90 hands old: .125.
 
-Hands are ordered by `finished_at`, then `game_id`, not import order. Therefore importing the same hands in a different order gives the same model.
-
-Recency multiplies personal M-step counts and the public-hand NLL used for archetype selection. EM convergence uses the weighted likelihood.
+Each target has its own import clock. A late history import counts as new evidence.
+Each context stores the last clock value at which it changed. Reads and updates
+apply decay for the elapsed hands. Only updated contexts need a disk write.
+`evidence_weight` sums recency times the showdown or hidden weight.
 
 The 10/5/25 blend uses **raw unique approved hand count**, not recency-effective count. Otherwise an old large history could never enter the personal stage. GUI stats show both raw count and effective recent count:
 
@@ -1178,9 +1177,9 @@ A separate effective-sample diagnostic may use `sum(w)^2 / sum(w^2)` and must no
 
 For target nickname `Kuba`:
 
-1. Gather all approved Kuba hands in the current predictor.
+1. Read the new approved Kuba observation.
 2. Compute each foundation expert's marginal public-hand NLL.
-3. Weight each hand by recency.
+3. Decay previous evidence and add the new loss with the hand weight.
 4. Select Dominik or heuristic with the lowest weighted mean NLL.
 5. Report population NLL as a baseline even though population has its own separate blend component.
 
@@ -1242,7 +1241,7 @@ PREDICTORS_MEMORY/
 └── <predictor_id>/
     ├── config.json
     ├── observer_games.jsonl
-    ├── personal_models.json.gz
+    ├── online.sqlite3
     └── stats.json
 ```
 
@@ -1256,7 +1255,12 @@ Every predictor directory contains:
 - personal target models, weights, and diagnostics;
 - no hidden target card unless genuinely shown.
 
-Imports are idempotent by `game_id`. A duplicate click changes no model or counts. Model/cache writes use temporary files and atomic replacement. A per-predictor thread/file write lock serializes the complete read-fit-append-cache operation across GUI entry points and processes. Import errors do not partially update counts. The current implementation deliberately rebuilds from observer source records: import `k` performs expert NLL and every EM iteration over all `k` hands, so sequential imports have roughly quadratic cumulative work. Timestamped start/finish logs expose this cost rather than hiding it.
+Imports are idempotent by (game ID, target seat). A thread and file lock serialize
+imports. SQLite holds the seen IDs, target summaries, context counts and processed
+log offset. Startup loads this cache and processes only an uncached tail, if present.
+A legacy observer log needs a single pass to create this cache. The old gzip model
+is ignored. Use `replay-range` with a fresh predictor ID to preserve the original.
+Paused evaluation of a legacy log keeps the reconstructed state in memory.
 
 ### 11.13 Import rules
 
@@ -1346,7 +1350,7 @@ Personal diagnostics:
 - showdown/non-showdown/fold-ended counts;
 - expert NLL values and selected archetype;
 - exact three blend weights;
-- EM iterations, likelihood improvement, and tolerance;
+- effective hands, weighted evidence and mean hidden-rank entropy;
 - mean posterior entropy on unrevealed hands;
 - support by backoff level;
 - prequential prediction-before-learning evaluation where feasible.
@@ -1450,7 +1454,7 @@ Live inference combines population, selected-archetype, and personal candidate w
 
 Explanations show up to three highest-impact rows. Each table row describes the target opponent's exact street, position, board, relevant prior line, call or aggressive size, and all-in state, with exact before/after percentages for all three ranks. Range impact is `0.5 × sum(abs(after - before))`: probability mass moved, not accuracy or confidence. The table scrolls so long content remains accessible. Generic stereotypes are forbidden when the matched rank-conditional distributions do not support them.
 
-Full history supports filtering by game-ID/nickname substring and minimum final pot. Predictor inspection is part of the GUI; importing approved hands rebuilds personal caches in the background. The separate `evaluate-range` command creates fresh experimental memory and never imports the user's predictor implicitly.
+Full history supports filtering by game-ID/nickname substring and minimum final pot. Predictor inspection is part of the GUI; importing approved hands updates personal counts in the background. The separate `evaluate-range` command creates fresh experimental memory and never imports the user's predictor implicitly.
 
 ---
 
@@ -1500,6 +1504,7 @@ python -m leduc train-tree --name Dominik --log games.jsonl \
   --before 2026-11-01 --output TREE_MODELS/DominikOctober/heads_up
 python -m leduc train-foundation --log games.jsonl
 python -m leduc analyze-human --name Dominik --log games.jsonl
+python -m leduc replay-range --source predictor1 --predictor predictor1_online --foundation FOUNDATION_PATH
 python -m leduc observe-range --hands 100 --log SIMULATIONS/run-99/games.jsonl --foundation FOUNDATION_PATH --predictor audienceA
 python -m leduc evaluate-range --hands 200 --target-bot heuristic --observer-bot tree:DominikOctober --target-name Heuristic --observer-name TreeDominik --foundation FOUNDATION_PATH --seed 42
 ```
@@ -1623,20 +1628,20 @@ Assert that:
 - hidden fold hands change fitted counts compared with excluding them;
 - no hidden hand contributes a hard rank label;
 - responsibilities for each hand sum to 1;
-- each soft action contribution sums to 1 across ranks before recency weighting;
+- each soft action contribution sums to 0.5 across ranks before recency weighting;
 - revealed hands contribute a hard count of 1;
 - Jack is not learned as showdown-bluff-only merely because only bluffs were shown;
-- EM likelihood does not decrease and convergence is reported;
+- earlier assignments decay without being recomputed;
 - insufficiently identified situations retain uncertainty instead of fabricated confidence;
 - expert selection uses public marginal likelihood, not hidden Kuba cards;
 - blend weights exactly match the 10/5/25 table;
 - personal weight starts on hand 11;
 - recency weights match the 30-hand half-life;
 - recent behavior has more influence than contradictory old behavior;
-- import order does not change the fitted model;
+- replaying the same import order reproduces the model;
 - raw hand count, not effective recent count, drives blend stage.
 
-These are behavioral/statistical sanity checks with broad tolerances where appropriate, not brittle assertions of arbitrary EM point estimates.
+These are behavioral/statistical sanity checks with broad tolerances where appropriate, not brittle assertions of arbitrary point estimates.
 
 ### 14.7 GUI tests with pytest-qt
 

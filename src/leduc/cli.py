@@ -12,6 +12,7 @@ def build_parser():
         ("train-foundation", "Train immutable range foundations"),
         ("analyze-human", "Measure a human's dataset baseline"),
         ("evaluate-range", "Measure sequential range-prediction error"),
+        ("replay-range", "Train a new predictor from approved observer hands"),
         ("observe-range", "Train both target models as a spectator"),
     ]:
         commands.add_parser(name, help=help_text)
@@ -50,6 +51,10 @@ def build_parser():
     evaluation.add_argument("--predictor", help="Resume and update an existing predictor ID")
     evaluation.add_argument("--no-learn", action="store_true",
                             help="Evaluate without importing or changing predictor memory")
+    replay = commands.choices["replay-range"]
+    replay.add_argument("--source", required=True)
+    replay.add_argument("--predictor", required=True)
+    replay.add_argument("--foundation", required=True)
     observation = commands.choices["observe-range"]
     observation.add_argument("--hands", type=int, required=True)
     observation.add_argument("--log", required=True)
@@ -109,6 +114,11 @@ def main(argv=None):
         from .analysis import human_baseline
         report = human_baseline(args.log, args.name, args.before, args.after)
         print(json.dumps(report, indent=2))
+        return 0
+    if args.command == "replay-range":
+        from .range.memory import replay_range
+        memory = replay_range(args.source, args.predictor, args.foundation)
+        print(memory.path)
         return 0
     if args.command == "observe-range":
         from .range.observe import observe_hands

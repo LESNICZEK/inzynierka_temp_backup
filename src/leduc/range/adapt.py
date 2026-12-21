@@ -1,100 +1,105 @@
 import math
-from copy import deepcopy
 
 from .. import model_spec as spec
-from .contexts import observer_contexts
-from .model import CountModel, hand_candidate_weights, normalize, public_hand_nll
+from .contexts import context_keys, observer_contexts
+from .model import CountModel, event_size, hand_candidate_weights, normalize, public_hand_nll
 
 
-def responsibilities(model, record, recency=1.0):
-    rows = observer_contexts(record)
-    shown = record["target"]["private_card"] if record["target"]["revealed"] else None
-    weights = hand_candidate_weights(model, record["observer"]["private_card"], rows,
-                                     record.get("board"), shown)
-    ranks = {rank: sum(weight for card, weight in weights.items() if card[0] == rank)
+class PersonalModel(CountModel):
+    """Only store personal evidence. The archetype stays immutable."""
+
+    def __init__(self, reference, hand_count=0):
+        super().__init__()
+        self.reference = reference
+        self.hand_count = hand_count
+
+    def rank_counts(self, level, key, rank):
+        base = self.reference.rank_counts(level, key, rank)
+        cell = self.counts.get((level, key))
+        if not cell:
+            return base
+        updated, counts = cell
+        decay = spec.recency_weight(self.hand_count - updated)
+        result = base.copy()
+        for outcome, value in counts.get(rank, {}).items():
+            result[outcome] = result.get(outcome, 0) + value * decay
+        return result
+
+    def learn(self, rows, response, weight):
+        self.hand_count += 1
+        changed = set()
+        for row in rows:
+            action = row["action"]
+            size = event_size(row["event"])
+            outcomes = [action]
+            if size:
+                outcomes.append(action + "|" + size)
+            for level, key in enumerate(context_keys(row["context"])):
+                address = str(level), repr(key)
+                self._add_evidence(address, outcomes, response, weight)
+                changed.add(address)
+        return changed
+
+    def _add_evidence(self, address, outcomes, response, weight):
+        updated, old = self.counts.get(address, (self.hand_count, {}))
+        decay = spec.recency_weight(self.hand_count - updated)
+        counts = {}
+        for rank, probability in response.items():
+            values = {k: v * decay for k, v in old.get(rank, {}).items()}
+            for outcome in outcomes:
+                values[outcome] = values.get(outcome, 0) + probability * weight
+            counts[rank] = values
+        self.counts[address] = self.hand_count, counts
+
+
+def responsibilities(model, record, rows=None):
+    if rows is None:
+        rows = observer_contexts(record)
+    target = record["target"]
+    if target["revealed"]:
+        shown = target["private_card"][0]
+        return {rank: float(rank == shown) for rank in "JQK"}, rows
+    weights = hand_candidate_weights(model, record["observer"]["private_card"],
+                                     rows, record.get("board"))
+    ranks = {rank: sum(w for card, w in weights.items() if card[0] == rank)
              for rank in "JQK"}
     return normalize(ranks), rows
 
 
-def fit_personal(records, reference, max_iterations=None, tolerance=None):
-    records = sorted(records, key=lambda record: (record["finished_at"], record["game_id"]))
-    max_iterations = max_iterations or spec.EM_MAX_ITERATIONS
-    tolerance = tolerance or spec.EM_TOLERANCE
-    model = CountModel(deepcopy(reference.counts))
-    history = []
-    diagnostics = []
-    for iteration in range(max_iterations):
-        updated = CountModel(deepcopy(reference.counts))
-        weighted_likelihood = 0.0
-        diagnostics = []
-        for index, record in enumerate(records):
-            weight = spec.recency_weight(len(records) - 1 - index)
-            response, rows = responsibilities(model, record)
-            weighted_likelihood -= weight * public_hand_nll(
-                model, record["observer"]["private_card"], rows, record.get("board"),
-                record["target"]["private_card"] if record["target"]["revealed"] else None)
-            diagnostics.append({"game_id": record["game_id"], "responsibilities": response,
-                                "recency_weight": weight, "shown": record["target"]["revealed"]})
-            for row in rows:
-                size = None
-                event = row["event"]
-                if event["action"] in ("bet", "raise"):
-                    from .model import event_size
-                    size = event_size(event)
-                for rank, responsibility in response.items():
-                    updated.add(row["context"], rank, row["action"], size,
-                                weight * responsibility)
-        if len(history) > 1 and weighted_likelihood < history[-1] - tolerance:
-            break
-        history.append(weighted_likelihood)
-        model = updated
-        if len(history) > 1 and abs(history[-1] - history[-2]) < tolerance:
-            break
-    return model, {"iterations": len(history), "weighted_log_likelihood": history[-1],
-                   "likelihood_trace": history,
-                   "improvement": history[-1] - history[0] if len(history) > 1 else 0.0,
-                   "tolerance": tolerance, "hands": diagnostics}
+def expert_scores(data, foundations, record, rows, weight):
+    previous = data.get("evidence_weight", 0) * spec.recency_weight(1)
+    total = previous + weight
+    scores = {}
+    for name, expert in foundations.items():
+        loss = public_hand_nll(expert, record["observer"]["private_card"],
+                               rows, record.get("board"))
+        old = data.get("expert_nll", {}).get(name, 0)
+        scores[name] = (old * previous + loss * weight) / total if total else 0
+    return scores, total
 
 
-def expert_nll(models, records):
-    output = {}
-    ordered = sorted(records, key=lambda record: (record["finished_at"], record["game_id"]))
-    for name, model in models.items():
-        total = 0.0
-        weight_sum = 0.0
-        for index, record in enumerate(ordered):
-            weight = spec.recency_weight(len(ordered) - 1 - index)
-            rows = observer_contexts(record)
-            total += weight * public_hand_nll(model, record["observer"]["private_card"],
-                                              rows, record.get("board"))
-            weight_sum += weight
-        output[name] = total / max(weight_sum, 1e-300)
-    return output
-
-
-def fit_targets(records, foundations):
-    targets = {}
-    grouped = {}
-    for record in records:
-        grouped.setdefault(record["target"]["name"], []).append(record)
-    for target, hands in sorted(grouped.items()):
-        hands = sorted(hands, key=lambda record: (record["finished_at"], record["game_id"]))
-        nll = expert_nll(foundations, hands)
-        archetype = min(["Dominik", "heuristic"], key=lambda name: nll[name])
-        personal, em = fit_personal(hands, foundations[archetype])
-        recency = [spec.recency_weight(len(hands) - 1 - index) for index in range(len(hands))]
-        entropy = []
-        for diagnostic in em["hands"]:
-            if not diagnostic["shown"]:
-                probabilities = diagnostic["responsibilities"].values()
-                entropy.append(-sum(value * math.log(max(value, 1e-300))
-                                    for value in probabilities))
-        targets[target] = {"model": personal, "archetype": archetype,
-                           "hand_count": len(hands), "effective_hands": sum(recency),
-                           "weights": spec.blend_weights(len(hands)),
-                           "expert_nll": nll, "em": em,
-                           "mean_unrevealed_entropy": sum(entropy) / max(1, len(entropy))}
-    return targets
+def learn_hand(data, foundations, record):
+    rows = observer_contexts(record)
+    weight = 1.0 if record["target"]["revealed"] else spec.NON_SHOWDOWN_WEIGHT
+    scores, total = expert_scores(data, foundations, record, rows, weight)
+    archetype = min(("Dominik", "heuristic"), key=scores.get)
+    model = data.get("model")
+    if model is None:
+        model = PersonalModel(foundations[archetype])
+    model.reference = foundations[archetype]
+    response, _ = responsibilities(model, record, rows)
+    changed = model.learn(rows, response, weight)
+    if not record["target"]["revealed"]:
+        entropy = -sum(p * math.log(p) for p in response.values() if p)
+        n = data.get("unrevealed_hands", 0)
+        mean = data.get("mean_unrevealed_entropy", 0)
+        data["mean_unrevealed_entropy"] = (mean * n + entropy) / (n + 1)
+        data["unrevealed_hands"] = n + 1
+    effective = data.get("effective_hands", 0) * spec.recency_weight(1) + 1
+    data.update(model=model, archetype=archetype, hand_count=model.hand_count,
+                weights=spec.blend_weights(model.hand_count), expert_nll=scores,
+                effective_hands=effective, evidence_weight=total)
+    return changed
 
 
 def blended_candidate_weights(target_data, foundations, record):
@@ -113,20 +118,3 @@ def blended_candidate_weights(target_data, foundations, record):
                    weights["archetype"] * archetype.get(card, 0.0) +
                    weights["personal"] * personal.get(card, 0.0))
             for card in set(population) | set(archetype) | set(personal)}
-
-
-def serialized_targets(targets):
-    output = {}
-    for name, data in targets.items():
-        output[name] = {key: value for key, value in data.items() if key != "model"}
-        output[name]["model_counts"] = data["model"].counts
-    return output
-
-
-def restore_targets(payload, foundations):
-    targets = {}
-    for name, data in payload.items():
-        target = {key: value for key, value in data.items() if key != "model_counts"}
-        target["model"] = CountModel(data["model_counts"])
-        targets[name] = target
-    return targets

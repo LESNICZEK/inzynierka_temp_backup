@@ -271,7 +271,7 @@ For `--predictor predictor1`, memory is stored at:
 PREDICTORS_MEMORY/predictor1/
 ├── config.json
 ├── observer_games.jsonl
-├── personal_models.json.gz
+├── online.sqlite3
 └── stats.json
 ```
 
@@ -298,7 +298,7 @@ net chips, and a bootstrap interval overall, by opponent, and by month. These ob
 results are not proof of a reliable edge.
 
 Range information is inspected in the GUI's **Predictor memory**, not by an evaluation
-CLI. Every successful Add immediately refits personal models and statistics; no
+CLI. Every successful Add updates the affected player’s counts and statistics; no
 evaluation or retraining command is needed after adding hands. `evaluate-predictor`
 has been removed. `analyze-human` analyzes dataset chip results and does not fit or
 evaluate a personal predictor.
@@ -309,8 +309,7 @@ public-hand negative log likelihood: lower means the expert assigned greater lik
 to the observed action sequence. For example, an observed action with probability 0.8
 has NLL `-ln(0.8) = 0.223`; probability 0.2 has NLL `1.609`. It is not a percentage or
 accuracy score. It does not measure chips won or directly reveal
-hidden-card accuracy. EM convergence and lower entropy describe optimization and
-uncertainty, not proof that an unrevealed card was inferred correctly. Any rank
+hidden-card accuracy. Lower entropy means less uncertainty. It does not prove a hidden card was inferred correctly. Any rank
 accuracy, log loss, Brier score, or calibration metric applies only to genuine
 showdowns using the pre-reveal range; never interpret it as accuracy on folded cards.
 In-sample replay, sparse support/backoff, and behavioral drift still limit confidence.
@@ -457,9 +456,21 @@ memory is rejected because they would contaminate prediction-before-learning eva
 
 Progress messages use local `YYYY-MM-DD hh:mm:ss` timestamps. Evaluation lines distinguish
 `selected=heuristic` from `archetype_weight=...`. Every import also logs its approved-hand
-count and elapsed fitting seconds. Import `k` refits EM over all `k` approved hands, so a
-sequence of imports has roughly quadratic cumulative work even with bounded EM iterations;
-larger existing memories therefore make later imports slower.
+count and elapsed update time. An import updates only the new observations.
+The personal model gives a revealed hand weight 1 and a hidden hand weight 0.5.
+Both decay by half every 30 imports for that target. See `src/leduc/model_spec.py`.
+
+To compare with an older run, create a fresh predictor using its exact approved
+observations in log order. This preserves observer roles and skips server-only data.
+
+```bash
+.venv/bin/python -m leduc replay-range --source predictor1 \
+  --predictor predictor1_online --foundation "$FOUNDATION"
+```
+
+The destination must be new. For a frozen comparison, rerun the previous
+`evaluate-range` command with `--predictor predictor1_online --no-learn`,
+the same seed, player names and bots, and a fresh output directory.
 
 ## 11. Practical checklist
 

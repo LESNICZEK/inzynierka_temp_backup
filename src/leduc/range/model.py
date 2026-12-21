@@ -1,5 +1,4 @@
 import math
-from collections import defaultdict
 
 from .. import model_spec as spec
 from ..game import DECK
@@ -36,6 +35,9 @@ class CountModel:
         rank_counts = key_counts.setdefault(rank, {})
         rank_counts[outcome] = rank_counts.get(outcome, 0.0) + weight
 
+    def rank_counts(self, level, key, rank):
+        return self.counts.get(level, {}).get(key, {}).get(rank, {})
+
     def _prior(self, outcomes):
         return {outcome: 1 / len(outcomes) for outcome in outcomes}
 
@@ -45,7 +47,7 @@ class CountModel:
         trace = []
         for level in range(10, -1, -1):
             prefix = aggressive + "|" if aggressive else ""
-            counts = self.counts.get(str(level), {}).get(repr(keys[level]), {}).get(rank, {})
+            counts = self.rank_counts(str(level), repr(keys[level]), rank)
             matching = {outcome[len(prefix):]: count for outcome, count in counts.items()
                         if outcome.startswith(prefix) and outcome[len(prefix):] in outcomes}
             total = sum(matching.values())
@@ -111,10 +113,10 @@ class RangeInference:
         probabilities = {"population": {}}
         support = {"population": {}}
         for rank in "JQK":
-            _, matched = self.model.action_distribution(rank, context, legal, trace=True)
+            distribution, matched = self.model.action_distribution(rank, context, legal, trace=True)
             support["population"][rank] = matched[0] if matched else {"level": 10, "support": 0}
             probabilities["population"][rank] = {
-                "action": self.model.action_probability(rank, context, action, legal),
+                "action": distribution.get(action, 0.0),
                 "size": self.model.size_probability(rank, context, action, size)
                 if size else None,
             }
@@ -155,19 +157,18 @@ class RangeInference:
 
 def hand_candidate_weights(model, observer_card, rows, board=None, shown_card=None):
     available = [card for card in DECK if card != observer_card and card != board]
-    weights = {card: 1 / len(available) for card in available}
+    weights = {card[0]: 1 / len(available) for card in available}
     for row in rows:
-        for card in list(weights):
-            rank = card[0]
-            context = row["context"]
-            factor = model.action_probability(rank, context, row["action"], row["legal_actions"])
-            size = event_size(row["event"])
+        size = event_size(row["event"])
+        context = row["context"]
+        action = row["action"]
+        for rank in weights:
+            factor = model.action_probability(rank, context, action, row["legal_actions"])
             if size:
-                factor *= model.size_probability(rank, context, row["action"], size)
-            weights[card] *= factor
-    if shown_card:
-        weights = {card: weight for card, weight in weights.items() if card == shown_card}
-    return weights
+                factor *= model.size_probability(rank, context, action, size)
+            weights[rank] *= factor
+    return {card: weights[card[0]] for card in available
+            if not shown_card or card == shown_card}
 
 
 def public_hand_nll(model, observer_card, rows, board=None, shown_card=None):

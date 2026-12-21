@@ -3,7 +3,7 @@ import math
 from leduc import model_spec as spec
 from leduc.game import Game
 from leduc.observations import observer_record
-from leduc.range.adapt import fit_personal, responsibilities
+from leduc.range.adapt import learn_hand, responsibilities
 from leduc.range.model import CountModel
 
 
@@ -41,25 +41,68 @@ def test_hidden_folds_have_soft_responsibilities_and_change_counts():
     response, rows = responsibilities(model, record)
     assert math.isclose(sum(response.values()), 1)
     assert all(0 < value < 1 for value in response.values())
-    personal, diagnostics = fit_personal([record], model, max_iterations=3)
-    empty = CountModel()
-    assert personal.counts != empty.counts
-    assert all(item["responsibilities"] != {"J": 1.0, "Q": 0.0, "K": 0.0}
-               for item in diagnostics["hands"])
-    assert len(diagnostics["likelihood_trace"]) >= 2
+    data = {}
+    learn_hand(data, experts(), record)
+    for rank, probability in response.items():
+        counts = data["model"].rank_counts("10", "()", rank)
+        assert math.isclose(counts["bet"], 0.5 * probability)
+    assert data["evidence_weight"] == 0.5
+    assert data["hand_count"] == 1
+
+
+def experts():
+    return {name: CountModel() for name in ("population", "Dominik", "heuristic")}
 
 
 def test_showdown_is_hard_label_and_import_order_deterministic():
     shown = observed("Ks", True, "b")
     hidden = observed("Js", False, "a")
-    response, _ = responsibilities(CountModel(), shown)
+    response, rows = responsibilities(CountModel(), shown)
     assert response == {"J": 0.0, "Q": 0.0, "K": 1.0}
-    one, _ = fit_personal([shown, hidden], CountModel(), max_iterations=2)
-    two, _ = fit_personal([hidden, shown], CountModel(), max_iterations=2)
-    assert one.counts == two.counts
+    one, two = {}, {}
+    for data in (one, two):
+        foundation = experts()
+        learn_hand(data, foundation, shown)
+        assert data["evidence_weight"] == 1
+        counts = data["model"].rank_counts("10", "()", "K")
+        assert counts["check"] == len(rows)
+        learn_hand(data, foundation, hidden)
+    assert one["model"].counts == two["model"].counts
 
 
 def test_low_identification_retains_uncertainty():
-    _, diagnostics = fit_personal([observed()], CountModel(), max_iterations=2)
-    response = diagnostics["hands"][-1]["responsibilities"]
+    response, _ = responsibilities(CountModel(), observed())
     assert max(response.values()) < 0.95
+
+
+def test_older_soft_labels_only_decay_and_foundation_stays_fixed():
+    data = {}
+    foundation = experts()
+    learn_hand(data, foundation, observed())
+    model = data["model"]
+    old = model.rank_counts("10", "()", "J")["bet"]
+    for i in range(30):
+        learn_hand(data, foundation, observed("Ks", True, str(i)))
+    assert math.isclose(model.rank_counts("10", "()", "J")["bet"], old / 2)
+    assert all(not expert.counts for expert in foundation.values())
+    assert data["weights"] == spec.blend_weights(31)
+
+
+def test_archetype_follows_a_change_of_style_without_losing_personal_counts():
+    foundation = experts()
+    aggressive = observed()
+    passive = observed("Ks", True)
+    _, rows = responsibilities(CountModel(), aggressive)
+    context = rows[0]["context"]
+    for rank in "JQK":
+        foundation["Dominik"].add(context, rank, "bet", weight=10)
+        foundation["heuristic"].add(context, rank, "check", weight=10)
+
+    data = {}
+    for i in range(30):
+        learn_hand(data, foundation, dict(aggressive, game_id=str(i)))
+    assert data["archetype"] == "Dominik"
+    for i in range(30, 60):
+        learn_hand(data, foundation, dict(passive, game_id=str(i)))
+    assert data["archetype"] == "heuristic"
+    assert data["model"].rank_counts("10", "()", "J")["bet"] > 0

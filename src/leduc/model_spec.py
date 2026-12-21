@@ -2,6 +2,14 @@ FEATURE_SPEC_VERSION = "tree-features/1"
 MODEL_FORMAT_VERSION = "leduc-tree/1"
 RANGE_MODEL_VERSION = "leduc-range/1"
 
+# Range predictor settings
+RANGE_ALPHA = 8
+RECENCY_HALF_LIFE = 150
+NON_SHOWDOWN_WEIGHT = 0.4
+BLEND_OWN_START = 20
+BLEND_ARCHETYPE_SCALE = 10
+BLEND_OWN_SCALE = 50
+
 ORIGINAL_CATEGORICAL = [
     "street", "private_rank", "board_rank", "position", "bet_level",
     "last_aggressor", "preflop_aggressor", "preflop_closer", "num_active",
@@ -41,13 +49,6 @@ SIZE_EDGES = [0.2, 0.4, 0.7, 1.1]
 ACTION_TARGETS = ["fold", "continue", "raise"]
 RANGE_ACTIONS = ["fold", "check", "call", "bet", "raise"]
 SMOOTHING_GRID = [0, 0.5, 1, 2, 4, 8]
-RANGE_ALPHA = 4
-RECENCY_HALF_LIFE = 30
-BLEND_OWN_START = 10
-BLEND_ARCHETYPE_SCALE = 5
-BLEND_OWN_SCALE = 25
-EM_TOLERANCE = 1e-6
-EM_MAX_ITERATIONS = 100
 ACTION_SEED = 44
 SIZING_SEED = 144
 SEARCH_CONFIGURATIONS = 160

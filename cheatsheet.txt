@@ -1,0 +1,14 @@
+Run all tests with invisible Qt windows
+QT_QPA_PLATFORM=offscreen .venv/bin/python -B -m pytest -q
+Set the foundation for the commands below
+F=PREDICTORS_MEMORY/_foundations/foundation-4ace41bc5518
+Train a new online predictor on predictor1's approved observations (once)
+.venv/bin/python -m leduc replay-range --source predictor1 --predictor predictor1_online --foundation "$F"
+Play against the heuristic tracked in predictor1_online
+.venv/bin/python -m leduc gui --foundation "$F" --predictor predictor1_online --bot-names 'Bot 2 (Heuristic)'
+Compare the frozen heuristic predictions with run 902
+.venv/bin/python -m leduc evaluate-range --foundation "$F" --predictor predictor1_online --no-learn --hands 500 --seed 902 --target-bot heuristic --target-name 'Bot 2 (Heuristic)' --observer-bot tree:DominikOctober --observer-name TreeDominik --output-dir SIMULATIONS/online-902
+Compare the frozen tree predictions with run 905
+.venv/bin/python -m leduc evaluate-range --foundation "$F" --predictor predictor1_online --no-learn --hands 500 --seed 905 --target-bot tree:DominikOctober --target-name TreeDominik --observer-bot heuristic --observer-name 'Bot 2 (Heuristic)' --output-dir SIMULATIONS/online-905
+Benchmark online learning in isolated memory
+.venv/bin/python -m leduc evaluate-range --foundation "$F" --hands 10000 --seed 920 --log-every 1000 --target-bot heuristic --target-name 'Bot 2 (Heuristic)' --observer-bot tree:DominikOctober --observer-name TreeDominik

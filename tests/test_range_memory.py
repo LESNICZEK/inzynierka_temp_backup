@@ -80,3 +80,90 @@ def test_concurrent_imports_are_serialized_across_instances(tmp_path):
     assert len(first.records()) == 1
     assert first.stats_path.is_file()
     assert first.models_path.is_file()
+
+
+def test_replay_preserves_both_views_and_restart_is_incremental(tmp_path, monkeypatch):
+    from leduc.range import memory
+    path = foundation(tmp_path)
+    source = PredictorMemory("source", path, tmp_path)
+    first = server_record()
+    source.import_hand(first, 0)
+    source.import_spectator_hand(server_record("Ks", True))
+    copy = memory.replay_range("source", "copy", path, tmp_path)
+    assert copy.records() == source.records()
+    with pytest.raises(FileExistsError):
+        memory.replay_range("source", "copy", path, tmp_path)
+
+    calls = []
+    original = memory.learn_hand
+
+    def track(data, foundations, record):
+        calls.append(record["game_id"])
+        return original(data, foundations, record)
+
+    monkeypatch.setattr(memory, "learn_hand", track)
+    resumed = PredictorMemory("copy", path, tmp_path)
+    for name, data in source.targets().items():
+        loaded = resumed.targets()[name]
+        assert loaded["model"].counts == data["model"].counts
+        assert loaded["expert_nll"] == data["expert_nll"]
+    assert not resumed.import_hand(first, 0)["changed"]
+    new = server_record()
+    resumed.import_hand(new, 0)
+    assert copy.targets()["Target"]["hand_count"] == 3
+    assert calls == [new["game_id"]]
+    assert len(source.records()) == 3
+
+
+def test_failed_save_can_be_retried_without_double_counting(tmp_path, monkeypatch):
+    memory = PredictorMemory("one", foundation(tmp_path), tmp_path)
+    memory.import_hand(server_record(), 0)
+    record = server_record("Ks", True)
+
+    def fail(db):
+        raise OSError("disk full")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(memory, "_save", fail)
+        with pytest.raises(OSError):
+            memory.import_hand(record, 0)
+    assert len(memory.records()) == 1
+    assert memory.import_hand(record, 0)["changed"]
+    assert memory.targets()["Target"]["hand_count"] == 2
+
+
+def test_read_only_legacy_log_is_unchanged(tmp_path):
+    path = foundation(tmp_path)
+    memory = PredictorMemory("legacy", path, tmp_path, read_only=True)
+    observed = observer_record(server_record(), 0)
+    memory.games_path.write_text(json.dumps(observed) + "\n")
+    memory.stats_path.write_text("old statistics")
+    assert memory.targets()["Target"]["hand_count"] == 1
+    assert memory.stats_path.read_text() == "old statistics"
+    assert not memory.models_path.exists()
+    with pytest.raises(ValueError, match="read-only"):
+        memory.import_hand(server_record(), 0)
+
+
+def test_restart_only_learns_missing_log_tail(tmp_path, monkeypatch):
+    from leduc.range import memory
+
+    path = foundation(tmp_path)
+    original = PredictorMemory("one", path, tmp_path)
+    original.import_hand(server_record(), 0)
+    pending = observer_record(server_record("Ks", True), 0)
+    with original.games_path.open("a") as log:
+        log.write(json.dumps(pending) + "\n")
+
+    seen = []
+    learn = memory.learn_hand
+
+    def track(data, foundations, record):
+        seen.append(record["game_id"])
+        return learn(data, foundations, record)
+
+    monkeypatch.setattr(memory, "learn_hand", track)
+    for _ in range(2):
+        resumed = PredictorMemory("one", path, tmp_path)
+        assert resumed.targets()["Target"]["hand_count"] == 2
+    assert seen == [pending["game_id"]]

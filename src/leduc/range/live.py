@@ -40,10 +40,10 @@ class LiveBlendedInference:
             probabilities[name] = {}
             support[name] = {}
             for rank in "JQK":
-                _, matched = model.action_distribution(rank, context, legal, trace=True)
+                distribution, matched = model.action_distribution(rank, context, legal, trace=True)
                 support[name][rank] = matched[0] if matched else {"level": 10, "support": 0}
                 probabilities[name][rank] = {
-                    "action": model.action_probability(rank, context, action, legal),
+                    "action": distribution.get(action, 0.0),
                     "size": model.size_probability(rank, context, action, size) if size else None,
                 }
             for card in self.raw[name]:
