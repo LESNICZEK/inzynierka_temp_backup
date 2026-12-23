@@ -21,12 +21,15 @@ def prediction_error(prediction, actual_rank):
     return range_impact(prediction, truth)
 
 
+def start_inference(foundations, target_data, card):
+    if target_data:
+        return LiveBlendedInference(foundations, target_data, card)
+    return RangeInference(foundations["population"], card)
+
+
 def final_prediction(observed, foundations, target_data):
     card = observed["observer"]["private_card"]
-    if target_data:
-        inference = LiveBlendedInference(foundations, target_data, card)
-    else:
-        inference = RangeInference(foundations["population"], card)
+    inference = start_inference(foundations, target_data, card)
     baseline_inference = RangeInference(foundations["population"], card)
     rows = {row["event"]["seq"]: row for row in observer_contexts(observed)}
     target = observed["target"]["seat"]

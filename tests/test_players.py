@@ -105,3 +105,40 @@ def test_tree_rejects_three_players_and_missing_artifact(tmp_path):
         TreePlayer("Tree", tmp_path / "model.joblib", 3)
     with pytest.raises(FileNotFoundError):
         TreePlayer("Tree", tmp_path / "model.joblib", 2)
+
+
+def test_tree_picks_bucket_before_all_in_and_keeps_shallow_shove():
+    from leduc.tree_player import sizing_target
+
+    view = {"current_bet": 0, "pot": 6, "min_raise_to": 4, "max_raise_to": 90}
+    sizes = {"big|false": 1.0, "very_big|false": 1.5, "very_big|true": 15}
+    classes = list(sizes)
+    assert sizing_target(view, classes, [0.4, 0.25, 0.35], sizes) == 9
+    assert sizing_target(view, ["very_big|true"], [1], {"very_big|true": 15}) == 12
+    view["max_raise_to"] = 11
+    assert sizing_target(view, classes, [0.4, 0.25, 0.35], sizes) == 11
+    assert sizing_target(view, classes, [0.4, 0.35, 0.25], sizes) == 9
+
+
+def test_heuristic_does_not_randomly_shove_deep_and_short_all_in_is_legal(monkeypatch):
+    player = HeuristicPlayer("A", seed=1)
+    monkeypatch.setattr(player.rng, "random", lambda: 0.0)
+    game = Game([100, 100], dealer=1)
+    assert player._raise(decision_view(game), 1.0)["target"] == 2
+    game = Game([2, 100], dealer=1)
+    game.apply(player._raise(decision_view(game), 1.0))
+    assert game.events[-1]["all_in"]
+    assert not game.events[-1]["full_raise"]
+    assert game.legal_actions() == ["fold", "check_call"]
+
+
+def test_shove_rights_depend_on_remaining_wagerers():
+    from leduc.model_spec import bot_raise_to
+
+    for stacks in [[5, 50], [5, 50, 50]]:
+        game = Game(stacks, dealer=len(stacks) - 1)
+        target = bot_raise_to(decision_view(game), 1.2, True)
+        assert target == 4
+        game.apply({"action": "raise", "target": target})
+        assert game.events[-1]["all_in"]
+        assert ("raise" in game.legal_actions()) == (len(stacks) == 3)

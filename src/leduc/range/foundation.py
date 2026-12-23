@@ -59,7 +59,7 @@ def train_foundation(log_path, root=None, output=None, version=None):
     if not eligible_games:
         raise ValueError("No eligible heads-up foundation hands")
     source_hash = hashlib.sha256(Path(log_path).read_bytes()).hexdigest()
-    version = version or "foundation-" + source_hash[:12]
+    version = version or "foundation-v2-" + source_hash[:12]
     destination = Path(output) if output else foundations(root) / version
     destination.mkdir(parents=True, exist_ok=True)
     if (destination / "model.json.gz").exists():
@@ -97,8 +97,9 @@ def train_foundation(log_path, root=None, output=None, version=None):
 def load_foundation(path):
     path = Path(path)
     payload = load_gzip_json(path / "model.json.gz")
-    if payload.get("format") != spec.RANGE_MODEL_VERSION:
+    if payload.get("format") not in ("leduc-range/1", spec.RANGE_MODEL_VERSION):
         raise ValueError("Incompatible range foundation")
     if set(payload.get("models", {})) != {"population", "Dominik", "heuristic"}:
         raise ValueError("Foundation needs all three experts")
-    return {name: CountModel(data) for name, data in payload["models"].items()}
+    legacy = payload["format"] == "leduc-range/1"
+    return {name: CountModel(data, legacy) for name, data in payload["models"].items()}

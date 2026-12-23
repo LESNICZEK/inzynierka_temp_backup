@@ -1,8 +1,9 @@
 {
   "source_path": "/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player/games.jsonl",
-  "source_sha256": "27ed616ba139d3746f82db77180827f296c5ed9329da2801c85fc783bb3dd9ca",
+  "source_sha256": "2e0d403bf97c3dc256a063ca70dc6b2afd51716ce3dfd24c0285d3b18374213f",
   "game_manifest_hash": "f191c44a416db2982b106d8f2355708aa00cdff0e4c5b913bdf3368dda024e4c",
   "configuration": {
+    "action_weighting": "inverse sqrt strength frequency",
     "quick": false,
     "name": "Dominik",
     "kind": "human",
@@ -11,14 +12,14 @@
     "action_seed": 44,
     "sizing_seed": 144
   },
-  "feature_specification_version": "tree-features/1",
+  "feature_specification_version": "tree-features/2",
   "model_format_version": "leduc-tree/1",
   "versions": {
-    "python": "3.14.8",
+    "python": "3.14.10",
     "numpy": "2.5.5",
     "pandas": "3.1.1",
     "sklearn": "1.9.1",
     "joblib": "1.6.0"
   },
-  "deployment_model_sha256": "21fc048a06c32047fe0c61181926082b1f9c5f8aa30c6a8219b18d801be749ef"
+  "deployment_model_sha256": "760b17144679cf4bdbf491c29b03558ff3889466ea4126f8ef9100f31f69a18a"
 }

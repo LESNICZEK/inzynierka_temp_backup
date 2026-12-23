@@ -182,3 +182,76 @@ def test_close_cancels_pending_human(qtbot, tmp_path):
     qtbot.waitUntil(lambda: control.human.awaiting, timeout=3000)
     window.close()
     assert not control.thread.isRunning()
+
+
+def hover_table(qtbot, window, widget):
+    qtbot.mouseMove(window.table)
+    qtbot.waitUntil(window.forecast.isHidden)
+    qtbot.mouseMove(widget)
+    qtbot.waitUntil(window.forecast.isVisible)
+    grid = window.forecast.grid
+    assert window.rect().contains(window.forecast.geometry())
+    return [grid.itemAt(i).widget().text() for i in range(grid.count())]
+
+
+def test_action_hover_on_rank_and_whole_range(qtbot, tmp_path):
+    from leduc.range.model import CountModel
+
+    control = controller(tmp_path)
+    control.foundation = CountModel()
+    control.dealer = 1
+    window = MainWindow(control)
+    qtbot.addWidget(window)
+    window.show()
+    control.start()
+    qtbot.waitUntil(window.call_button.isEnabled)
+    for rank in "JQK":
+        cells = hover_table(qtbot, window, window.range_labels[rank])
+        assert cells == hover_table(qtbot, window, window.range_bars[rank])
+        assert f"Opponent replies · {rank}" in cells
+        assert "Your action" in cells and cells.count("Check") == 2
+        assert any(text.startswith("Bet to") for text in cells)
+        assert any(text.endswith("%") and "." in text for text in cells)
+    cells = hover_table(qtbot, window, window.range_hover)
+    assert "Opponent replies · Full range" in cells
+    finish_hand(qtbot, window)
+    qtbot.waitUntil(window.forecast.isHidden)
+    qtbot.mouseMove(window.range_bars["J"])
+    assert window.forecast.isHidden()
+    window.close()
+
+
+def test_hover_after_opponent_checks_two_chip_pot(qtbot, tmp_path):
+    from leduc.observations import decision_view, public_state
+    from leduc.range.model import CountModel, RangeInference
+
+    control = controller(tmp_path)
+    control.foundation = CountModel()
+    game = Game([100, 100], dealer=0, hole_cards=["Ks", "Jh"], board="Qs")
+    for _ in range(3):
+        game.apply({"action": "check_call"})
+    control.game = game
+    control.inference = RangeInference(control.foundation, "Ks", "Qs")
+    window = MainWindow(control)
+    qtbot.addWidget(window)
+    window.show()
+    window.update_state({"public": public_state(game), "decision": decision_view(game)})
+    cells = hover_table(qtbot, window, window.range_bars["K"])
+    assert "Check" in cells and "Ends the round · no reply" in cells
+    assert cells.count("Bet to 4 · 200%") == 1
+    assert "Bet to 5 · 250%" in cells
+    assert not any("All-in" in cell for cell in cells)
+    assert "Fold" in cells and "Call" in cells
+    grid = window.forecast.grid
+    for row in (1, 3, 4):
+        for column in range(3):
+            style = grid.itemAtPosition(row, column).widget().styleSheet()
+            assert "border-right" in style and "border-bottom" in style
+    assert grid.itemAtPosition(3, 0).widget().text() == "Bet to 4 · 200%"
+    assert grid.itemAtPosition(3, 1).widget().text() == "33.3%"
+    assert grid.itemAtPosition(4, 2).widget().text() == "33.3%"
+    window.raise_input.setValue(8)
+    cells = hover_table(qtbot, window, window.range_hover)
+    assert "Bet to 8 · 400%" not in cells
+    assert len(game.events) == 4 and game.pot == 2
+    window.close()

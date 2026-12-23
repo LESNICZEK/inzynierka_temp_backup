@@ -29,20 +29,32 @@ def frame(rows, features):
                         columns=features)
 
 
-def make_pipeline(rows, features, params=None, seed=spec.ACTION_SEED,
-                  target_field="target"):
+def strength_weights(rows, target_field):
+    if target_field != "target":
+        return None
+    counts = Counter(row["hand_strength"] for row in rows)
+    # Partially balance rare hands without prescribing how to play them.
+    return [(len(rows) / counts[row["hand_strength"]]) ** 0.5 for row in rows]
+
+
+def encoder(features):
     categorical = [name for name in features if name in spec.COMPACT_CATEGORICAL]
     numeric = [name for name in features if name in spec.COMPACT_NUMERIC]
-    processor = ColumnTransformer([
+    return ColumnTransformer([
         ("categorical", OneHotEncoder(handle_unknown="ignore", sparse_output=False), categorical),
         ("numeric", "passthrough", numeric),
     ])
+
+
+def make_pipeline(rows, features, params=None, seed=spec.ACTION_SEED,
+                  target_field="target"):
     params = {key: value for key, value in (params or {}).items()
               if key != "_smoothing_alpha"}
     tree = DecisionTreeClassifier(random_state=seed, **params)
     from sklearn.pipeline import Pipeline
-    return Pipeline([("features", processor), ("tree", tree)]).fit(
-        frame(rows, features), [row[target_field] for row in rows])
+    return Pipeline([("features", encoder(features)), ("tree", tree)]).fit(
+        frame(rows, features), [row[target_field] for row in rows],
+        tree__sample_weight=strength_weights(rows, target_field))
 
 
 def smoothed_proba(pipeline, rows, features, alpha=0):
@@ -198,23 +210,23 @@ def select_parameters(rows, features, quick=False, seed=spec.ACTION_SEED,
     repeats = 1 if quick else spec.CV_REPEATS
     best = None
     log_progress(f"{label}: 0/{len(configs)} configurations")
-    for index, params in enumerate(configs, 1):
-        scores = []
-        try:
-            splits = grouped_splits(rows, target_field, groups, folds, repeats, seed)
-            for train, valid in splits:
-                fit_rows = [dict(rows[index]) for index in train]
-                valid_rows = [dict(rows[index]) for index in valid]
-                mapping = {}
-                if merge_sizes:
-                    mapping, _ = merge_size_labels(fit_rows)
-                    for row in valid_rows:
-                        row[target_field] = mapping.get(row[target_field], row[target_field])
-                model = make_pipeline(fit_rows, features, params, seed, target_field)
-                predicted = model.predict(frame(valid_rows, features))
-                scores.append(accuracy_score([row[target_field] for row in valid_rows], predicted))
-        except ValueError:
-            scores = []
+    # Encode each training fold once. No validation hand enters the encoder.
+    results = [[] for _ in configs]
+    for train, valid in grouped_splits(rows, target_field, groups, folds, repeats, seed):
+        fit_rows = [dict(rows[i]) for i in train]
+        valid_rows = [rows[i] for i in valid]
+        mapping = merge_size_labels(fit_rows)[0] if merge_sizes else {}
+        processor = encoder(features)
+        x = processor.fit_transform(frame(fit_rows, features))
+        test = processor.transform(frame(valid_rows, features))
+        y = [row[target_field] for row in fit_rows]
+        actual = [mapping.get(row[target_field], row[target_field]) for row in valid_rows]
+        weights = strength_weights(fit_rows, target_field)
+        for params, scores in zip(configs, results):
+            tree = DecisionTreeClassifier(random_state=seed, **params)
+            tree.fit(x, y, sample_weight=weights)
+            scores.append(accuracy_score(actual, tree.predict(test)))
+    for index, (params, scores) in enumerate(zip(configs, results), 1):
         if scores:
             score = float(np.mean(scores))
             error = float(np.std(scores) / np.sqrt(len(scores)))
@@ -394,7 +406,8 @@ def train_tree(log_path, name, strategy=None, root=None, output=None, quick=Fals
     provenance = {"source_path": str(Path(log_path).resolve()), "source_sha256": source_hash,
                   "game_manifest_hash": hashlib.sha256("\n".join(sorted(set(
                       row["game_id"] for row in rows))).encode()).hexdigest(),
-                  "configuration": {"quick": quick, "name": name, "kind": source_kind,
+                  "configuration": {"action_weighting": "inverse sqrt strength frequency",
+                                    "quick": quick, "name": name, "kind": source_kind,
                                     "before": before.isoformat() if before else None,
                                     "after": after.isoformat() if after else None,
                                     "action_seed": spec.ACTION_SEED,

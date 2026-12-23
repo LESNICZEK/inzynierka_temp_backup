@@ -3,6 +3,8 @@ import random
 import threading
 from copy import deepcopy
 
+from .model_spec import bot_raise_to
+
 
 class Player:
     def __init__(self, nickname):
@@ -95,13 +97,9 @@ class HeuristicPlayer(Player):
     def _raise(self, view, fraction=None):
         if "raise" not in view["legal_actions"]:
             return self._continue()
-        low = view["min_raise_to"]
-        high = view["max_raise_to"]
         fraction = fraction or self.rng.uniform(0.35, 1.15) * (0.7 + self.aggression)
-        target = view["current_bet"] + round(view["pot"] * fraction)
-        target = max(low, min(high, target))
-        if self.rng.random() < self.aggression * 0.08:
-            target = high
+        prefer_all_in = self.rng.random() < self.aggression * 0.08
+        target = bot_raise_to(view, fraction, prefer_all_in)
         return {"action": "raise", "target": target}
 
     def choose_action(self, view):

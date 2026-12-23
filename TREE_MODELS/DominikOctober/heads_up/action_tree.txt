@@ -1,19 +1,46 @@
-|--- numeric__equity <= 0.65
-|   |--- categorical__call_price_bucket_0_1 <= 0.50
-|   |   |--- numeric__equity <= 0.10
+|--- numeric__bet_to_pot <= 0.08
+|   |--- numeric__equity <= 0.64
+|   |   |--- categorical__preflop_line_preflop:opp1:check <= 0.50
+|   |   |   |--- categorical__private_rank_K <= 0.50
+|   |   |   |   |--- numeric__effective_stack <= 21.50
+|   |   |   |   |   |--- class: continue
+|   |   |   |   |--- numeric__effective_stack >  21.50
+|   |   |   |   |   |--- class: continue
+|   |   |   |--- categorical__private_rank_K >  0.50
+|   |   |   |   |--- class: raise
+|   |   |--- categorical__preflop_line_preflop:opp1:check >  0.50
+|   |   |   |--- class: raise
+|   |--- numeric__equity >  0.64
+|   |   |--- numeric__effective_stack <= 15.00
+|   |   |   |--- class: raise
+|   |   |--- numeric__effective_stack >  15.00
+|   |   |   |--- numeric__preflop_action_count <= 0.50
+|   |   |   |   |--- class: raise
+|   |   |   |--- numeric__preflop_action_count >  0.50
+|   |   |   |   |--- class: raise
+|--- numeric__bet_to_pot >  0.08
+|   |--- categorical__hand_strength_weak <= 0.50
+|   |   |--- numeric__equity <= 0.66
+|   |   |   |--- numeric__hero_stack_to_pot <= 15.84
+|   |   |   |   |--- numeric__max_raise_increment_to_pot <= 9.20
+|   |   |   |   |   |--- class: continue
+|   |   |   |   |--- numeric__max_raise_increment_to_pot >  9.20
+|   |   |   |   |   |--- class: fold
+|   |   |   |--- numeric__hero_stack_to_pot >  15.84
+|   |   |   |   |--- numeric__max_raise_increment <= 200.50
+|   |   |   |   |   |--- class: continue
+|   |   |   |   |--- numeric__max_raise_increment >  200.50
+|   |   |   |   |   |--- numeric__hero_stack <= 232.00
+|   |   |   |   |   |   |--- class: raise
+|   |   |   |   |   |--- numeric__hero_stack >  232.00
+|   |   |   |   |   |   |--- class: continue
+|   |   |--- numeric__equity >  0.66
+|   |   |   |--- numeric__hero_stack <= 241.50
+|   |   |   |   |--- class: raise
+|   |   |   |--- numeric__hero_stack >  241.50
+|   |   |   |   |--- class: raise
+|   |--- categorical__hand_strength_weak >  0.50
+|   |   |--- numeric__effective_stack_to_pot <= 5.09
 |   |   |   |--- class: fold
-|   |   |--- numeric__equity >  0.10
-|   |   |   |--- class: continue
-|   |--- categorical__call_price_bucket_0_1 >  0.50
-|   |   |--- categorical__history_last_2_preflop:opp1:check <= 0.50
-|   |   |   |--- class: continue
-|   |   |--- categorical__history_last_2_preflop:opp1:check >  0.50
-|   |   |   |--- class: raise
-|--- numeric__equity >  0.65
-|   |--- numeric__raise_count_this_street <= 1.50
-|   |   |--- numeric__opp1_stack <= 230.00
-|   |   |   |--- class: raise
-|   |   |--- numeric__opp1_stack >  230.00
-|   |   |   |--- class: continue
-|   |--- numeric__raise_count_this_street >  1.50
-|   |   |--- class: continue
+|   |   |--- numeric__effective_stack_to_pot >  5.09
+|   |   |   |--- class: fold

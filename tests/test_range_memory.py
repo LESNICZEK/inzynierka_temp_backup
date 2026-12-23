@@ -167,3 +167,25 @@ def test_restart_only_learns_missing_log_tail(tmp_path, monkeypatch):
         resumed = PredictorMemory("one", path, tmp_path)
         assert resumed.targets()["Target"]["hand_count"] == 2
     assert seen == [pending["game_id"]]
+
+
+def test_replay_into_strength_foundation_preserves_observations(tmp_path):
+    from leduc import model_spec as spec
+    from leduc.range.memory import replay_range
+
+    original = PredictorMemory("old", foundation(tmp_path), root=tmp_path)
+    original.import_hand(server_record("Ks", True), 0)
+    before = original.games_path.read_bytes()
+    path = tmp_path / "strength"
+    path.mkdir()
+    atomic_gzip_json(path / "model.json.gz", {
+        "format": spec.RANGE_MODEL_VERSION, "version": "strength",
+        "models": {name: {} for name in ["population", "Dominik", "heuristic"]}})
+    fresh = replay_range("old", "new", path, root=tmp_path)
+    assert original.games_path.read_bytes() == fresh.games_path.read_bytes() == before
+    assert original.snapshot("Target")["model"].legacy
+    restarted = PredictorMemory("new", path, root=tmp_path)
+    model = restarted.snapshot("Target")["model"]
+    assert not model.legacy
+    assert model.rank_counts("10", "()", "nuts")["check"] == 1
+    assert model.rank_counts("10", "()", "K")["check"] == 1

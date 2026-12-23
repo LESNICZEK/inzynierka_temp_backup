@@ -1,14 +1,16 @@
 Run all tests with invisible Qt windows
 QT_QPA_PLATFORM=offscreen .venv/bin/python -B -m pytest -q
-Set the foundation for the commands below
-F=PREDICTORS_MEMORY/_foundations/foundation-4ace41bc5518
-Train a new online predictor on predictor1's approved observations (once)
-.venv/bin/python -m leduc replay-range --source predictor1 --predictor predictor1_online --foundation "$F"
-Play against the heuristic tracked in predictor1_online
-.venv/bin/python -m leduc gui --foundation "$F" --predictor predictor1_online --bot-names 'Bot 2 (Heuristic)'
-Compare the frozen heuristic predictions with run 902
-.venv/bin/python -m leduc evaluate-range --foundation "$F" --predictor predictor1_online --no-learn --hands 500 --seed 902 --target-bot heuristic --target-name 'Bot 2 (Heuristic)' --observer-bot tree:DominikOctober --observer-name TreeDominik --output-dir SIMULATIONS/online-902
-Compare the frozen tree predictions with run 905
-.venv/bin/python -m leduc evaluate-range --foundation "$F" --predictor predictor1_online --no-learn --hands 500 --seed 905 --target-bot tree:DominikOctober --target-name TreeDominik --observer-bot heuristic --observer-name 'Bot 2 (Heuristic)' --output-dir SIMULATIONS/online-905
-Benchmark online learning in isolated memory
-.venv/bin/python -m leduc evaluate-range --foundation "$F" --hands 10000 --seed 920 --log-every 1000 --target-bot heuristic --target-name 'Bot 2 (Heuristic)' --observer-bot tree:DominikOctober --observer-name TreeDominik
+Set the strength foundation for the commands below
+F=PREDICTORS_MEMORY/_foundations/foundation-v2-2e0d403bf97c
+Play against the new tree after 500 training hands
+.venv/bin/python -B -m leduc gui --foundation "$F" --predictor strength500 --bots tree:DominikOctober --bot-names DominikTree
+Play against the heuristic with replayed observations
+.venv/bin/python -B -m leduc gui --foundation "$F" --predictor predictor1_online_strength --bot-names 'Bot 2 (Heuristic)'
+Frozen tree benchmark (use --train-hands 0 for population only)
+.venv/bin/python -B -m leduc evaluate-actions --foundation "$F" --tree DominikOctober --target DominikTree --train-hands 500 --hands 500 --seed 42
+Frozen heuristic benchmark
+.venv/bin/python -B -m leduc evaluate-actions --foundation "$F" --tree DominikOctober --target HeuristicBot --train-hands 500 --hands 500 --seed 42
+Build a new foundation after adding hands
+.venv/bin/python -B -m leduc train-foundation --log games.jsonl
+Rebuild approved history under a fresh ID with the chosen foundation
+.venv/bin/python -B -m leduc replay-range --source dominik500 --predictor dominik500_rebuild --foundation "$F"

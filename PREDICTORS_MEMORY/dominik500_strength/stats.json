@@ -1,0 +1,26 @@
+{
+  "approved_hands": 500,
+  "unique_game_ids": 500,
+  "foundation_path": "/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player/PREDICTORS_MEMORY/_foundations/foundation-v2-2e0d403bf97c",
+  "log_bytes": 1176394,
+  "targets": {
+    "DominikTree": {
+      "mean_unrevealed_entropy": 0.7063810344967657,
+      "unrevealed_hands": 292,
+      "archetype": "Dominik",
+      "hand_count": 500,
+      "weights": {
+        "population": 0.0018497965223825408,
+        "archetype": 0.09248982611912687,
+        "personal": 0.9056603773584906
+      },
+      "expert_nll": {
+        "population": 3.2210081099326824,
+        "Dominik": 3.0576811838493,
+        "heuristic": 3.587421065282174
+      },
+      "effective_hands": 195.3849752373849,
+      "evidence_weight": 125.1453153553179
+    }
+  }
+}

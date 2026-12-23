@@ -1,7 +1,7 @@
 import math
 
 from .. import model_spec as spec
-from .contexts import context_keys, observer_contexts
+from .contexts import context_keys, count_label, observer_contexts
 from .model import CountModel, event_size, hand_candidate_weights, normalize, public_hand_nll
 
 
@@ -9,7 +9,7 @@ class PersonalModel(CountModel):
     """Only store personal evidence. The archetype stays immutable."""
 
     def __init__(self, reference, hand_count=0):
-        super().__init__()
+        super().__init__(legacy=reference.legacy)
         self.reference = reference
         self.hand_count = hand_count
 
@@ -34,21 +34,24 @@ class PersonalModel(CountModel):
             outcomes = [action]
             if size:
                 outcomes.append(action + "|" + size)
-            for level, key in enumerate(context_keys(row["context"])):
+            context = row["context"]
+            for level, key in enumerate(context_keys(context, self.legacy)):
+                labels = {count_label(context, level, rank, self.legacy): probability
+                          for rank, probability in response.items()}
                 address = str(level), repr(key)
-                self._add_evidence(address, outcomes, response, weight)
+                self._add_evidence(address, outcomes, labels, weight)
                 changed.add(address)
         return changed
 
     def _add_evidence(self, address, outcomes, response, weight):
         updated, old = self.counts.get(address, (self.hand_count, {}))
         decay = spec.recency_weight(self.hand_count - updated)
-        counts = {}
+        counts = {label: {k: v * decay for k, v in values.items()}
+                  for label, values in old.items()}
         for rank, probability in response.items():
-            values = {k: v * decay for k, v in old.get(rank, {}).items()}
+            values = counts.setdefault(rank, {})
             for outcome in outcomes:
                 values[outcome] = values.get(outcome, 0) + probability * weight
-            counts[rank] = values
         self.counts[address] = self.hand_count, counts
 
 

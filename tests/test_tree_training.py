@@ -125,3 +125,13 @@ def test_incompatible_artifact_is_loud(tmp_path):
         load_artifact(path)
     with pytest.raises(FileNotFoundError):
         load_artifact(tmp_path / "missing.joblib")
+
+
+def test_rare_strength_gets_more_weight_independently_of_action():
+    from leduc.tree.train import strength_weights
+
+    rows = [{"hand_strength": "preflop", "target": "continue"} for _ in range(8)]
+    rows += [{"hand_strength": "nuts", "target": move} for move in ["fold", "raise"]]
+    weights = strength_weights(rows, "target")
+    assert weights[-1] == weights[-2] == 2 * weights[0]
+    assert strength_weights(rows, "size_target") is None

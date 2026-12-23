@@ -29,10 +29,10 @@ def played_record(mode="continue", board="Jh"):
 
 
 def test_feature_set_sizes_and_finite_values():
-    assert len(spec.ORIGINAL_CATEGORICAL) == 30
+    assert len(spec.ORIGINAL_CATEGORICAL) == 31
     assert len(spec.ORIGINAL_NUMERIC) == 28
-    assert len(spec.ORIGINAL_FEATURES) == 58
-    assert len(spec.COMPACT_FEATURES) == 58
+    assert len(spec.ORIGINAL_FEATURES) == 59
+    assert len(spec.COMPACT_FEATURES) == 59
     record = played_record()
     row = extract_record_rows(record, 0)[0]
     assert all(name in row for name in spec.ORIGINAL_FEATURES)
@@ -84,3 +84,23 @@ def test_history_preserves_aggressive_attributes():
     assert rows[0]["history_full"] == "none"
     all_rows = extract_record_rows(record, 0)
     assert any("hero:bet" in row["history_full"] for row in all_rows[1:])
+
+
+@pytest.mark.parametrize("board,expected", [
+    ("J", ["nuts", "weak", "strong"]),
+    ("Q", ["weak", "nuts", "strong"]),
+    ("K", ["weak", "strong", "nuts"]),
+])
+def test_strength_uses_only_visible_board(board, expected):
+    for rank, strength in zip("JQK", expected):
+        other = next(r for r in "JQK" if r != rank)
+        game = Game([30, 30], dealer=1, hole_cards=[rank + "s", other + "s"],
+                    board=board + "h")
+        before = build_features(decision_view(game))
+        assert before["hand_strength"] == "preflop"
+        assert before["made_pair"] == "False"
+        game.apply({"action": "check_call"})
+        game.apply({"action": "check_call"})
+        row = build_features(decision_view(game))
+        assert row["hand_strength"] == strength
+        assert row["made_pair"] == str(strength == "nuts")

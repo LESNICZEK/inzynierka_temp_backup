@@ -4,6 +4,7 @@ from PyQt6.QtWidgets import (QAbstractItemView, QGridLayout, QHBoxLayout,
                              QProgressBar, QSpinBox, QSplitter, QTableWidget,
                              QTableWidgetItem, QTextEdit, QVBoxLayout, QWidget)
 
+from .forecast import ForecastPanel
 from .narration import deal_lines, event_line, result_lines
 from .table import TableWidget
 
@@ -65,6 +66,8 @@ class MainWindow(QMainWindow):
             range_panel.addLayout(row)
             self.range_bars[rank] = bar
             self.range_labels[rank] = label
+        self.range_hover = QLabel("Full range · Hover here or over J / Q / K for replies")
+        range_panel.addWidget(self.range_hover)
         self.reasons = QLabel("No target actions yet")
         self.reasons.setWordWrap(True)
         self.reasons.setAlignment(Qt.AlignmentFlag.AlignTop)
@@ -127,6 +130,7 @@ class MainWindow(QMainWindow):
         self.decision = None
         self.minimum = 0
         self.maximum = 0
+        self.forecast = ForecastPanel(self)
         self.set_controls(False)
         controller.state_changed.connect(self.update_state)
         controller.hand_finished.connect(self.finished)
@@ -136,6 +140,7 @@ class MainWindow(QMainWindow):
         controller.predictor_import_failed.connect(self.import_failed)
         available = bool(controller.foundation and len(controller.players) == 2)
         self.expert_panel.setVisible(available)
+        self.range_hover.setVisible(available)
         if len(controller.players) == 3 or not controller.foundation:
             for bar in self.range_bars.values():
                 bar.hide()
@@ -163,6 +168,7 @@ class MainWindow(QMainWindow):
 
     def set_controls(self, enabled):
         legal = self.decision["legal_actions"] if enabled and self.decision else []
+        self.forecast.hide()
         self.fold_button.setEnabled("fold" in legal)
         self.call_button.setEnabled("check_call" in legal)
         for button in [self.raise_button, self.min_button, self.pot_button, self.all_in_button,

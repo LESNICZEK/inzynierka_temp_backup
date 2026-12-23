@@ -1,7 +1,7 @@
 from copy import deepcopy
 
-from ..game import DECK, Game, clockwise, effective_dealer
-from ..model_spec import RANGE_CALL_EDGES, RANGE_SPR_EDGES, size_bucket
+from ..game import DECK, Game, effective_dealer
+from ..model_spec import RANGE_CALL_EDGES, RANGE_SPR_EDGES, hand_strength
 from ..observations import decision_view
 from ..tree.features import action_token
 
@@ -14,6 +14,14 @@ BACKOFF_FIELDS = [
     ["street", "board_rank", "position", "facing", "raise_count", "call_to_pot_bucket"],
     ["street", "board_rank", "facing", "raise_count"],
     ["street", "position", "facing"], ["street", "facing"], ["street"], [],
+]
+
+
+# Keep exact board and rank through level 5. Then pool equivalent hands.
+STRENGTH_FIELDS = [
+    ["position", "facing", "raise_count", "call_to_pot_bucket", "can_raise"],
+    ["facing", "call_to_pot_bucket", "can_raise"],
+    ["facing", "can_raise"], ["facing"], [],
 ]
 
 
@@ -71,8 +79,17 @@ def build_context(view, target, observer):
     return context
 
 
-def context_keys(context):
-    return [tuple((field, context[field]) for field in fields) for fields in BACKOFF_FIELDS]
+def context_keys(context, legacy=False):
+    levels = BACKOFF_FIELDS
+    if context["street"] == "postflop" and not legacy:
+        levels = BACKOFF_FIELDS[:6] + STRENGTH_FIELDS
+    return [tuple((field, context[field]) for field in fields) for fields in levels]
+
+
+def count_label(context, level, rank, legacy=False):
+    if not legacy and level >= 6 and context["street"] == "postflop":
+        return hand_strength(rank, context["board_rank"])
+    return rank
 
 
 def legal_range_actions(view):
@@ -85,82 +102,56 @@ def legal_range_actions(view):
     return actions
 
 
-def extract_server_contexts(record, target_seat, observer_seat):
+def public_game(stacks, dealer, board):
+    # The engine needs a deal. Only the public board affects betting.
+    cards = [card for card in DECK if card != board]
+    return Game(stacks, dealer=dealer, hole_cards=cards[:2], board=board or cards[2])
+
+
+def replay_action(game, event):
+    action = event["action"]
+    if action == "fold":
+        game.apply({"action": "fold"})
+    elif action in ("check", "call", "check_call"):
+        game.apply({"action": "check_call"})
+    else:
+        game.apply({"action": "raise", "target": event["to"]})
+
+
+def replay_contexts(record, target_seat, observer_seat):
     players = sorted([player for player in record["players"]
                       if player.get("participated", True)], key=lambda player: player["seat"])
     seats = {player["seat"]: index for index, player in enumerate(players)}
     target = seats[target_seat]
     observer = seats[observer_seat]
-    game = Game([player["starting_stack"] for player in players],
-                dealer=seats[effective_dealer(record, players)],
-                hole_cards=[player["hole_cards"] for player in players],
-                board=record.get("board") or next(card for card in DECK if card not in [
-                    player["hole_cards"] for player in players]))
+    game = public_game([player["starting_stack"] for player in players],
+                       seats[effective_dealer(record, players)], record.get("board"))
     rows = []
     for event in record["events"]:
         if event.get("type") != "action":
             continue
-        view = decision_view(game)
-        if view["seat"] == target:
+        if game.actor != seats[event["player"]]:
+            raise ValueError("Unexpected actor in heads-up replay")
+        if game.actor == target:
+            view = decision_view(game)
             sized_event = deepcopy(event)
             sized_event["current_bet_before"] = view["current_bet"]
             sized_event["all_in"] = event.get(
                 "all_in", event["stacks_after"][event["player"]] == 0 and event["paid"] > 0)
             rows.append({"context": build_context(view, target, observer),
                          "legal_actions": legal_range_actions(view),
-                         "action": event["action"], "event": sized_event,
-                         "rank": players[target]["hole_cards"][0]})
-        if event["action"] == "fold":
-            game.apply({"action": "fold"})
-        elif event["action"] in ("check", "call", "check_call"):
-            game.apply({"action": "check_call"})
-        else:
-            game.apply({"action": "raise", "target": event["to"]})
+                         "action": event["action"], "event": sized_event})
+        replay_action(game, event)
+    return rows
+
+
+def extract_server_contexts(record, target_seat, observer_seat):
+    rows = replay_contexts(record, target_seat, observer_seat)
+    player = next(p for p in record["players"] if p["seat"] == target_seat)
+    for row in rows:
+        row["rank"] = player["hole_cards"][0]
     return rows
 
 
 def observer_contexts(record):
-    target = record["target"]["seat"]
-    observer = record["observer"]["seat"]
-    participants = sorted(record["players"], key=lambda player: player["seat"])
-    order = clockwise([target, observer], record["dealer_button"])
-    stacks = [0] * (max(target, observer) + 1)
-    bets = [0] * len(stacks)
-    folded = [False] * len(stacks)
-    for player in participants:
-        stacks[player["seat"]] = player["starting_stack"] - 1
-    events = []
-    rows = []
-    for event in record["events"]:
-        if event.get("type") != "action":
-            continue
-        seat = event["player"]
-        before = event.get("bets_before", bets)
-        current = max(before)
-        to_call = max(0, current - before[seat])
-        legal = ["check_call"]
-        if to_call:
-            legal.insert(0, "fold")
-        maximum = before[seat] + event["stacks_before"][seat]
-        if maximum > current:
-            legal.append("raise")
-        view = {"events": list(events), "street": "preflop" if event["round"] == "Preflop" else "postflop",
-                "board": record["board"] if event["round"] != "Preflop" else None,
-                "pot": event["pot_before"], "stacks": event["stacks_before"],
-                "order": order, "to_call": to_call, "legal_actions": legal,
-                "current_bet": current, "min_raise_to": None,
-                "max_raise_to": maximum}
-        if seat == target:
-            sized_event = deepcopy(event)
-            sized_event["current_bet_before"] = current
-            sized_event["all_in"] = event.get(
-                "all_in", event["stacks_after"][seat] == 0 and event["paid"] > 0)
-            rows.append({"context": build_context(view, target, observer),
-                         "legal_actions": legal_range_actions(view),
-                         "action": event["action"], "event": sized_event})
-        events.append(event)
-        bets = event["bets_after"]
-        stacks = event["stacks_after"]
-        if event["action"] == "fold":
-            folded[seat] = True
-    return rows
+    return replay_contexts(record, record["target"]["seat"], record["observer"]["seat"])

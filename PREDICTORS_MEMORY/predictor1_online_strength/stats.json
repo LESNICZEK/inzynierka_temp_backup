@@ -1,0 +1,60 @@
+{
+  "approved_hands": 206,
+  "unique_game_ids": 106,
+  "foundation_path": "/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player/PREDICTORS_MEMORY/_foundations/foundation-v2-2e0d403bf97c",
+  "log_bytes": 492700,
+  "targets": {
+    "Bot 2 (Heuristic)": {
+      "archetype": "heuristic",
+      "hand_count": 105,
+      "weights": {
+        "population": 0.032206119162640934,
+        "archetype": 0.3381642512077294,
+        "personal": 0.6296296296296297
+      },
+      "expert_nll": {
+        "population": 2.0379841836176276,
+        "Dominik": 2.7139740152283136,
+        "heuristic": 2.089221050419535
+      },
+      "effective_hands": 83.38417258477482,
+      "evidence_weight": 50.255302763431,
+      "mean_unrevealed_entropy": 0.640210403996176,
+      "unrevealed_hands": 70
+    },
+    "TreeDominikOctober": {
+      "archetype": "Dominik",
+      "hand_count": 1,
+      "weights": {
+        "population": 0.9090909090909091,
+        "archetype": 0.09090909090909091,
+        "personal": 0.0
+      },
+      "expert_nll": {
+        "population": 2.8002255982577338,
+        "Dominik": 1.9407274474728633,
+        "heuristic": 3.108197726532273
+      },
+      "effective_hands": 1.0,
+      "evidence_weight": 1.0
+    },
+    "TreeDominik": {
+      "mean_unrevealed_entropy": 0.7516333752499806,
+      "unrevealed_hands": 68,
+      "archetype": "Dominik",
+      "hand_count": 100,
+      "weights": {
+        "population": 0.03496503496503495,
+        "archetype": 0.34965034965034963,
+        "personal": 0.6153846153846154
+      },
+      "expert_nll": {
+        "population": 3.0593776312475067,
+        "Dominik": 2.822600725115768,
+        "heuristic": 3.4747361442705116
+      },
+      "effective_hands": 80.26327957165375,
+      "evidence_weight": 47.886885229948916
+    }
+  }
+}

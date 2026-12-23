@@ -104,3 +104,50 @@ def test_all_in_and_ratio_are_separate_likelihoods():
     model.add(context(), "K", "bet", big)
     assert model.size_probability("J", context(), "bet", small) > 0
     assert model.size_probability("K", context(), "bet", big) > 0
+
+
+def test_pairs_transfer_across_boards_in_action_size_and_range():
+    from leduc.range.actions import forecasts
+
+    base = dict(context("postflop"), facing="yes", current_bet=4,
+                min_raise_to=8, max_raise_to=93, pot=18)
+    model = CountModel()
+    for board in "JK":
+        spot = dict(base, board_rank=board)
+        model.add(spot, board, "raise", "medium|false", weight=30)
+        model.add(spot, "Q", "fold", weight=30)
+
+    spot = dict(base, board_rank="Q")
+    legal = ["fold", "call", "raise"]
+    inference = RangeInference(model, "Kh", "Qh")
+    before = inference.range()
+    guesses = forecasts(inference, spot, legal)
+    assert 0 < guesses["Q"]["fold"] < 0.05
+    assert guesses["Q"]["medium"] > 0.85
+    assert guesses["J"]["fold"] > 0.9 and guesses["K"]["fold"] > 0.9
+    after = inference.update(spot, "raise", legal, "medium|false")
+    assert after["Q"] > before["Q"]
+    assert after["Q"] > 0.9
+    assert model.action_distribution("Q", context(), ["check", "bet"])["bet"] == 0.5
+
+
+def test_all_in_uses_continuation_evidence_but_can_learn_pair_folds():
+    model = CountModel()
+    spot = dict(context("postflop"), board_rank="J", facing="yes")
+    model.add(spot, "J", "raise", weight=40)
+    facing = dict(spot, board_rank="Q", can_raise=False)
+    legal = ["fold", "call"]
+    prediction = model.action_distribution("Q", facing, legal)
+    assert set(prediction) == set(legal)
+    assert 0 < prediction["fold"] < 0.1
+    model.add(facing, "Q", "fold", weight=80)
+    assert model.action_distribution("Q", facing, legal)["fold"] > 0.9
+
+
+def test_legacy_foundation_retains_rank_backoff():
+    spot = dict(context("postflop"), board_rank="K", facing="yes")
+    model = CountModel(legacy=True)
+    model.add(spot, "Q", "fold", weight=40)
+    same_rank = dict(spot, board_rank="Q")
+    assert model.action_probability("Q", same_rank, "fold", ["fold", "call"]) > 0.9
+    assert not model.rank_counts("10", "()", "weak")

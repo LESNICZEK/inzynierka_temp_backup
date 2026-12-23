@@ -148,16 +148,18 @@ def build_features(view):
         "dealer_distance": order.index(hero), "last_raise_size": last_raise,
         "last_raise_size_to_pot": last_raise / pot, "ante": 1,
     }
+    board_rank = view["board"][0] if view["board"] else "none"
+    strength = spec.hand_strength(view["private_card"][0], board_rank)
     categorical = {
         "street": view["street"], "private_rank": view["private_card"][0],
-        "board_rank": view["board"][0] if view["board"] else "none",
+        "board_rank": board_rank,
         "position": position, "bet_level": bet_level,
         "last_aggressor": aggressor(events, view["street"], hero, opponents),
         "preflop_aggressor": aggressor(events, "preflop", hero, opponents),
         "preflop_closer": "none" if view["street"] == "preflop" or not preflop_actions
         else "hero" if preflop_actions[-1]["player"] == hero else "opponent",
         "num_active": sum(not folded for folded in view["folded"]),
-        "made_pair": bool(view["board"] and view["private_card"][0] == view["board"][0]),
+        "made_pair": strength == "nuts", "hand_strength": strength,
         "opp1_position": "first" if order.index(opponents[0]) == 0 else "last",
         "opp2_position": "none", "spr_bucket": stack_bucket(spr),
         "equity_bucket": bucket(equity, spec.EQUITY_EDGES, ".8-1"),

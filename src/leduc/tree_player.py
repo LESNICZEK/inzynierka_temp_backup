@@ -1,7 +1,25 @@
+from .model_spec import bot_raise_to
 from .players import Player
 from .tree.artifacts import load_artifact
 from .tree.fast import FastModel
 from .tree.features import build_features
+
+
+def sizing_target(view, classes, probabilities, representatives):
+    # Choose the pot fraction first, then consider a shove within that bucket.
+    totals = {}
+    chances = dict(zip(classes, probabilities))
+    for label, probability in chances.items():
+        bucket = label.split("|")[0]
+        totals[bucket] = totals.get(bucket, 0) + probability
+    bucket = max(totals, key=totals.get)
+    normal = bucket + "|false"
+    shove = bucket + "|true"
+    prefer_all_in = chances.get(shove, 0) > chances.get(normal, 0)
+    ratio = representatives.get(normal, representatives.get(shove))
+    if ratio is None:
+        raise ValueError(f"Missing declared size representative: {bucket}")
+    return bot_raise_to(view, ratio, prefer_all_in)
 
 
 class TreePlayer(Player):
@@ -29,23 +47,13 @@ class TreePlayer(Player):
             return {"action": "check_call"}
         if "raise" not in view["legal_actions"]:
             return {"action": "check_call"}
-        sizing = self.sizing_model
-        if sizing is not None:
-            probabilities = sizing.probabilities(row)
-            outcome = sizing.classes[probabilities.argmax()]
+        classes = self.artifact["sizing_classes"]
+        if self.sizing_model is not None:
+            classes = self.sizing_model.classes
+            probabilities = self.sizing_model.probabilities(row)
+        elif classes:
+            probabilities = [1.0]
         else:
-            outcomes = self.artifact["sizing_classes"]
-            if not outcomes:
-                return {"action": "check_call"}
-            outcome = outcomes[0]
-        bucket, all_in = outcome.rsplit("|", 1)
-        if all_in == "true":
-            target = view["max_raise_to"]
-        else:
-            representatives = self.artifact["sizing_representatives"]
-            if outcome not in representatives:
-                raise ValueError(f"Missing declared size representative: {outcome}")
-            ratio = representatives[outcome]
-            target = view["current_bet"] + round(view["pot"] * ratio)
-        target = max(view["min_raise_to"], min(view["max_raise_to"], target))
+            return {"action": "check_call"}
+        target = sizing_target(view, classes, probabilities, self.artifact["sizing_representatives"])
         return {"action": "raise", "target": target}

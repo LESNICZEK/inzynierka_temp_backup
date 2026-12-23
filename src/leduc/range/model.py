@@ -2,7 +2,7 @@ import math
 
 from .. import model_spec as spec
 from ..game import DECK
-from .contexts import context_keys
+from .contexts import context_keys, count_label
 
 SIZE_OUTCOMES = [spec.size_outcome(ratio, all_in)
                  for ratio in [0.1, 0.3, 0.5, 0.8, 1.2] for all_in in [False, True]]
@@ -20,14 +20,16 @@ def normalize(weights, allowed=None):
 
 
 class CountModel:
-    def __init__(self, data=None):
+    def __init__(self, data=None, legacy=False):
+        self.legacy = legacy
         self.counts = data or {}
 
     def add(self, context, rank, action, size=None, weight=1.0):
-        for level, key in enumerate(context_keys(context)):
-            self._add(self.counts, level, key, rank, action, weight)
+        for level, key in enumerate(context_keys(context, self.legacy)):
+            label = count_label(context, level, rank, self.legacy)
+            self._add(self.counts, level, key, label, action, weight)
             if action in ("bet", "raise") and size:
-                self._add(self.counts, level, key, rank, action + "|" + size, weight)
+                self._add(self.counts, level, key, label, action + "|" + size, weight)
 
     def _add(self, counts, level, key, rank, outcome, weight):
         level_counts = counts.setdefault(str(level), {})
@@ -42,14 +44,19 @@ class CountModel:
         return {outcome: 1 / len(outcomes) for outcome in outcomes}
 
     def _distribution(self, context, rank, outcomes, legal=None, aggressive=None):
-        keys = context_keys(context)
+        keys = context_keys(context, self.legacy)
         probabilities = self._prior(outcomes)
         trace = []
-        for level in range(10, -1, -1):
+        for level in reversed(range(len(keys))):
             prefix = aggressive + "|" if aggressive else ""
-            counts = self.rank_counts(str(level), repr(keys[level]), rank)
+            label = count_label(context, level, rank, self.legacy)
+            counts = self.rank_counts(str(level), repr(keys[level]), label)
             matching = {outcome[len(prefix):]: count for outcome, count in counts.items()
                         if outcome.startswith(prefix) and outcome[len(prefix):] in outcomes}
+            # A raise is evidence of continuing when only call or fold is legal.
+            if (not self.legacy and context["street"] == "postflop"
+                    and "call" in legal and "raise" not in legal and "raise" in matching):
+                matching["call"] = matching.get("call", 0) + matching.pop("raise")
             total = sum(matching.values())
             probabilities = {outcome: (matching.get(outcome, 0.0) + spec.RANGE_ALPHA *
                                        probabilities[outcome]) / (total + spec.RANGE_ALPHA)
@@ -57,6 +64,10 @@ class CountModel:
             if total:
                 trace.append({"level": level, "support": total})
         result = normalize(probabilities, legal)
+        # Repeated sparse contexts can otherwise drive unseen replies near zero.
+        if not self.legacy and context["street"] == "postflop":
+            weight = spec.POSTFLOP_UNIFORM_WEIGHT
+            result = {k: (1 - weight) * p + weight / len(result) for k, p in result.items()}
         return (result, trace) if legal is not None else result
 
     def action_distribution(self, rank, context, legal=None, trace=False):

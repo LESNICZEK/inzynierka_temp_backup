@@ -56,11 +56,11 @@ def test_spectator_import_trains_both_players_without_hidden_cards(tmp_path):
 
 def test_spectator_learning_improves_held_out_rank_prediction(tmp_path):
     source = tmp_path / "watched.jsonl"
-    for index in range(12):
+    for index in range(24):
         append_jsonl(source, watched_game(f"watch-{index:02d}"))
     foundation_path = foundation(tmp_path)
-    run = observe_hands(source, "audience", foundation_path, 12, root=tmp_path)
-    assert run["summary"]["targets"] == {"X": 12, "Y": 12}
+    run = observe_hands(source, "audience", foundation_path, 24, root=tmp_path)
+    assert run["summary"]["targets"] == {"X": 24, "Y": 24}
     memory = run["memory"]
     target_data = memory.targets()["X"]
     observed = spectator_record(watched_game("held-out"), 0)

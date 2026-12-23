@@ -6,7 +6,7 @@ import pytest
 
 from leduc import model_spec as spec
 from leduc.game import Game
-from leduc.observations import decision_view
+from leduc.observations import decision_view, observer_record
 from leduc.range.evaluation import evaluate_predictions, prediction_error
 from leduc.range.foundation import atomic_gzip_json
 from leduc.range.model import CountModel
@@ -128,3 +128,67 @@ def test_paused_evaluation_never_changes_memory(tmp_path):
                                  output_dir=tmp_path / "fresh", root=tmp_path)
     assert all(row["archetype"] == "none" for row in fresh["rows"])
     assert all(row["population_weight"] == 1 for row in fresh["rows"])
+
+
+@pytest.mark.parametrize("target", ["DominikTree", "HeuristicBot"])
+def test_action_benchmark_frozen_and_reproducible(tmp_path, target, monkeypatch):
+    from leduc.range import action_evaluation as evaluation
+
+    foundation = make_inputs(tmp_path)
+    seen = []
+    score = evaluation.score_hand
+
+    def track(record, rank, models, data, groups):
+        seen.append((record["game_id"], data.get("hand_count", 0)))
+        return score(record, rank, models, data, groups)
+
+    monkeypatch.setattr(evaluation, "score_hand", track)
+    fresh = evaluation.evaluate_actions(foundation, target, 0, hands=6, root=tmp_path)
+    trained = evaluation.evaluate_actions(foundation, target, 24, hands=6, root=tmp_path)
+    assert trained == evaluation.evaluate_actions(foundation, target, 24, hands=6, root=tmp_path)
+    assert [n for _, n in seen] == [0] * 6 + [24] * 12
+    assert [game for game, _ in seen] == [game for game, _ in seen[:6]] * 3
+    assert fresh["decisions"] == trained["decisions"] >= 6
+    assert not (tmp_path / "PREDICTORS_MEMORY").exists()
+    for mode in ["known_rank", "estimated_range"]:
+        assert 0 <= trained[mode]["accuracy"] <= 1
+        assert 0 < trained[mode]["mean_true_probability"] <= 1
+        assert trained[mode]["log_loss"] >= 0
+
+
+def test_uniform_guess_uses_legal_outcomes_at_each_decision():
+    from leduc.range.action_evaluation import blind_metrics, metrics
+
+    samples = [("call", {"fold": 0.1, "call": 0.9}),
+               ("check", {"check": 0.2, "big": 0.6, "very_big": 0.2})]
+    guess = blind_metrics(samples)
+    assert guess["accuracy"] == (1 / 2 + 1 / 3) / 2
+    assert guess["mean_true_probability"] == guess["accuracy"]
+    assert guess["log_loss"] == pytest.approx(math.log(6) / 2)
+    result = metrics(samples)
+    assert result["accuracy"] == 0.5
+    assert result["mean_true_probability"] == pytest.approx(0.55)
+    assert result["log_loss"] == pytest.approx(-math.log(0.18) / 2)
+
+
+def test_action_groups_score_final_range_and_count_only_facing_folds():
+    from collections import defaultdict
+    from leduc.range.action_evaluation import score_hand, group_metrics
+    from leduc.range.evaluation import final_prediction
+
+    game = Game([20, 20], dealer=0, hole_cards=["Kh", "Qs"], board="Qh")
+    for _ in range(3):
+        game.apply({"action": "check_call"})
+    game.apply({"action": "raise", "target": 19})
+    game.apply({"action": "check_call"})
+    observed = observer_record(game.server_record(), 0)
+    models = {"population": CountModel()}
+    groups = defaultdict(list)
+    assert len(list(score_hand(observed, "Q", models, {}, groups))) == 3
+    assert groups["final_rank"] == [("Q", final_prediction(observed, models, {})[0])]
+    summary = group_metrics(groups)
+    assert summary["nuts"]["count"] == 2
+    assert summary["nuts"]["facing"] == 1
+    assert summary["nuts"]["folds"] == 0
+    assert summary["facing_all_in"]["count"] == 1
+    assert summary["preflop"]["count"] == 1

@@ -1,0 +1,9 @@
+{
+  "source_path": "/tmp/leduc-exp-turDLg/original.jsonl",
+  "source_sha256": "4ace41bc5518b40facb9ae4e6ea320b6ca78ccf5ae3a55f74078cf95c73fac5a",
+  "game_manifest_hash": "1bf59f9e2bffa477aab53403be0fa4c382e9dded6d29809ec6e753ab99ed5b30",
+  "schema_version": "leduc-range/2",
+  "created_at": "2026-12-23T08:13:28.120703+00:00",
+  "foundation_version": "foundation-v2-4ace41bc5518",
+  "permissions": "server-complete foundation labels only"
+}

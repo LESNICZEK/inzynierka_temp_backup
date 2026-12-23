@@ -5,7 +5,7 @@
     "raises": 134,
     "exclusions": {
       "malformed": 540,
-      "after_date_limit": 59
+      "after_date_limit": 123
     },
     "issues": [
       {
@@ -2180,82 +2180,82 @@
       "params": {
         "max_depth": 6,
         "min_samples_split": 16,
+        "min_samples_leaf": 5,
+        "ccp_alpha": 0.003,
+        "criterion": "gini",
+        "splitter": "random",
+        "max_leaf_nodes": 16,
+        "max_features": null,
+        "_smoothing_alpha": 8
+      },
+      "selection_accuracy": 0.7088458387709219,
+      "standard_error": 0.014364580167817182,
+      "method": "grouped_cv",
+      "feature_count": 59
+    },
+    "compact": {
+      "params": {
+        "max_depth": 6,
+        "min_samples_split": 16,
         "min_samples_leaf": 8,
         "ccp_alpha": 0.01,
         "criterion": "entropy",
         "splitter": "best",
         "max_leaf_nodes": 16,
         "max_features": 0.75,
-        "_smoothing_alpha": 4
-      },
-      "selection_accuracy": 0.7137046711282482,
-      "standard_error": 0.015286482266404493,
-      "method": "grouped_cv",
-      "feature_count": 58
-    },
-    "compact": {
-      "params": {
-        "max_depth": 3,
-        "min_samples_split": 8,
-        "min_samples_leaf": 3,
-        "ccp_alpha": 0.0015,
-        "criterion": "gini",
-        "splitter": "best",
-        "max_leaf_nodes": 8,
-        "max_features": 0.75,
         "_smoothing_alpha": 8
       },
-      "selection_accuracy": 0.7099015960520637,
-      "standard_error": 0.015282061793024309,
+      "selection_accuracy": 0.7134208519401957,
+      "standard_error": 0.01449331415760822,
       "method": "grouped_cv",
-      "feature_count": 58
+      "feature_count": 59
     }
   },
   "selected_feature_set": "compact",
-  "selected_feature_count": 58,
+  "selected_feature_count": 59,
   "selected_parameters": {
-    "max_depth": 3,
-    "min_samples_split": 8,
-    "min_samples_leaf": 3,
-    "ccp_alpha": 0.0015,
-    "criterion": "gini",
+    "max_depth": 6,
+    "min_samples_split": 16,
+    "min_samples_leaf": 8,
+    "ccp_alpha": 0.01,
+    "criterion": "entropy",
     "splitter": "best",
-    "max_leaf_nodes": 8,
+    "max_leaf_nodes": 16,
     "max_features": 0.75,
     "_smoothing_alpha": 8
   },
   "evaluation_label": "untouched_test",
   "action": {
     "accuracy": 0.6764705882352942,
-    "balanced_accuracy": 0.7547619047619047,
-    "log_loss": 0.6690333781068065,
-    "mean_true_probability": 0.5615329998656235,
+    "balanced_accuracy": 0.658058608058608,
+    "log_loss": 0.7333591522018061,
+    "mean_true_probability": 0.5506411571189104,
     "per_class_precision_recall_f1": {
       "continue": {
-        "precision": 0.782608695652174,
-        "recall": 0.5142857142857142,
-        "f1": 0.6206896551724138
+        "precision": 0.6857142857142857,
+        "recall": 0.6857142857142857,
+        "f1": 0.6857142857142857
       },
       "fold": {
-        "precision": 0.5416666666666666,
-        "recall": 1.0,
-        "f1": 0.7027027027027027
+        "precision": 0.7,
+        "recall": 0.5384615384615384,
+        "f1": 0.6086956521739131
       },
       "raise": {
-        "precision": 0.7142857142857143,
+        "precision": 0.6521739130434783,
         "recall": 0.75,
-        "f1": 0.7317073170731707
+        "f1": 0.6976744186046512
       }
     },
     "confusion_matrix": [
       [
-        18,
-        11,
-        6
+        24,
+        3,
+        8
       ],
       [
-        0,
-        13,
+        6,
+        7,
         0
       ],
       [
@@ -2354,13 +2354,14 @@
     "max_features": 0.75,
     "_smoothing_alpha": 2
   },
-  "tree_depth": 3,
-  "leaf_count": 7,
+  "tree_depth": 6,
+  "leaf_count": 16,
   "provenance": {
     "source_path": "/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player/games.jsonl",
-    "source_sha256": "27ed616ba139d3746f82db77180827f296c5ed9329da2801c85fc783bb3dd9ca",
+    "source_sha256": "2e0d403bf97c3dc256a063ca70dc6b2afd51716ce3dfd24c0285d3b18374213f",
     "game_manifest_hash": "f191c44a416db2982b106d8f2355708aa00cdff0e4c5b913bdf3368dda024e4c",
     "configuration": {
+      "action_weighting": "inverse sqrt strength frequency",
       "quick": false,
       "name": "Dominik",
       "kind": "human",
@@ -2369,15 +2370,15 @@
       "action_seed": 44,
       "sizing_seed": 144
     },
-    "feature_specification_version": "tree-features/1",
+    "feature_specification_version": "tree-features/2",
     "model_format_version": "leduc-tree/1",
     "versions": {
-      "python": "3.14.8",
+      "python": "3.14.10",
       "numpy": "2.5.5",
       "pandas": "3.1.1",
       "sklearn": "1.9.1",
       "joblib": "1.6.0"
     },
-    "deployment_model_sha256": "21fc048a06c32047fe0c61181926082b1f9c5f8aa30c6a8219b18d801be749ef"
+    "deployment_model_sha256": "760b17144679cf4bdbf491c29b03558ff3889466ea4126f8ef9100f31f69a18a"
   }
 }

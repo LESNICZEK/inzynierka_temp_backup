@@ -18,10 +18,13 @@ def load_artifact(path):
         raise ValueError("Invalid tree artifact payload")
     if payload["format"] != spec.MODEL_FORMAT_VERSION:
         raise ValueError("Incompatible tree model format")
-    if payload["feature_version"] != spec.FEATURE_SPEC_VERSION:
+    layouts = [spec.ORIGINAL_FEATURES, spec.COMPACT_FEATURES]
+    if payload["feature_version"] == "tree-features/1":
+        layouts = [[key for key in layout if key != "hand_strength"] for layout in layouts]
+    elif payload["feature_version"] != spec.FEATURE_SPEC_VERSION:
         raise ValueError("Incompatible tree feature version")
     if payload["scope"] != "heads_up":
         raise ValueError("Tree artifact is not heads-up")
-    if payload["features"] not in (spec.ORIGINAL_FEATURES, spec.COMPACT_FEATURES):
+    if payload["features"] not in layouts:
         raise ValueError("Tree artifact feature order is invalid")
     return payload

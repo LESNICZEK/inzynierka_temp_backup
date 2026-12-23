@@ -1,9 +1,10 @@
-FEATURE_SPEC_VERSION = "tree-features/1"
+FEATURE_SPEC_VERSION = "tree-features/2"
 MODEL_FORMAT_VERSION = "leduc-tree/1"
-RANGE_MODEL_VERSION = "leduc-range/1"
+RANGE_MODEL_VERSION = "leduc-range/2"
 
 # Range predictor settings
 RANGE_ALPHA = 8
+POSTFLOP_UNIFORM_WEIGHT = 0.02
 RECENCY_HALF_LIFE = 150
 NON_SHOWDOWN_WEIGHT = 0.4
 BLEND_OWN_START = 20
@@ -13,7 +14,7 @@ BLEND_OWN_SCALE = 50
 ORIGINAL_CATEGORICAL = [
     "street", "private_rank", "board_rank", "position", "bet_level",
     "last_aggressor", "preflop_aggressor", "preflop_closer", "num_active",
-    "made_pair", "opp1_position", "opp2_position", "spr_bucket",
+    "made_pair", "hand_strength", "opp1_position", "opp2_position", "spr_bucket",
     "equity_bucket", "call_price_bucket", "bet_to_pot_bucket",
     "hero_stack_to_pot_bucket", "opp1_stack_to_pot_bucket",
     "opp2_stack_to_pot_bucket", "pot_bucket", "min_raise_to_pot_bucket",
@@ -45,6 +46,8 @@ ORIGINAL_FEATURES = ORIGINAL_CATEGORICAL + ORIGINAL_NUMERIC
 COMPACT_FEATURES = COMPACT_CATEGORICAL + COMPACT_NUMERIC
 
 SIZE_BUCKETS = ["very_small", "small", "medium", "big", "very_big"]
+BOT_MAX_POT_RATIO = 2
+PREVIEW_RATIOS = [0.1, 0.3, 0.5, 0.75, 1, 1.5, 2, 2.5]
 SIZE_EDGES = [0.2, 0.4, 0.7, 1.1]
 ACTION_TARGETS = ["fold", "continue", "raise"]
 RANGE_ACTIONS = ["fold", "check", "call", "bet", "raise"]
@@ -89,6 +92,16 @@ METRIC_NAMES = [
 ]
 
 
+def hand_strength(rank, board_rank):
+    if not board_rank or board_rank == "none":
+        return "preflop"
+    if rank == board_rank:
+        return "nuts"
+    if rank == "K" or (rank == "Q" and board_rank == "K"):
+        return "strong"
+    return "weak"
+
+
 def size_bucket(ratio):
     if ratio <= 0:
         raise ValueError("Aggressive size ratio must be positive")
@@ -96,6 +109,18 @@ def size_bucket(ratio):
         if ratio < edge:
             return name
     return SIZE_BUCKETS[-1]
+
+
+def bot_raise_to(view, ratio, prefer_all_in=False):
+    pot = view["pot"]
+    current = view["current_bet"]
+    maximum = view["max_raise_to"]
+    fraction = min(ratio, BOT_MAX_POT_RATIO)
+    shove = (maximum - current) / pot
+    if prefer_all_in and shove <= BOT_MAX_POT_RATIO and size_bucket(shove) == size_bucket(ratio):
+        return maximum
+    target = current + round(pot * fraction)
+    return max(view["min_raise_to"], min(maximum, target))
 
 
 def size_outcome(ratio, all_in):

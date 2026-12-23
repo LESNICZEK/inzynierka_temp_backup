@@ -11,6 +11,7 @@ def build_parser():
         ("train-tree", "Train a heads-up tree imitation player"),
         ("train-foundation", "Train immutable range foundations"),
         ("analyze-human", "Measure a human's dataset baseline"),
+        ("evaluate-actions", "Score frozen action forecasts for one bot"),
         ("evaluate-range", "Measure sequential range-prediction error"),
         ("replay-range", "Train a new predictor from approved observer hands"),
         ("observe-range", "Train both target models as a spectator"),
@@ -38,6 +39,13 @@ def build_parser():
     baseline.add_argument("--log", required=True)
     baseline.add_argument("--before")
     baseline.add_argument("--after")
+    actions = commands.choices["evaluate-actions"]
+    actions.add_argument("--foundation", required=True)
+    actions.add_argument("--target", choices=["DominikTree", "HeuristicBot"], required=True)
+    actions.add_argument("--train-hands", type=int, default=0)
+    actions.add_argument("--hands", type=int, default=500)
+    actions.add_argument("--seed", type=int, default=42)
+    actions.add_argument("--tree", default="DominikOctober")
     evaluation = commands.choices["evaluate-range"]
     evaluation.add_argument("--hands", type=int, required=True)
     evaluation.add_argument("--foundation", required=True)
@@ -124,6 +132,13 @@ def main(argv=None):
         from .range.observe import observe_hands
         run = observe_hands(args.log, args.predictor, args.foundation, args.hands)
         print(json.dumps(run["summary"], indent=2))
+        return 0
+    if args.command == "evaluate-actions":
+        from .range.action_evaluation import evaluate_actions, print_summary
+        if args.hands < 1 or args.train_hands < 0:
+            parser.error("Use positive test hands and nonnegative training hands")
+        print_summary(evaluate_actions(args.foundation, args.target, args.train_hands,
+                                       args.hands, args.seed, args.tree))
         return 0
     if args.command == "evaluate-range":
         from .range.evaluation import evaluate_predictions

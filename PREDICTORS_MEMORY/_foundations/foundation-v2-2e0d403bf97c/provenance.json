@@ -1,0 +1,9 @@
+{
+  "source_path": "/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player/games.jsonl",
+  "source_sha256": "2e0d403bf97c3dc256a063ca70dc6b2afd51716ce3dfd24c0285d3b18374213f",
+  "game_manifest_hash": "01ceb68f4dbdfbd04d11052b0cc231e017c15886867df5f0a5eb1e0cc4f31269",
+  "schema_version": "leduc-range/2",
+  "created_at": "2026-12-23T08:13:29.494628+00:00",
+  "foundation_version": "foundation-v2-2e0d403bf97c",
+  "permissions": "server-complete foundation labels only"
+}
