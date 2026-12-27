@@ -26,6 +26,9 @@ def build_parser():
     simulate.add_argument("--seed", type=int)
     simulate.add_argument("--output-dir")
     simulate.add_argument("--run-id")
+    simulate.add_argument("--foundation")
+    simulate.add_argument("--probe-hands", type=int, default=0)
+    simulate.add_argument("--train-hands", type=int, default=0)
     train = commands.choices["train-tree"]
     train.add_argument("--name", required=True)
     train.add_argument("--log", required=True)
@@ -72,6 +75,8 @@ def build_parser():
     foundation.add_argument("--log", required=True)
     foundation.add_argument("--output")
     foundation.add_argument("--version")
+    foundation.add_argument("--calibration-log", action="append")
+    foundation.add_argument("--month", help="UTC finish month, YYYY-MM")
     gui = commands.choices["gui"]
     gui.add_argument("--players", type=int, choices=[2, 3], default=2)
     gui.add_argument("--stacks", default="100,100")
@@ -79,6 +84,7 @@ def build_parser():
     gui.add_argument("--bots", default="heuristic")
     gui.add_argument("--bot-names", default="Kuba")
     gui.add_argument("--predictor", default="predictor1")
+    gui.add_argument("--almm-predictor", help="Separate ALMM memory, updated after each hand")
     gui.add_argument("--foundation")
     gui.add_argument("--seed", type=int)
     gui.add_argument("--log")
@@ -98,7 +104,9 @@ def main(argv=None):
             parser.error("--bots must contain one policy per player")
         run = run_simulation(args.spots, policies, args.names.split(","),
                              seed=args.seed, workers=args.threads,
-                             output_dir=args.output_dir, run_id=args.run_id)
+                             output_dir=args.output_dir, run_id=args.run_id,
+                             foundation=args.foundation, train_hands=args.train_hands,
+                             probe_hands=args.probe_hands)
         print(run["output_dir"])
         return 0
     if args.command == "train-tree":
@@ -114,7 +122,8 @@ def main(argv=None):
     if args.command == "train-foundation":
         from .range.foundation import train_foundation
         _, metrics, destination = train_foundation(
-            args.log, output=args.output, version=args.version)
+            args.log, output=args.output, version=args.version, month=args.month,
+            calibration_logs=args.calibration_log)
         print(destination)
         print(json.dumps(metrics["decisions"], indent=2))
         return 0
@@ -161,6 +170,12 @@ def main(argv=None):
             stacks.append(stacks[-1])
         if len(stacks) != args.players:
             parser.error("Provide one stack per seat")
+        almm_predictor = None
+        if args.almm_predictor:
+            if bots != ["almm"] or not args.foundation:
+                parser.error("--almm-predictor requires --bots almm and --foundation")
+            if args.almm_predictor == args.predictor:
+                parser.error("Use separate IDs for --predictor and --almm-predictor")
         predictor = None
         foundation = None
         foundations = None
@@ -170,7 +185,9 @@ def main(argv=None):
             foundations = load_foundation(args.foundation)
             foundation = foundations["population"]
             predictor = PredictorMemory(args.predictor, args.foundation)
+            if args.almm_predictor:
+                almm_predictor = PredictorMemory(args.almm_predictor, args.foundation)
         return run_gui(names, stacks, ["human"] + bots, predictor=predictor,
                        seed=args.seed, log_path=args.log, foundation=foundation,
-                       foundations=foundations)
+                       foundations=foundations, almm_predictor=almm_predictor)
     parser.error(f"{args.command} is not available yet")

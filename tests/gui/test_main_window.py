@@ -38,7 +38,8 @@ def test_startup_layout_and_clean_completion(qtbot, tmp_path, players):
     qtbot.addWidget(window)
     control.start()
     qtbot.waitUntil(lambda: control.human.awaiting, timeout=3000)
-    assert window.call_button.isEnabled()
+    # The worker may start waiting before Qt processes its queued signal.
+    qtbot.waitUntil(window.call_button.isEnabled, timeout=3000)
     assert window.raise_input.isEnabled()
     window.show()
     qtbot.wait(20)
@@ -214,6 +215,8 @@ def test_action_hover_on_rank_and_whole_range(qtbot, tmp_path):
         assert any(text.endswith("%") and "." in text for text in cells)
     cells = hover_table(qtbot, window, window.range_hover)
     assert "Opponent replies · Full range" in cells
+    assert "Bet / raise\n110%–200%" in cells
+    assert "Bet / raise\n≥200%" in cells
     finish_hand(qtbot, window)
     qtbot.waitUntil(window.forecast.isHidden)
     qtbot.mouseMove(window.range_bars["J"])

@@ -11,7 +11,7 @@ from ..records import append_jsonl
 from ..simulation import make_spot, play_rotation
 from ..tree.artifacts import load_artifact
 from .contexts import observer_contexts
-from .live import LiveBlendedInference
+from .live import start_inference
 from .memory import PredictorMemory
 from .model import RangeInference, event_size
 
@@ -19,12 +19,6 @@ from .model import RangeInference, event_size
 def prediction_error(prediction, actual_rank):
     truth = {rank: float(rank == actual_rank) for rank in "JQK"}
     return range_impact(prediction, truth)
-
-
-def start_inference(foundations, target_data, card):
-    if target_data:
-        return LiveBlendedInference(foundations, target_data, card)
-    return RangeInference(foundations["population"], card)
 
 
 def final_prediction(observed, foundations, target_data):

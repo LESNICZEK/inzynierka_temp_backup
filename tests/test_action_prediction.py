@@ -91,23 +91,23 @@ def test_scoring_uses_only_prefix_and_keeps_all_in_in_size_bucket():
     game.apply({"action": "check_call"})
     record = observer_record(game.server_record(), 1)
     outcome, known, mixed = next(score_hand(record, "J", {"population": model}, {}))
-    assert outcome == "very_big"
+    assert outcome == "extreme"
     assert known["check"] > mixed["check"]
-    assert set(mixed) == {"check", "big", "very_big"}
+    assert set(mixed) == {"check", "big", "very_big", "extreme"}
     record["board"] = "Kh"
     record["target"]["private_card"] = None
     assert next(score_hand(record, "J", {"population": model}, {})) == (outcome, known, mixed)
 
 
 def test_legal_sizes_match_every_legal_chip_amount():
-    from leduc.model_spec import size_outcome
+    from leduc.model_spec import range_size
     from leduc.range.actions import legal_sizes
 
     for pot in range(2, 101):
         for low, high in [(1, 1), (2, 5), (4, 99), (13, 51), (20, 21)]:
             context = {"pot": pot, "current_bet": 5, "min_raise_to": low + 5,
                        "max_raise_to": high + 5}
-            expected = {size_outcome(amount / pot, amount == high)
+            expected = {range_size(amount / pot, amount == high)
                         for amount in range(low, high + 1)}
             assert legal_sizes(context) == expected
 
@@ -140,3 +140,21 @@ def test_preview_cap_uses_increment_and_preserves_affordable_all_in():
         assert targets == sorted(set(targets))
         game.apply({"action": "raise", "target": targets[-1]})
         assert game.events[-1]["all_in"] == (stack == 13)
+
+
+def test_bayesian_split_preserves_tree_features_and_all_in():
+    from leduc.model_spec import range_size, size_outcome
+    from leduc.range.model import event_size
+    from leduc.tree.features import action_token
+    for ratio, label in [(1.09, "big"), (1.1, "very_big"), (1.99, "very_big"),
+                         (2, "extreme"), (9.6, "extreme")]:
+        assert range_size(ratio, False) == label + "|false"
+        assert range_size(ratio, True) == label + "|true"
+    assert size_outcome(2, True) == "very_big|true"
+    game = Game([100, 100], dealer=1)
+    game.apply({"action": "raise", "target": 4})
+    event = game.events[-1]
+    assert event_size(event) == "extreme|false"
+    assert action_token(event, 0, [1]).endswith(":very_big")
+    context = build_context(decision_view(game), 1, 0)
+    assert context["history_full"].endswith(":extreme")

@@ -19,6 +19,16 @@ def deal_lines(record):
 
 
 def event_line(event, record=None):
+    return action_text(event) + search_time(event)
+
+
+def search_time(item):
+    if "search_ns" not in item:
+        return ""
+    return f'  ·  Search {item["search_ns"] / 1e9:.4f} s'
+
+
+def action_text(event):
     if event.get("type") == "board_revealed":
         return "Public card: " + card_text(event["cards"][0]) + "."
     name = event["player_name"]

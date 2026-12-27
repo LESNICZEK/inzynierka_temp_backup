@@ -1,7 +1,7 @@
 from PyQt6.QtCore import QEvent, Qt
 from PyQt6.QtWidgets import QFrame, QGridLayout, QLabel
 
-from ..model_spec import SIZE_BUCKETS, SIZE_EDGES
+from ..model_spec import RANGE_SIZE_BUCKETS, RANGE_SIZE_EDGES
 from ..range.actions import preview_rows
 
 
@@ -15,12 +15,12 @@ def action_label(event):
 
 
 def reply_headers():
-    edges = [f"{edge:.0%}" for edge in SIZE_EDGES]
+    edges = [f"{edge:.0%}" for edge in RANGE_SIZE_EDGES]
     sizes = [f"<{edges[0]}"]
     sizes += [f"{a}–{b}" for a, b in zip(edges, edges[1:])]
     sizes.append(f"≥{edges[-1]}")
     headers = {"check": "Check", "fold": "Fold", "call": "Call"}
-    for key, size in zip(SIZE_BUCKETS, sizes):
+    for key, size in zip(RANGE_SIZE_BUCKETS, sizes):
         headers[key] = "Bet / raise\n" + size
     return headers
 

@@ -1,3 +1,6 @@
+from pathlib import Path
+from ..paths import safe_id
+from ..range.foundation import atomic_gzip_json, load_gzip_json
 from PyQt6.QtCore import QTimer
 from PyQt6.QtWidgets import (QHBoxLayout, QLabel, QLineEdit, QListWidget,
                              QPushButton, QSlider, QSpinBox, QSplitter,
@@ -9,11 +12,23 @@ from .narration import deal_lines, event_line, record_state, result_lines
 from .table import TableWidget
 
 
+def tree_path(log, record):
+    log = Path(log)
+    return log.parent / (log.name + ".trees") / (safe_id(record["game_id"]) + ".json.gz")
+
+
+def save_trees(log, record, trees, reconstructed=False):
+    path = tree_path(log, record)
+    path.parent.mkdir(exist_ok=True)
+    atomic_gzip_json(path, {"trees": trees, "reconstructed": reconstructed})
+
+
 class HistoryWindow(QWidget):
     def __init__(self, log_path, controller):
         super().__init__()
         self.setWindowTitle("Full server history")
         self.resize(1050, 720)
+        self.log = log_path
         self.all_records, self.issues = read_jsonl(log_path)
         self.all_records.reverse()
         self.records = list(self.all_records)
@@ -71,6 +86,10 @@ class HistoryWindow(QWidget):
         left_layout.addWidget(self.id_filter)
         left_layout.addWidget(self.pot_filter)
         left_layout.addWidget(self.list)
+        self.analysis = QPushButton("ALMM decisions")
+        self.analysis.hide()
+        self.analysis.clicked.connect(self.open_tree)
+        left_layout.addWidget(self.analysis)
         splitter = QSplitter()
         splitter.addWidget(left)
         splitter.addWidget(right)
@@ -103,13 +122,29 @@ class HistoryWindow(QWidget):
         if self.records:
             self.list.setCurrentRow(0)
 
+    def open_tree(self):
+        from .almm_tree import DecisionTree
+        record = self.records[self.index]
+        data = load_gzip_json(tree_path(self.log, record))
+        trees = data["trees"]
+        index = sum(t["seq"] < self.event_index for t in trees)
+        self.explorer = DecisionTree(trees, max(0, index - 1), self)
+        if data["reconstructed"]:
+            self.explorer.setWindowTitle("ALMM · Reconstructed decision explorer")
+        self.explorer.show()
+
     def select_hand(self, index):
         if self.records:
             self.list.setCurrentRow(max(0, min(len(self.records) - 1, index)))
 
     def select(self, index):
+        self.analysis.hide()
         if index < 0:
             return
+        record = self.records[index]
+        if any(p.get("bot_type") == "almm" for p in record["players"]):
+            self.analysis.show()
+            self.analysis.setEnabled(tree_path(self.log, record).is_file())
         self.index = index
         self.event_index = 0
         self.slider.setRange(0, len(self.records[index]["events"]))

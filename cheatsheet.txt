@@ -1,16 +1,20 @@
 Run all tests with invisible Qt windows
 QT_QPA_PLATFORM=offscreen .venv/bin/python -B -m pytest -q
 Set the strength foundation for the commands below
-F=PREDICTORS_MEMORY/_foundations/foundation-v2-2e0d403bf97c
-Play against the new tree after 500 training hands
-.venv/bin/python -B -m leduc gui --foundation "$F" --predictor strength500 --bots tree:DominikOctober --bot-names DominikTree
-Play against the heuristic with replayed observations
-.venv/bin/python -B -m leduc gui --foundation "$F" --predictor predictor1_online_strength --bot-names 'Bot 2 (Heuristic)'
+F=PREDICTORS_MEMORY/_foundations/foundation-v4-october-calibrated
+Play ALMM and inspect each decision after the hand
+.venv/bin/python -B -m leduc gui --foundation "$F" --nickname Dominik --predictor Dominik --almm-predictor ALMM --bots almm --bot-names ALMM
+ALMM vs DominikOctober, 6000 calibration hands then 2000 test hands
+.venv/bin/python -B -m leduc simulate --players 2 --spots 1000 --threads 6 --bots almm,tree:DominikOctober --names ALMM,DominikOctober --foundation "$F" --probe-hands 6000 --seed 73129 --run-id tree-$(date +%s)
+ALMM vs heuristic, same deals (omit --probe-hands 6000 for population only)
+.venv/bin/python -B -m leduc simulate --players 2 --spots 1000 --threads 6 --bots almm,heuristic --names ALMM,HeuristicBot --foundation "$F" --probe-hands 6000 --seed 73129 --run-id heuristic-$(date +%s)
+Play against the tree with separate v4 memory
+.venv/bin/python -B -m leduc gui --foundation "$F" --predictor tree_memory_v4 --bots tree:DominikOctober --bot-names DominikTree
+Play against the heuristic with separate v4 memory
+.venv/bin/python -B -m leduc gui --foundation "$F" --predictor heuristic_memory_v4 --bot-names 'Bot 2 (Heuristic)'
 Frozen tree benchmark (use --train-hands 0 for population only)
 .venv/bin/python -B -m leduc evaluate-actions --foundation "$F" --tree DominikOctober --target DominikTree --train-hands 500 --hands 500 --seed 42
 Frozen heuristic benchmark
 .venv/bin/python -B -m leduc evaluate-actions --foundation "$F" --tree DominikOctober --target HeuristicBot --train-hands 500 --hands 500 --seed 42
-Build a new foundation after adding hands
-.venv/bin/python -B -m leduc train-foundation --log games.jsonl
-Rebuild approved history under a fresh ID with the chosen foundation
-.venv/bin/python -B -m leduc replay-range --source dominik500 --predictor dominik500_rebuild --foundation "$F"
+Rebuild October base and calibration from saved JSONL logs under a fresh ID
+.venv/bin/python -B -m leduc train-foundation --log games.jsonl --month 2026-10 --version october-$(date +%s) --calibration-log SIMULATIONS/october-cal-DominikOctober-91262/games.jsonl --calibration-log SIMULATIONS/october-cal-HeuristicBot-91262/games.jsonl --calibration-log SIMULATIONS/october-short-stack.jsonl --calibration-log SIMULATIONS/october-open-bets.jsonl

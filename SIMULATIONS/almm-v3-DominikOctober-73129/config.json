@@ -1,0 +1,12023 @@
+{
+  "seed": 73129,
+  "spots": 1000,
+  "rotations": 2,
+  "policies": [
+    "almm",
+    "tree:DominikOctober"
+  ],
+  "names": [
+    "ALMM",
+    "DominikOctober"
+  ],
+  "workers": 6,
+  "train_hands": 0,
+  "probe_hands": 6000,
+  "model_hashes": {
+    "tree:DominikOctober": "760b17144679cf4bdbf491c29b03558ff3889466ea4126f8ef9100f31f69a18a",
+    "foundation": "bf11fff161d4f1b5762c2c5553995575cf16a72ebc1cf02fb82e69e3aecbc761"
+  },
+  "feature_version": "tree-features/1",
+  "spot_specifications": [
+    {
+      "stacks": [
+        55,
+        75
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        75,
+        100
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        26,
+        21
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        33,
+        71
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        88,
+        84
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        46,
+        35
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        46,
+        82
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        85,
+        93
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        36,
+        28
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        35,
+        45
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        29,
+        100
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        34,
+        61
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        73,
+        87
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        23,
+        47
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        25,
+        90
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        79,
+        37
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        73,
+        100
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        90,
+        95
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        30,
+        49
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        45,
+        35
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        89,
+        48
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        70,
+        72
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        48,
+        23
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        100,
+        30
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        45,
+        100
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        100,
+        49
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        24,
+        39
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        98,
+        61
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        61,
+        80
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        93,
+        68
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        78,
+        39
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        45,
+        78
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        44,
+        51
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        99,
+        27
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        50,
+        100
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        76,
+        48
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        73,
+        53
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        28,
+        93
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        27,
+        95
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        73,
+        46
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        60,
+        68
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        71,
+        96
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        53,
+        40
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        39,
+        58
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        88,
+        48
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        38,
+        65
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        66,
+        63
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        89,
+        44
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        57,
+        66
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        77,
+        35
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        92,
+        80
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        56,
+        66
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        76,
+        65
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        94,
+        30
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        87,
+        74
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        36,
+        30
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        93,
+        76
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        68,
+        99
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        53,
+        81
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        42,
+        55
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        100,
+        46
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        33,
+        43
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        91,
+        44
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        21,
+        38
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        100,
+        84
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        99,
+        90
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        38,
+        71
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        76,
+        41
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        73,
+        67
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        50,
+        74
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        70,
+        95
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        30,
+        82
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        54,
+        62
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        95,
+        46
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        86,
+        57
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        26,
+        100
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        60,
+        39
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        88,
+        80
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        54,
+        71
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        82,
+        77
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        65,
+        92
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        44,
+        35
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        58,
+        70
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        50,
+        37
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        35,
+        49
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        53,
+        72
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        23,
+        87
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        21,
+        36
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        48,
+        35
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        51,
+        34
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        47,
+        30
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        43,
+        56
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        69,
+        64
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        78,
+        53
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        64,
+        61
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        43,
+        75
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        44,
+        94
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        81,
+        39
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        79,
+        38
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        86,
+        35
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        98,
+        81
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        59,
+        57
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        68,
+        21
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        29,
+        55
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        84,
+        20
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        49,
+        68
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        20,
+        21
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        33,
+        64
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        74,
+        77
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        39,
+        52
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        38,
+        39
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        23,
+        59
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        87,
+        100
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        80,
+        23
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        79,
+        55
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        80,
+        23
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        83,
+        50
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        67,
+        49
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        77,
+        59
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        92,
+        21
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        36,
+        96
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        74,
+        49
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        33,
+        51
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        67,
+        32
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        85,
+        90
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        88,
+        72
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        65,
+        63
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        76,
+        78
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        71,
+        23
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        72,
+        82
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        88,
+        75
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        66,
+        100
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        34,
+        95
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        81,
+        78
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        28,
+        55
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        62,
+        69
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        53,
+        30
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        27,
+        68
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        98,
+        93
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        24,
+        35
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        62,
+        58
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        82,
+        54
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        68,
+        30
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        32,
+        37
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        94,
+        81
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        38,
+        96
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        41,
+        59
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        20,
+        35
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        69,
+        74
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        97,
+        38
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        54,
+        85
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        40,
+        70
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        37,
+        51
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        56,
+        66
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        74,
+        52
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        74,
+        84
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        35,
+        76
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        95,
+        76
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        92,
+        84
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        63,
+        27
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        67,
+        78
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        50,
+        29
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        39,
+        94
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        31,
+        38
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        20,
+        69
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        54,
+        85
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        93,
+        27
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        55,
+        83
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        26,
+        27
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        97,
+        20
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        52,
+        29
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        62,
+        79
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        95,
+        66
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        24,
+        47
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        49,
+        40
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        71,
+        61
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        84,
+        78
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        41,
+        90
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        45,
+        81
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        46,
+        51
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        73,
+        40
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        72,
+        78
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        92,
+        81
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        91,
+        99
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        93,
+        22
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        36,
+        92
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        47,
+        56
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        67,
+        87
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        56,
+        97
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        63,
+        22
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        43,
+        42
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        55,
+        87
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        65,
+        81
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        34,
+        70
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        92,
+        65
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        68,
+        38
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        62,
+        95
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        100,
+        82
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        85,
+        78
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        83,
+        65
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        86,
+        26
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        32,
+        23
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        83,
+        33
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        51,
+        95
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        34,
+        99
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        84,
+        50
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        39,
+        97
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        25,
+        70
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        71,
+        36
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        64,
+        56
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        53,
+        67
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        51,
+        36
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        75,
+        94
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        38,
+        99
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        50,
+        99
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        48,
+        88
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        71,
+        79
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        84,
+        31
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        23,
+        86
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        26,
+        38
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        69,
+        38
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        60,
+        87
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        50,
+        35
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        72,
+        43
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        29,
+        34
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        35,
+        79
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        56,
+        96
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        51,
+        38
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        45,
+        78
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        36,
+        28
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        48,
+        69
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        68,
+        99
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        45,
+        27
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        67,
+        21
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        26,
+        93
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        99,
+        96
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        76,
+        63
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        52,
+        75
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        91,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        22,
+        59
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        21,
+        80
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        63,
+        41
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        51,
+        95
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        63,
+        43
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        21,
+        25
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        50,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        78,
+        81
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        28,
+        25
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        50,
+        28
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        84,
+        79
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        25,
+        81
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        81,
+        96
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        75,
+        45
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        75,
+        23
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        51,
+        33
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        83,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        95,
+        40
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        51,
+        78
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        36,
+        81
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        68,
+        67
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        67,
+        36
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        82,
+        77
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        63,
+        32
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        59,
+        49
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        37,
+        27
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        44,
+        97
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        49,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        100,
+        24
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        21,
+        94
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        99,
+        92
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        58,
+        69
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        90,
+        80
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        76,
+        68
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        52,
+        26
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        64,
+        48
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        55,
+        48
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        77,
+        71
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        35,
+        50
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        80,
+        25
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        74,
+        57
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        66,
+        91
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        53,
+        84
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        23,
+        21
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        69,
+        78
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        85,
+        73
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        39,
+        83
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        51,
+        75
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        60,
+        49
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        35,
+        38
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        67,
+        69
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        73,
+        92
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        61,
+        49
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        60,
+        32
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        69,
+        45
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        59,
+        65
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        100,
+        94
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        21,
+        91
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        84,
+        29
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        65,
+        49
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        69,
+        32
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        86,
+        70
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        34,
+        41
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        24,
+        33
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        75,
+        62
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        50,
+        91
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        40,
+        86
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        33,
+        51
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        54,
+        57
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        51,
+        78
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        49,
+        32
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        54,
+        61
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        53,
+        52
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        71,
+        36
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        89,
+        54
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        38,
+        48
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        79,
+        20
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        90,
+        32
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        23,
+        91
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        81,
+        42
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        76,
+        40
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        98,
+        96
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        51,
+        97
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        22,
+        21
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        54,
+        46
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        31,
+        74
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        76,
+        91
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        98,
+        70
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        97,
+        44
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        85,
+        37
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        89,
+        84
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        86,
+        88
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        32,
+        60
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        64,
+        97
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        48,
+        87
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        43,
+        56
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        25,
+        24
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        55,
+        31
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        93,
+        73
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        77,
+        42
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        23,
+        99
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        32,
+        81
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        46,
+        28
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        72,
+        98
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        99,
+        42
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        42,
+        37
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        67,
+        39
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        24,
+        80
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        33,
+        95
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        37,
+        96
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        58,
+        23
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        24,
+        25
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        94,
+        22
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        62,
+        40
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        72,
+        37
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        88,
+        62
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        69,
+        70
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        53,
+        90
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        93,
+        85
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        99,
+        82
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        42,
+        62
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        54,
+        87
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        25,
+        88
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        57,
+        24
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        64,
+        73
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        84,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        60,
+        45
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        61,
+        58
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        71,
+        70
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        39,
+        98
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        94,
+        91
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        63,
+        67
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        20,
+        84
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        40,
+        22
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        55,
+        28
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        83,
+        52
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        24,
+        45
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        24,
+        90
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        53,
+        86
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        99,
+        49
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        100,
+        55
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        50,
+        66
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        28,
+        63
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        88,
+        43
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        90,
+        23
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        43,
+        50
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        81,
+        88
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        73,
+        46
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        62,
+        88
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        25,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        36,
+        47
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        37,
+        32
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        90,
+        39
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        33,
+        99
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        36,
+        67
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        45,
+        33
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        39,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        29,
+        96
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        37,
+        50
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        74,
+        33
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        95,
+        61
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        57,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        90,
+        67
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        63,
+        61
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        83,
+        82
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        72,
+        77
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        32,
+        21
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        34,
+        60
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        95,
+        78
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        32,
+        42
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        37,
+        100
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        87,
+        63
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        44,
+        20
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        68,
+        25
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        61,
+        35
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        49,
+        93
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        23,
+        56
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        100,
+        42
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        36,
+        62
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        30,
+        22
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        24,
+        54
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        64,
+        79
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        38,
+        45
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        33,
+        47
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        70,
+        69
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        78,
+        29
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        68,
+        87
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        74,
+        67
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        84,
+        23
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        96,
+        98
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        21,
+        92
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        43,
+        65
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        92,
+        60
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        96,
+        21
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        30,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        83,
+        28
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        63,
+        86
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        76,
+        22
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        27,
+        59
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        80,
+        78
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        60,
+        78
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        22,
+        90
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        67,
+        74
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        85,
+        82
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        55,
+        31
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        73,
+        87
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        88,
+        64
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        31,
+        99
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        59,
+        80
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        39,
+        89
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        81,
+        51
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        49,
+        22
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        43,
+        76
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        85,
+        48
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        53,
+        54
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        20,
+        88
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        52,
+        44
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        52,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        46,
+        38
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        50,
+        76
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        40,
+        29
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        22,
+        44
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        90,
+        47
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        21,
+        94
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        21,
+        49
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        45,
+        68
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        45,
+        22
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        56,
+        99
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        71,
+        46
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        47,
+        85
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        45,
+        73
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        36,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        97,
+        85
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        97,
+        62
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        31,
+        24
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        84,
+        98
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        51,
+        97
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        55,
+        80
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        99,
+        46
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        72,
+        85
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        38,
+        64
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        69,
+        71
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        21,
+        36
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        63,
+        40
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        63,
+        94
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        83,
+        68
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        60,
+        27
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        41,
+        70
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        43,
+        26
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        72,
+        78
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        70,
+        82
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        60,
+        84
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        25,
+        27
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        71,
+        72
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        89,
+        81
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        95,
+        41
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        78,
+        42
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        37,
+        71
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        87,
+        50
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        70,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        53,
+        21
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        56,
+        80
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        97,
+        65
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        71,
+        97
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        92,
+        100
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        57,
+        93
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        68,
+        61
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        41,
+        36
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        76,
+        64
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        80,
+        51
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        24,
+        65
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        21,
+        35
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        81,
+        47
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        98,
+        43
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        38,
+        58
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        76,
+        98
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        49,
+        73
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        27,
+        30
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        21,
+        98
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        44,
+        26
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        90,
+        37
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        36,
+        97
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        55,
+        28
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        62,
+        98
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        61,
+        93
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        49,
+        56
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        95,
+        88
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        99,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        93,
+        36
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        61,
+        81
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        55,
+        59
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        36,
+        77
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        21,
+        29
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        27,
+        61
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        77,
+        52
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        63,
+        85
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        92,
+        36
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        33,
+        28
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        66,
+        20
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        94,
+        47
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        25,
+        30
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        37,
+        75
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        58,
+        51
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        69,
+        42
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        51,
+        53
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        90,
+        77
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        25,
+        95
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        49,
+        79
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        95,
+        62
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        26,
+        95
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        61,
+        43
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        67,
+        60
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        23,
+        26
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        59,
+        79
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        95,
+        54
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        25,
+        31
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        99,
+        64
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        94,
+        38
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        20,
+        43
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        39,
+        65
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        33,
+        60
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        49,
+        76
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        77,
+        75
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        75,
+        39
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        27,
+        98
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        62,
+        71
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        77,
+        76
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        20,
+        85
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        57,
+        87
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        55,
+        65
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        58,
+        29
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        34,
+        84
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        67,
+        77
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        50,
+        58
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        88,
+        40
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        66,
+        91
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        67,
+        70
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        35,
+        61
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        49,
+        50
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        34,
+        58
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        25,
+        24
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        58,
+        52
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        37,
+        83
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        45,
+        20
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        73,
+        65
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        43,
+        26
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        52,
+        61
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        83,
+        37
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        88,
+        61
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        98,
+        63
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        84,
+        55
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        50,
+        31
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        23,
+        88
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        34,
+        100
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        23,
+        90
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        79,
+        74
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        91,
+        73
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        53,
+        45
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        33,
+        22
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        43,
+        100
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        35,
+        44
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        50,
+        58
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        39,
+        21
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        35,
+        66
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        69,
+        83
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        44,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        83,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        58,
+        26
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        24,
+        30
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        37,
+        29
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        95,
+        62
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        23,
+        69
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        61,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        99,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        99,
+        45
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        49,
+        69
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        95,
+        97
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        55,
+        78
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        62,
+        77
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        38,
+        78
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        43,
+        47
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        83,
+        28
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        100,
+        27
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        86,
+        21
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        34,
+        40
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        51,
+        86
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        42,
+        43
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        95,
+        29
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        21,
+        25
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        75,
+        87
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        22,
+        33
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        96,
+        57
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        100,
+        24
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        81,
+        76
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        60,
+        44
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        55,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        67,
+        62
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        55,
+        61
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        21,
+        76
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        26,
+        87
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        77,
+        30
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        32,
+        47
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        37,
+        42
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        100,
+        61
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        50,
+        43
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        49,
+        86
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        65,
+        29
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        75,
+        34
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        36,
+        61
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        26,
+        21
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        30,
+        87
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        39,
+        62
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        97,
+        64
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        56,
+        41
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        76,
+        29
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        92,
+        77
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        93,
+        21
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        30,
+        26
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        96,
+        40
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        62,
+        70
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        57,
+        99
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        30,
+        90
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        36,
+        87
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        45,
+        20
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        48,
+        82
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        65,
+        32
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        99,
+        20
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        34,
+        90
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        99,
+        21
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        33,
+        66
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        38,
+        28
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        62,
+        63
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        43,
+        40
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        64,
+        98
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        71,
+        46
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        64,
+        37
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        73,
+        100
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        78,
+        20
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        37,
+        30
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        34,
+        52
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        89,
+        24
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        54,
+        91
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        79,
+        38
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        66,
+        86
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        51,
+        70
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        98,
+        31
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        38,
+        55
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        67,
+        95
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        33,
+        45
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        58,
+        94
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        76,
+        55
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        48,
+        42
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        26,
+        41
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        78,
+        58
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        51,
+        80
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        44,
+        73
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        54,
+        52
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        57,
+        84
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        60,
+        99
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        27,
+        23
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        26,
+        45
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        57,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        30,
+        90
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        60,
+        83
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        71,
+        22
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        48,
+        45
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        61,
+        77
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        38,
+        47
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        53,
+        48
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        22,
+        84
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        97,
+        100
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        65,
+        43
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        28,
+        47
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        23,
+        92
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        40,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        70,
+        20
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        99,
+        37
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        25,
+        90
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        67,
+        68
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        28,
+        96
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        25,
+        76
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        42,
+        82
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        61,
+        89
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        47,
+        26
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        70,
+        29
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        44,
+        55
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        22,
+        77
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        21,
+        83
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        81,
+        35
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        29,
+        81
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        51,
+        71
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        33,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        54,
+        97
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        57,
+        60
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        68,
+        50
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        99,
+        27
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        86,
+        96
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        63,
+        81
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        46,
+        45
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        53,
+        63
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        77,
+        93
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        60,
+        65
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        72,
+        52
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        96,
+        74
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        63,
+        92
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        74,
+        41
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        61,
+        79
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        36,
+        37
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        52,
+        42
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        90,
+        26
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        70,
+        95
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        38,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        62,
+        66
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        72,
+        71
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        55,
+        49
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        61,
+        82
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        87,
+        56
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        59,
+        50
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        81,
+        76
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        81,
+        76
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        54,
+        89
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        45,
+        53
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        70,
+        84
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        90,
+        86
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        68,
+        83
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        87,
+        69
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        88,
+        71
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        37,
+        82
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        80,
+        29
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        93,
+        38
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        64,
+        54
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        29,
+        92
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        22,
+        93
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        50,
+        49
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        26,
+        94
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        46,
+        28
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        64,
+        42
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        53,
+        70
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        26,
+        52
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        56,
+        81
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        35,
+        60
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        34,
+        57
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        83,
+        92
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        31,
+        58
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        34,
+        87
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        31,
+        29
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        61,
+        54
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        47,
+        45
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        20,
+        61
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        44,
+        88
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        55,
+        82
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        56,
+        73
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        22,
+        50
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        81,
+        38
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        76,
+        91
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        44,
+        40
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        21,
+        65
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        63,
+        90
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        67,
+        81
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        21,
+        47
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        69,
+        88
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        55,
+        62
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        98,
+        76
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        91,
+        61
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        38,
+        58
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        63,
+        33
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        58,
+        73
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        95,
+        75
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        65,
+        22
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        68,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        55,
+        40
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        76,
+        65
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        83,
+        92
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        84,
+        68
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        75,
+        41
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        100,
+        50
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        41,
+        45
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        64,
+        92
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        25,
+        24
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        84,
+        42
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        52,
+        85
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        34,
+        47
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        34,
+        38
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        90,
+        94
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        95,
+        96
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        31,
+        26
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        66,
+        59
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        47,
+        49
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        52,
+        55
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        35,
+        82
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        50,
+        56
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        92,
+        79
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        85,
+        77
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        80,
+        85
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        27,
+        57
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        59,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        30,
+        90
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        27,
+        23
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        86,
+        65
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        64,
+        22
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        36,
+        39
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        93,
+        100
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        49,
+        68
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        22,
+        89
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        54,
+        70
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        59,
+        25
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        70,
+        59
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        33,
+        53
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        65,
+        78
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        20,
+        36
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        91,
+        73
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        35,
+        79
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        50,
+        32
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        89,
+        83
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        55,
+        32
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        92,
+        50
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        72,
+        90
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        62,
+        94
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        36,
+        94
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        75,
+        24
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        42,
+        86
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        66,
+        84
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        97,
+        84
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        90,
+        62
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        100,
+        95
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        54,
+        24
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        20,
+        72
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        66,
+        60
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        80,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        79,
+        30
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        53,
+        44
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        75,
+        91
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        56,
+        65
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        80,
+        39
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        99,
+        96
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        28,
+        46
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        65,
+        36
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        87,
+        38
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        98,
+        86
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        25,
+        93
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        56,
+        47
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        81,
+        46
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        69,
+        28
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        95,
+        64
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        97,
+        51
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        83,
+        64
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        100,
+        37
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        70,
+        69
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        54,
+        44
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        20,
+        57
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        52,
+        46
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        29,
+        35
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        44,
+        75
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        78,
+        52
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        57,
+        80
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        54,
+        52
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        39,
+        87
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        24,
+        36
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        99,
+        82
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        90,
+        64
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        89,
+        29
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        33,
+        58
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        44,
+        51
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        47,
+        39
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        71,
+        36
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        48,
+        49
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        97,
+        33
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        30,
+        47
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        82,
+        49
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        58,
+        82
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        33,
+        40
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        70,
+        39
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        41,
+        100
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        34,
+        28
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        20,
+        99
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        50,
+        67
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        93,
+        68
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        60,
+        66
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        74,
+        92
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        95,
+        53
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        82,
+        71
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        34,
+        76
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        49,
+        91
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        39,
+        27
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        89,
+        79
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        21,
+        62
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        44,
+        71
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        98,
+        50
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        61,
+        76
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        71,
+        28
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        44,
+        91
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        90,
+        37
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        36,
+        43
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        30,
+        39
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        81,
+        64
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        48,
+        51
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        70,
+        82
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        88,
+        87
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        89,
+        31
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        35,
+        94
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        54,
+        87
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        47,
+        25
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        91,
+        99
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        97,
+        55
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        40,
+        61
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        73,
+        53
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        76,
+        42
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        34,
+        47
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        61,
+        62
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        30,
+        36
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        55,
+        99
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        67,
+        51
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        89,
+        28
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        59,
+        24
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        71,
+        21
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        92,
+        36
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        29,
+        96
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        36,
+        45
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        50,
+        48
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        51,
+        21
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        24,
+        52
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        93,
+        60
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        38,
+        33
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Qs"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        76,
+        31
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        85,
+        64
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        37,
+        57
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        37,
+        85
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        78,
+        46
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        35,
+        81
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        21,
+        46
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qh"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        96,
+        22
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        41,
+        59
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        67,
+        99
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        29,
+        80
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        33,
+        20
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        62,
+        25
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        65,
+        72
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        72,
+        42
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Jh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        61,
+        35
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        22,
+        96
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        31,
+        84
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        84,
+        54
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        53,
+        71
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        78,
+        31
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Ks"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        41,
+        45
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Kh"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        23,
+        45
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Jh"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        64,
+        100
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Js",
+        "Ks"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        20,
+        79
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    },
+    {
+      "stacks": [
+        84,
+        69
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Kh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        63,
+        90
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Kh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        30,
+        32
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Kh",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        95,
+        89
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        71,
+        22
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Jh"
+      ],
+      "board": "Js"
+    },
+    {
+      "stacks": [
+        29,
+        28
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Jh"
+    },
+    {
+      "stacks": [
+        88,
+        58
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Ks",
+        "Js"
+      ],
+      "board": "Qs"
+    },
+    {
+      "stacks": [
+        39,
+        80
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Jh",
+        "Qh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        22,
+        98
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Jh",
+        "Ks"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        51,
+        97
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Js",
+        "Qs"
+      ],
+      "board": "Qh"
+    },
+    {
+      "stacks": [
+        43,
+        100
+      ],
+      "dealer": 1,
+      "hole_cards": [
+        "Qh",
+        "Kh"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        77,
+        35
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Qs",
+        "Js"
+      ],
+      "board": "Ks"
+    },
+    {
+      "stacks": [
+        77,
+        68
+      ],
+      "dealer": 0,
+      "hole_cards": [
+        "Ks",
+        "Qs"
+      ],
+      "board": "Kh"
+    }
+  ]
+}

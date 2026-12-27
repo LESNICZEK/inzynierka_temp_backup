@@ -1,15 +1,15 @@
 FEATURE_SPEC_VERSION = "tree-features/2"
 MODEL_FORMAT_VERSION = "leduc-tree/1"
-RANGE_MODEL_VERSION = "leduc-range/2"
+RANGE_MODEL_VERSION = "leduc-range/4"
 
 # Range predictor settings
 RANGE_ALPHA = 8
 POSTFLOP_UNIFORM_WEIGHT = 0.02
 RECENCY_HALF_LIFE = 150
 NON_SHOWDOWN_WEIGHT = 0.4
-BLEND_OWN_START = 20
+BLEND_OWN_START = 15
 BLEND_ARCHETYPE_SCALE = 10
-BLEND_OWN_SCALE = 50
+BLEND_OWN_SCALE = 45
 
 ORIGINAL_CATEGORICAL = [
     "street", "private_rank", "board_rank", "position", "bet_level",
@@ -49,6 +49,9 @@ SIZE_BUCKETS = ["very_small", "small", "medium", "big", "very_big"]
 BOT_MAX_POT_RATIO = 2
 PREVIEW_RATIOS = [0.1, 0.3, 0.5, 0.75, 1, 1.5, 2, 2.5]
 SIZE_EDGES = [0.2, 0.4, 0.7, 1.1]
+# Preserve the encoder and labels of existing imitation trees.
+RANGE_SIZE_EDGES = SIZE_EDGES + [2.0]
+RANGE_SIZE_BUCKETS = SIZE_BUCKETS + ["extreme"]
 ACTION_TARGETS = ["fold", "continue", "raise"]
 RANGE_ACTIONS = ["fold", "check", "call", "bet", "raise"]
 SMOOTHING_GRID = [0, 0.5, 1, 2, 4, 8]
@@ -109,6 +112,14 @@ def size_bucket(ratio):
         if ratio < edge:
             return name
     return SIZE_BUCKETS[-1]
+
+
+def range_bucket_name(ratio):
+    return "extreme" if ratio >= RANGE_SIZE_EDGES[-1] else size_bucket(ratio)
+
+
+def range_size(ratio, all_in):
+    return f"{range_bucket_name(ratio)}|{str(bool(all_in)).lower()}"
 
 
 def bot_raise_to(view, ratio, prefer_all_in=False):

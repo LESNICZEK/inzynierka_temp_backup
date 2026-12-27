@@ -1,0 +1,213 @@
+INZYNIERKA_RESEARCH — PROJECT CONTEXT AND CURRENT IMPLEMENTATION — 26 DECEMBER 2026
+
+1. ORIGINAL SCIENTIFIC SOURCES — AUTHORITATIVE SOURCE OF TRUTH
+
+Project root:
+/home/lesnik/coding/URZ/inzynierka_research
+
+Original ALMM scientific paper:
+/home/lesnik/coding/URZ/inzynierka_research/zrodla_naukowe/applsci-12-12766-v2.pdf
+Zbigniew Gomolka, Ewa Dudek-Dyduch, Ewa Zeslawska, “Generalization of ALMM Based Learning Method for Planning and Scheduling”, Applied Sciences 2022, 12, 12766.
+https://doi.org/10.3390/app122412766
+
+Original MATLAB implementation of ALMM for parallel-machine scheduling:
+/home/lesnik/coding/URZ/inzynierka_research/ParMachMatlab/
+Main entry point:
+/home/lesnik/coding/URZ/inzynierka_research/ParMachMatlab/PM_ALMM.m
+Important functions include F_Fix_Initial_State.m, F_Gener_U_Possibl.m, F_Next_State.m, F_Next_Xstate.m, F_Next_Time.m, F_Is_Goal_State.m, F_Is_Non_Admissible_State.m, F_Generate_Traject.m and F_Compute_Traject.m.
+
+Python scheduling implementation:
+/home/lesnik/coding/URZ/inzynierka_research/ParMachPython/parallel_machines_almm.py
+
+The scientific paper and original MATLAB implementation are the primary conceptual references. Consult them directly when making fundamental ALMM changes. Distinguish original ALMM theory from our own stochastic imperfect-information poker adaptation. Do not claim that every mechanism from the learning paper is implemented in poker.
+
+2. ACTIVE PROJECT AND DEVELOPMENT RULES
+
+Working directory:
+/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player
+
+READ THESE FIRST:
+/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player/AGENTS/rules.md
+/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player/AGENTS/DOCUMENTATION/architecture.md
+
+architecture.md is the authoritative implementation memory. Always maintain it whenever implementation changes. TUTORIAL.md contains detailed workflows. cheatsheet.txt must remain at most 20 lines, containing 5–10 useful commands with alternating descriptions and commands. Historical session analysis is in AGENTS/DOCUMENTATION/almm-2026-12-26.md.
+
+Write simple, minimalistic, modular, readable Python. NEVER USE PYTHON TYPE ANNOTATIONS. Avoid unnecessary abstractions and duplication. Bayesian predictors, imitation trees and ALMM research code require especially high quality. Preserve existing tests, add meaningful unit, probabilistic, integration and invisible GUI tests. ALWAYS actually run the entire test suite before delivering changes. Treat Git as READ ONLY. Never stage, commit, switch branches or modify Git history. Never edit rules.txt or prompt.txt. Preserve historical game logs. Report regressions honestly, maintain reproducibility, distinguish mathematically safe pruning from heuristic approximations.
+
+Full test command:
+QT_QPA_PLATFORM=offscreen .venv/bin/python -B -m pytest -q
+
+Latest verified result: 175 passed.
+
+3. PROJECT STRUCTURE
+
+All following paths relative to leduc2or3player.
+
+src/leduc/game.py — engine, cards, legal actions, betting, settlement, refunds.
+src/leduc/session.py — shared hand execution and decision timing persistence.
+src/leduc/observations.py — public state, legitimate player views, redacted observer records.
+src/leduc/records.py — JSONL validation and persistence.
+src/leduc/model_spec.py — shared model settings, buckets, adaptation parameters.
+src/leduc/almm_player.py — ALMM search, states, transitions, EV, pruning, sizing.
+src/leduc/players.py — human and heuristic players.
+src/leduc/tree_player.py and tree/ — supervised imitation trees.
+src/leduc/range/contexts.py — Bayesian contexts, pot odds, backoff keys.
+src/leduc/range/model.py — Bayesian counts, likelihoods, smoothing, sparse prediction adjustments.
+src/leduc/range/adapt.py — personal learning, recency, archetype selection, mixture.
+src/leduc/range/live.py — live joint Bayesian inference.
+src/leduc/range/actions.py — action forecasts.
+src/leduc/range/foundation.py — immutable foundation training/loading.
+src/leduc/range/memory.py — persistent observer memory, SQLite and replay.
+src/leduc/range/calibration.py — synthetic population calibration.
+src/leduc/range/probes.py — offline stationary opponent calibration.
+src/leduc/range/short_stack_probe.py — controlled short-stack and ordinary betting experiments.
+src/leduc/simulation.py — reproducible simulations, seat rotations and statistics.
+src/leduc/gui/ — PyQt6 interface, history, predictor and ALMM Decision Explorer.
+src/leduc/cli.py — command dispatch.
+tests/ and tests/gui/ — automated tests.
+
+games.jsonl — complete historical server hands.
+games.jsonl.trees/<game_id>.json.gz — archived ALMM decision trees.
+TREE_MODELS/DominikOctober/heads_up/ — trained 59-feature imitation tree, model.joblib, metrics and provenance.
+PREDICTORS_MEMORY/_foundations/ — immutable Bayesian foundations.
+PREDICTORS_MEMORY/ALMM/ — bot's independent memory of Dominik.
+PREDICTORS_MEMORY/Dominik/ — human-side independent predictor memory.
+SIMULATIONS/ — simulation logs, configurations, results and calibration datasets.
+
+4. GAME AND INFORMATION RULES
+
+No-limit Leduc Hold'em, six physical J/Q/K cards in two suits, one private card per player and one public card after preflop. Ante 1, minimum opening bet 2 preflop and 4 postflop. Minimum full raise increment equals previous full increment. Short all-ins permitted. Pairs beat high cards. Suits never break ties. First action clockwise after dealer on both streets. Engine, heuristic, GUI and simulations support two or three seats. ALMM, range learning and imitation trees require heads-up from the beginning.
+
+ALMM must NEVER access actual opponent cards or future board. Only legitimate public observations and its own private card. Offline foundation training may use server labels. Personal learning uses redacted observer records. Only genuine showdown reveals opponent card. Hidden hands receive probabilistic responsibilities. Hypothetical branches never update real memory. Models remain frozen throughout each hand.
+
+5. ALMM RESEARCH MODEL
+
+ALMM is adapted into stochastic multistage decision-process search. Proper state contains public game state, own card, joint probability over Bayesian expert and opponent rank, and search time t. Each actual decision starts a completely new search at t=0. Actions and public-card transitions increment time. For fixed decision u or stochastic outcome ω, state transition is deterministic. Every completed hand, including losses, is a goal. Illegal states are rejected.
+
+The sole objective is maximizing expected final stack. No manually hardcoded poker strategy, forced bluffing, pair slow-playing or exploitation rules. Strategic behaviour should emerge naturally from EV maximization and opponent modelling. MAX nodes choose one action per observable information state. Opponent and board nodes calculate probability-weighted expectations. Bayesian conditioning occurs independently after every hypothetical observation. Never optimize separately for unobservable opponent cards.
+
+Board probability given opponent rank k and own card h:
+P(board=r | k,h) = (2 − [h=r] − [k=r])/4.
+
+EV is relative to the relevant current stack. Previously invested chips are sunk costs. Folding EV is zero. Checking and losing without further investment has EV zero. Count every subsequent payment exactly once. Heads-up showdown uses hand_value and the smaller contribution as contested stake, refunding excess. Ties have zero net payoff relative to starting stacks. Optimized settlement was tested against the engine across all physical deals.
+
+6. BAYESIAN V4 — CURRENT MODEL
+
+Active foundation:
+/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player/PREDICTORS_MEMORY/_foundations/foundation-v4-october-calibrated
+
+Format leduc-range/4. Population, Dominik archetype, heuristic archetype and adaptive personal evidence. Joint inference preserves dependencies between expert identity and rank throughout the hand. Bayesian smoothing alpha=8. Postflop uniform regularization 2%. Exact private rank and board retained in detailed contexts. Broader postflop contexts pool equivalent strength classes weak, strong and nuts. Context includes street, board, position, facing action, raising rights, price, SPR, raise count, aggressors, preflop closer and full/last-three/last-two/last-one action history.
+
+Aggressive sizing = (target − previous current bet)/pot before action.
+Six Bayesian sizing buckets:
+very_small 0–<20%
+small 20–<40%
+medium 40–<70%
+big 70–<110%
+very_big 110–<200%
+extreme ≥200%.
+Every aggressive bucket distinguishes ordinary and all-in labels, giving 12 possible labels. All-in calls remain calls. Existing imitation trees retain original five sizing categories for compatibility.
+
+V4 introduced finer POT ODDS distinct from aggressive sizing. Required equity = payable/(pot − nominal_call + 2×payable), excluding unmatched overbets. Zero is separate. Fine buckets have inclusive upper bounds 5%, 10%, 15%, 20%, 25%, 30%, 35%, 40%, 45%, 50%. Broader bands use 10-point intervals. SPR buckets 0–1, 1–2, 2–4, 4–8, 8+. Raise counts 0,1,2,3+.
+
+Postflop facing a wager, levels 0–5 retain board/rank and fine price, 6–7 pool strength at the same price, 8–9 pool adjacent prices with then without raising rights, only 10–12 omit price. Preflop adds fine price at full history and pooled rank contexts while retaining older broad history keys. Unopened contexts retain previous hierarchy. Search caches include exact call price, both bands and shove factor.
+
+Sparse open-bet forecasts discount unsupported postflop folds below one-third required equity in proportion to price. Population additionally uses simulated fold frequencies by street, rank/strength and fine price, smoothed with 16 pseudo-observations. Preserve relative call/raise split. Final-call correction below 20% required equity uses separate calibration bands below 5%, 5–10%, 10–20%. Narrow legal raise intervals partially pool ordinary and shove probabilities within the same attainable sizing category. Corrections fade with local evidence using 8/(8+support). These are modelling assumptions requiring continued empirical validation.
+
+7. PERSONALIZATION AND MEMORY
+
+Personal model adds decayed evidence to the selected archetype. Recency half-life 150 hands. Showdown weight 1, unrevealed weight 0.4. Archetype selected using recency-weighted public-action negative log likelihood. Personal mixture was accelerated slightly in V4.
+
+Current settings:
+BLEND_OWN_START=15
+BLEND_OWN_SCALE=45
+BLEND_ARCHETYPE_SCALE=10
+x=max(0,n−15)
+personal=x/(x+45)
+archetype=(1−personal)×n/(n+10)
+population=remaining weight.
+
+Personal contribution starts at hand 16, reaches 25% at 30, 50% at 60, exceeds 50% at 61. Previously started at 21 and reached 50% at 70. Personal expert inherits archetype evidence, so mixture weight is not equivalent to exclusively personal evidence.
+
+Current verified persistent state: ALMM has 30 approved Dominik hands, population 18.75%, Dominik archetype 56.25%, personal 25%. Dominik-side memory remains empty. Earlier V4 migration replayed 17 hands unchanged, subsequent gameplay increased this to 30. Always inspect current stats.json before assuming counts.
+
+Each memory has config.json, observer_games.jsonl, online.sqlite3 and stats.json as applicable. ALMM auto-imports completed hands. Dominik memory changes manually through Add to predictor. Never mix IDs or contaminate them with simulations. Preserve approved observer logs when rebuilding. Replay into fresh memory using replay-range, verify counts and observer data before replacing active IDs. Never reuse incompatible SQLite cells across changed Bayesian schemas.
+
+8. FOUNDATION DATA AND REPRODUCIBILITY
+
+Original foundation-v3-2e0d403bf97c used 843 historical log lines, only 303 eligible heads-up games across October, November and December. 538 wrong player count, two malformed. DominikOctober imitation tree used --before 2026-11-01.
+
+Current foundation uses only October 2026 eligible real heads-up hands, selected by UTC finish date. 180 hands, 688 population decisions, 321 Dominik decisions and 355 heuristic decisions. ALMM and tree targets excluded from real foundation counts.
+
+Additional synthetic population calibration uses 7,040 complete saved hands:
+SIMULATIONS/october-cal-DominikOctober-91262/games.jsonl — 1,000 ALMM vs DominikOctober.
+SIMULATIONS/october-cal-HeuristicBot-91262/games.jsonl — 1,000 ALMM vs HeuristicBot.
+SIMULATIONS/october-short-stack.jsonl — 1,200 controlled short-stack probes.
+SIMULATIONS/october-open-bets.jsonl — 3,840 controlled ordinary betting probes, opening amounts 5/10/20/40 and postflop amounts 4/6/9/14, all 120 ordered deals against both bots.
+
+Only simulated opponent responses contribute, never ALMM's own choices. Separate calibration.json contains 10,328 observations and raw source SHA-256 hashes. Only population consumes synthetic calibration. Human and heuristic foundation counts remain separate. Keep all four raw JSONL files permanently for future experiments. Keep calibration.json beside model.json.gz, metrics.json and provenance.json. Rebuilding was verified to reproduce identical counts, calibration and metrics.
+
+Rebuild into unused version:
+.venv/bin/python -B -m leduc train-foundation --log games.jsonl --month 2026-10 --version october-rebuild-01 --calibration-log SIMULATIONS/october-cal-DominikOctober-91262/games.jsonl --calibration-log SIMULATIONS/october-cal-HeuristicBot-91262/games.jsonl --calibration-log SIMULATIONS/october-short-stack.jsonl --calibration-log SIMULATIONS/october-open-bets.jsonl
+
+Replay approved memory:
+.venv/bin/python -B -m leduc replay-range --source ALMM --predictor ALMM_rebuild_01 --foundation PREDICTORS_MEMORY/_foundations/october-rebuild-01
+
+9. ALMM SEARCH WIDTH, SIZING AND PRUNING
+
+Bayesian sizing categories and ALMM candidate actions are DIFFERENT. ALMM evaluates actual integer chip targets. Root considers legal passive actions, minimum raise and nearby integer amounts, ordinary aggressive increments 20%,30%,50%,75%,100%,150%,200%,250% pot. Ordinary root increments capped at 250%. Separate all-in permitted strictly below 350%, never at exactly 350%. Cap to effective opponent stack except unavoidable legal minimum. Deduplicate.
+
+Both players' normal-search representative targets reaching ≥90% of effective STREET TOTAL round to effective all-in at every depth. Preserve probability and joint belief when merging. Opponent shoves are unrestricted by ALMM's 350% policy. Actual human actions remain literal, including near-shoves. Exact diagnostics retain all legal integer sizes.
+
+ALMM depth 2–3 uses one pot-sized aggressive increment. Depth 4+ uses one two-thirds-pot aggressive increment, rounded and legally clamped. Opponent first response uses Bayesian size representatives, sometimes several integer amounts for narrow categories. Deeper opponent ordinary sizes merge into one representative plus separate shove.
+
+Example pot 22, stack 89: ALMM root considers check and bets 4,5,6,7,8,9,10,11,16,22,33,44,55. After ALMM bets 4, opponent representative raises are 8,9,12,19,28,44,72,89 all-in. Deeper ordinary representative becomes 28.
+
+Approximate probability filtering removes least probable replies within COMBINED discarded mass budget 0.05% at step one, quadrupling per step up to 1%. Renormalize remaining probabilities. Never filter board outcomes. Previous implementation discarded individual branches below thresholds reaching 8%, causing EV inaccuracies. Safe expected-value pruning uses optimistic maximum final stack bound. Pruned EVs are upper bounds. exact=True, prune=False is the exhaustive small-stack correctness reference.
+
+10. GUI, TREES AND TIMING
+
+GUI Bayesian predictions default hidden against ALMM, toggle visibility without changing layout. History → ALMM decisions opens lazy Decision Explorer displaying moves, conditional probabilities, root EV, step EV, stack, pot, J/Q/K ranges, prior range timeline, best decisions, realized trajectory, pruned branches and descendant counts. Trees archived before predictor updates. Historical trees remain unchanged after model updates. Reconstructed archives must be labelled.
+
+Every actually executed ALMM decision in GUI and simulations stores search_ns and search_seconds formatted to four decimals. perf_counter_ns measures evaluate only, including tree construction when enabled, excluding state reconstruction, GUI, printing and persistence. Timing shown in action feed, History and Decision Explorer. Old records without timing remain readable. Simulation reproducibility comparisons exclude timing fields.
+
+11. IMPORTANT HISTORICAL BUGS AND REGRESSION CASES
+
+Original ALMM frequently exploited enormous overbets. Earlier example K♠ on J♠ with pot 10 changed from bet 96 to bet 25 after sizing restrictions. Q♠ on K♠ facing bluff 25 remained call, EV +14.96 → +4.35.
+
+Session 26 December 13:25–13:37 contained 14 hands, 36 ALMM decisions, ALMM +197 chips, of which +196 came from two Q vs K hands hitting Q. Detailed report in AGENTS/DOCUMENTATION/almm-2026-12-26.md. Combined probability filtering reduced average EV deviation against corresponding unfiltered searches from 0.0738 to 0.0183, agreement from 35/36 to 36/36.
+
+CRITICAL QUEEN HAND 8fc741bb-a9db-433f-8f41-3508d284f576: ALMM Q♥ against K♥, preflop bet 2 → raise 4 → raise 10 → raise 42 → shove 90 → call. Original model assigned K 89.3%, nevertheless raised 42 with EV +14.046. It predicted impossible-looking future folds, including 65.16% chance of folding one remaining chip to contest 182 after hypothetical raise 85 → call → J → bet 4 → raise 8. Literal shove probability only 0.036%. Disabling pruning alone did not solve it. Root cause was sparse Bayesian evidence, poor price sensitivity and near-all-in abstraction. Fixed with effective shove rounding, sparse price and shove likelihood correction and synthetic calibration. Calibrated October V3 reduced one-chip fold prediction to 1.86%. V4 historical-prefix replay gives call +8.348 versus raise 42 −16.071. Forcing original raise and shove gives fold instead of calling at −1.106.
+
+KING FOLD HAND dbfbceda-6aed-49ad-928f-41401a6762eb: ALMM Q♠ on J♥ betting 4 into 22 against actual K♥. Previous predictor estimated P(fold|K)=47.77%. GUI 52.55% was unconditional fold probability and 77.3% was P(K|fold), important distinction. Population had only two relevant cheap-call examples and Dominik archetype zero. Earlier correction covered final calls only. V4 finer pot odds, longer price backoff and open-bet calibration reduced P(fold|K) to 17.90%. ALMM now prefers bet 33 instead of bet 4. Price sensitivity improved but remains imperfect.
+
+PAIR CHECK HAND fc943586: ALMM J♥ on J♠ previously checked to induce betting. V4 still values checking at +37.272, narrowly prefers bet 12 at +37.412. Preserve ability to discover slow plays naturally without hardcoding choices.
+
+12. BENCHMARKS AND PERFORMANCE
+
+Use identical seed 73129, paired underlying deals and alternating seats. Distinguish population-only, ordinary observation training and separate probe calibration. Probe calibration trains on separate deals at seed+1, does not contaminate evaluation or personal memory.
+
+Original unrestricted ALMM vs early V3 net chips/hand:
+DominikOctober zero training +0.388 → −1.480.
+Heuristic zero training +1.688 → +1.204.
+DominikOctober 500 training +4.634 → +0.802.
+Heuristic 500 training +1.642 → +1.112.
+DominikOctober 6000 probes +9.134 → +3.9915.
+Heuristic 6000 probes +1.6605 → +1.4705.
+The original model earned 17,304 of 18,268 chips against calibrated DominikOctober in hands containing shoves ≥350% pot. Combined changes do not isolate causality.
+
+Latest October-calibrated V3 → V4 zero-personal-training benchmark, 500 hands each: DominikOctober +1.064 → +0.494, HeuristicBot +1.848 → +1.402. Both declines statistically inconclusive. The same bot policies contributed separate calibration examples. No established general advantage against humans.
+
+Chronological evaluation of 166 historical Dominik decisions, blended fold prediction Brier score lower is better: overall 0.1339 → 0.1273, preflop 0.0735 → 0.0742, postflop 0.2231 → 0.2058, six cheap postflop decisions 0.1383 → 0.0238. Standalone population diagnostic worsened 0.1786 → 0.1922. Continue evaluating generalization independently.
+
+Timing comparison on 44 historical decisions across 17 hands, two passes per version: V3 → V4 average GUI search 248.28 → 239.40 ms, median 133.35 → 123.11 ms, maximum 874.97 → 788.65 ms. Without recording trees average 226.74 → 238.58 ms. Fixed exact 1,409-descendant search averaged 101.84 → 106.06 ms, approximately 4% additional computation. Normal search visited 102,480 → 98,011 descendants per pass.
+
+13. CURRENT GUI COMMAND
+
+cd /home/lesnik/coding/URZ/inzynierka_research/leduc2or3player
+F=PREDICTORS_MEMORY/_foundations/foundation-v4-october-calibrated
+.venv/bin/python -B -m leduc gui --foundation "$F" --nickname Dominik --predictor Dominik --bots almm --bot-names ALMM --almm-predictor ALMM
+
+GUI startup verified. Existing ALMM and Dominik IDs are bound to V4. Preserve current observations unless explicitly instructed otherwise.
+
+The long-term research objective is a scientifically defensible stochastic adaptation of ALMM to imperfect-information poker, with adaptive exploitation emerging from expected-value search and independently learned opponent behaviour. Future changes should prioritize correct probabilistic modelling, price-sensitive predictions, computational efficiency, reproducible comparisons, realistic search abstractions and preservation of the distinction between theoretical ALMM, Bayesian opponent learning and practical approximation policies.

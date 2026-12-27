@@ -29,14 +29,14 @@ def count_bucket(value, edges=(0, 1, 2)):
     return "2+" if len(edges) == 3 else "3+"
 
 
-def action_token(event, hero, opponents):
+def action_token(event, hero, opponents, bucket_name=spec.size_bucket):
     actor = "hero" if event["player"] == hero else f"opp{opponents.index(event['player']) + 1}"
     street = "preflop" if event["round"] == "Preflop" else "postflop"
     parts = [street, actor, event["action"]]
     if event["action"] in ("bet", "raise"):
         increment = event["to"] - event.get("current_bet_before", 0)
         ratio = increment / max(1, event["pot_before"])
-        parts += [str(bool(event.get("all_in"))).lower(), spec.size_bucket(ratio)]
+        parts += [str(bool(event.get("all_in"))).lower(), bucket_name(ratio)]
     return ":".join(parts)
 
 

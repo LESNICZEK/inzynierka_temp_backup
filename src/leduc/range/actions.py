@@ -2,22 +2,9 @@ from copy import deepcopy
 
 from .. import model_spec as spec
 from ..observations import decision_view
-from .contexts import build_context, legal_range_actions, public_game, replay_action
+from .contexts import (build_context, legal_range_actions, legal_sizes,
+                       public_game, replay_action)
 from .model import normalize
-
-
-def legal_sizes(context):
-    current = context["current_bet"]
-    maximum = context["max_raise_to"]
-    pot = context["pot"]
-    minimum = context["min_raise_to"]
-    # Only the endpoints and integer steps across bucket edges can add outcomes.
-    targets = {minimum, maximum}
-    for edge in spec.SIZE_EDGES:
-        boundary = current + int(edge * pot)
-        targets.update([boundary, boundary + 1])
-    return {spec.size_outcome((target - current) / pot, target == maximum)
-            for target in targets if minimum <= target <= maximum}
 
 
 def expert_actions(model, rank, context, legal, sizes):
@@ -27,8 +14,7 @@ def expert_actions(model, rank, context, legal, sizes):
         aggressive = probabilities.pop(action)
         distribution = model.size_distribution(rank, context, action, sizes)
         for size, chance in distribution.items():
-            bucket = size.split("|")[0]
-            probabilities[bucket] = probabilities.get(bucket, 0) + aggressive * chance
+            probabilities[size] = aggressive * chance
     return probabilities
 
 
@@ -47,6 +33,7 @@ def forecasts(inference, context, legal):
                 continue
             actions = expert_actions(model, rank, context, legal, sizes)
             for action, probability in actions.items():
+                action = action.split("|")[0]
                 joint[action] = joint.get(action, 0) + weight * probability
         if joint:
             results[rank] = normalize(joint)

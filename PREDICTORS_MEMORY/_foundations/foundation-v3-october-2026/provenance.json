@@ -1,0 +1,10 @@
+{
+  "month_utc": "2026-10",
+  "source_path": "/home/lesnik/coding/URZ/inzynierka_research/leduc2or3player/games.jsonl",
+  "source_sha256": "a3c04c717d654dde6072776ab4b0290e42da00b38c77cf7dfda63f6c259ec6ab",
+  "game_manifest_hash": "1f6040d4037c2445b423adcdf4dded2149ef9f47120bad3efeb3d9ecfb74e10a",
+  "schema_version": "leduc-range/3",
+  "created_at": "2026-12-26T17:22:26.897520+00:00",
+  "foundation_version": "foundation-v3-october-2026",
+  "permissions": "server-complete foundation labels only"
+}

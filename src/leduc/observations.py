@@ -1,29 +1,30 @@
 from copy import deepcopy
 
 
-def public_state(game):
+def public_state(game, copy_events=True):
     return {
         "game_id": game.game_id, "dealer": game.dealer, "actor": game.actor,
         "street": game.street, "board": game.board, "pot": game.pot,
         "stacks": list(game.stacks), "street_bets": list(game.street_bets),
         "contributions": list(game.contributed), "folded": list(game.folded),
         "participants": list(game.participants), "order": list(game.order),
-        "events": deepcopy(game.events), "player_count": game.player_count,
+        "events": deepcopy(game.events) if copy_events else game.events,
+        "player_count": game.player_count,
     }
 
 
-def hand_start_view(game, seat):
-    view = public_state(game)
+def hand_start_view(game, seat, copy_events=True):
+    view = public_state(game, copy_events)
     view.update({"seat": seat, "nickname": game.names[seat],
                  "private_card": game.hole_cards[seat]})
     return view
 
 
-def decision_view(game):
+def decision_view(game, copy_events=True):
     if game.complete or game.actor is None:
         raise ValueError("There is no decision to observe")
     seat = game.actor
-    view = hand_start_view(game, seat)
+    view = hand_start_view(game, seat, copy_events)
     view.update({
         "legal_actions": game.legal_actions(),
         "to_call": game.to_call(),

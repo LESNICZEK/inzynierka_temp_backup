@@ -1,9 +1,9 @@
 import hashlib
 import json
-import math
+import multiprocessing
 import random
 import statistics
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -39,6 +39,12 @@ def make_players(seed, spot_index, rotation, policies, names, spot, artifacts=No
         player_seed = stable_seed(seed, spot_index, rotation, policy_index)
         if policy == "heuristic":
             players[seat] = HeuristicPlayer(names[policy_index], seed=player_seed)
+        elif policy == "almm":
+            from .almm_player import ALMMPlayer
+            players[seat] = ALMMPlayer(names[policy_index], artifacts["foundation"],
+                                       names[1 - policy_index],
+                                       target_data=artifacts["target"],
+                                       cache=artifacts["cache"])
         elif policy.startswith("tree:"):
             from .tree_player import TreePlayer
             players[seat] = TreePlayer(names[policy_index],
@@ -57,7 +63,7 @@ def play_rotation(seed, spot_index, rotation, spot, policies, names, artifacts=N
                 hole_cards=spot["hole_cards"], board=spot["board"],
                 names=[player.nickname for player in players],
                 player_kinds=["bot"] * len(players),
-                bot_types=["heuristic" if policy == "heuristic" else "tree"
+                bot_types=[policy.split(":", 1)[0]
                            for policy in seat_policies])
     game.game_id = f"sim-{seed}-{spot_index}-{rotation}"
     game.started_at = "1970-01-01T00:00:00+00:00"
@@ -132,8 +138,21 @@ def summarize(records, tasks, policies, seed):
             "failed_hands": 0, "policies": per_policy, "paired_comparison": paired}
 
 
+def init_worker(artifacts):
+    # Load frozen models once per process, not once per deal.
+    global worker_artifacts
+    worker_artifacts = artifacts
+
+
+def run_rotation(seed, spot, rotation, spec, policies, names, artifacts):
+    if artifacts is None:
+        artifacts = worker_artifacts
+    return play_rotation(seed, spot, rotation, spec, policies, names, artifacts)
+
+
 def run_simulation(spots, policies, names=None, seed=None, workers=10, root=None,
-                   run_id=None, output_dir=None):
+                   run_id=None, output_dir=None, foundation=None, train_hands=0,
+                   probe_hands=0):
     if spots < 1 or len(policies) not in (2, 3) or workers < 1:
         raise ValueError("Invalid simulation configuration")
     if any(policy in ("human", "tree") for policy in policies):
@@ -147,13 +166,44 @@ def run_simulation(spots, policies, names=None, seed=None, workers=10, root=None
     model_hashes = {}
     from .paths import tree_artifact
     from .tree.artifacts import load_artifact
-    for policy in set(policies):
+    required = set(policies)
+    if train_hands and "almm" in policies and "heuristic" in policies:
+        required.add("tree:DominikOctober")
+    for policy in required:
         if policy.startswith("tree:"):
             strategy = policy.split(":", 1)[1]
             model_path = tree_artifact(strategy, root) / "model.joblib"
             artifacts[policy] = load_artifact(model_path)
             model_hashes[policy] = hashlib.sha256(model_path.read_bytes()).hexdigest()
     seed = stable_seed(datetime.now().timestamp()) if seed is None else seed
+    if probe_hands < 0 or (probe_hands and (train_hands or "almm" not in policies)):
+        raise ValueError("Use --probe-hands with ALMM, separately from --train-hands")
+    if train_hands < 0 or (train_hands and "almm" not in policies):
+        raise ValueError("Use nonnegative --train-hands with ALMM")
+    if "almm" in policies:
+        if len(policies) != 2 or policies.count("almm") != 1 or not foundation:
+            raise ValueError("ALMM needs --foundation and one heads-up opponent")
+        from .range.foundation import load_foundation
+        from .range.action_evaluation import training_data
+        models = load_foundation(foundation)
+        opponent = policies[1 - policies.index("almm")]
+        if opponent != "heuristic" and not opponent.startswith("tree:"):
+            raise ValueError("ALMM opponent must be heuristic or tree:<strategy>")
+        data = {}
+        if probe_hands:
+            from .range.probes import calibrate
+            models["population"] = calibrate(models, opponent, artifacts, probe_hands, seed + 1)
+        if train_hands:
+            tree = opponent if opponent.startswith("tree:") else "tree:DominikOctober"
+            bots = [tree, "heuristic"]
+            matchup = bots, ["DominikTree", "HeuristicBot"], artifacts, bots.index(opponent)
+            data = training_data(models, matchup, train_hands, seed)
+        artifacts.update(foundation=models, target=data, cache={})
+        model_hashes["foundation"] = hashlib.sha256(
+            (Path(foundation) / "model.json.gz").read_bytes()).hexdigest()
+        calibration = Path(foundation) / "calibration.json"
+        if calibration.exists():
+            model_hashes["calibration"] = hashlib.sha256(calibration.read_bytes()).hexdigest()
     run_id = run_id or f"run-{seed}"
     output = Path(output_dir) if output_dir else simulation_runs(root) / run_id
     output.mkdir(parents=True, exist_ok=False)
@@ -161,14 +211,22 @@ def run_simulation(spots, policies, names=None, seed=None, workers=10, root=None
     tasks = [(spot, rotation) for spot in range(spots) for rotation in range(len(policies))]
     config = {"seed": seed, "spots": spots, "rotations": len(policies),
               "policies": policies, "names": names, "workers": workers,
+              "train_hands": train_hands, "probe_hands": probe_hands,
               "model_hashes": model_hashes, "feature_version": "tree-features/1",
               "spot_specifications": spot_specs}
     (output / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     failures = []
     records = []
     try:
-        with ThreadPoolExecutor(max_workers=workers) as executor:
-            futures = [executor.submit(play_rotation, seed, spot, rotation,
+        if "almm" in policies and workers > 1:
+            pool = ProcessPoolExecutor(min(workers, len(tasks)), initializer=init_worker,
+                                       mp_context=multiprocessing.get_context("spawn"),
+                                       initargs=(artifacts,))
+            artifacts = None
+        else:
+            pool = ThreadPoolExecutor(max_workers=workers)
+        with pool as executor:
+            futures = [executor.submit(run_rotation, seed, spot, rotation,
                                        spot_specs[spot], policies, names, artifacts)
                        for spot, rotation in tasks]
             for task, future in zip(tasks, futures):
@@ -182,8 +240,11 @@ def run_simulation(spots, policies, names=None, seed=None, workers=10, root=None
                                      "error": str(error)})
         if failures:
             raise RuntimeError(f"Simulation failed: {failures}")
+        # This is a new directory. Check IDs once instead of rereading the log.
+        if len({r["game_id"] for r in records}) != len(records):
+            raise ValueError("Duplicate simulation game ID")
         for record in records:
-            append_jsonl(output / "games.jsonl", record)
+            append_jsonl(output / "games.jsonl", record, unique=False)
         results = summarize(records, tasks, names, seed)
     except Exception as error:
         results = {"status": "failed", "completed_hands": len(records),

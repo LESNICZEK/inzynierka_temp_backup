@@ -9,7 +9,7 @@ class PersonalModel(CountModel):
     """Only store personal evidence. The archetype stays immutable."""
 
     def __init__(self, reference, hand_count=0):
-        super().__init__(legacy=reference.legacy)
+        super().__init__(legacy=reference.legacy, v3=reference.v3)
         self.reference = reference
         self.hand_count = hand_count
 
@@ -35,7 +35,7 @@ class PersonalModel(CountModel):
             if size:
                 outcomes.append(action + "|" + size)
             context = row["context"]
-            for level, key in enumerate(context_keys(context, self.legacy)):
+            for level, key in enumerate(context_keys(context, self.legacy, self.v3)):
                 labels = {count_label(context, level, rank, self.legacy): probability
                           for rank, probability in response.items()}
                 address = str(level), repr(key)

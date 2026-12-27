@@ -1,5 +1,6 @@
 from copy import deepcopy
 
+from .. import model_spec as spec
 from ..game import DECK, Game, effective_dealer
 from ..model_spec import RANGE_CALL_EDGES, RANGE_SPR_EDGES, hand_strength
 from ..observations import decision_view
@@ -25,9 +26,28 @@ STRENGTH_FIELDS = [
 ]
 
 
+# Fine pot odds first, then wider price groups with and without raising
+# rights. Retain the old broad contexts as a fallback for sparse cells.
+PRICE_PREFIX = [["pot_odds" if k == "call_to_pot_bucket" else k for k in fields]
+                for fields in BACKOFF_FIELDS[:6]]
+PRICE_FIELDS = [
+    ["position", "facing", "raise_count", "pot_odds", "can_raise"],
+    ["facing", "pot_odds", "can_raise"],
+    ["facing", "price_band", "can_raise"],
+    ["facing", "price_band"],
+]
+
+
+PREFLOP_PRICES = [PRICE_PREFIX[0], *BACKOFF_FIELDS[:6], PRICE_FIELDS[1], *BACKOFF_FIELDS[6:]]
+POSTFLOP_PRICES = PRICE_PREFIX + PRICE_FIELDS + STRENGTH_FIELDS[2:]
+
+
 def relative_histories(events, target, observer):
-    tokens = [action_token(event, target, [observer]).replace("hero", "target").replace(
-        "opp1", "observer") for event in events if event.get("type") == "action"]
+    tokens = []
+    for event in events:
+        if event.get("type") == "action":
+            token = action_token(event, target, [observer], spec.range_bucket_name)
+            tokens.append(token.replace("hero", "target").replace("opp1", "observer"))
     return {"history_full": "|".join(tokens) or "none",
             "history_last_3": "|".join(tokens[-3:]) or "none",
             "history_last_2": "|".join(tokens[-2:]) or "none",
@@ -75,13 +95,44 @@ def build_context(view, target, observer):
         "current_bet": view["current_bet"], "min_raise_to": view["min_raise_to"],
         "max_raise_to": view["max_raise_to"],
     }
+    # Exclude an unmatched overbet from the contested pot.
+    payable = min(to_call, context["target_stack"])
+    contested = pot - to_call + 2 * payable
+    price = payable / contested
+    context["call_price"] = price
+    # Inclusive upper bounds in percentage points. Zero means no bet.
+    context["pot_odds"] = 5 * ((20 * payable + contested - 1) // contested)
+    context["price_band"] = 10 * ((10 * payable + contested - 1) // contested)
+    context["price_factor"] = 1.0
+    if to_call:
+        context["price_factor"] = min(1.0, 5 * price)
+    context["shove_factor"] = 0.0
+    if context["can_raise"]:
+        # A narrow legal interval near the stack makes nominally different
+        # size labels poor evidence for separating shoves from ordinary bets.
+        context["shove_factor"] = max(0.0, 2 * view["min_raise_to"] / view["max_raise_to"] - 1)
     context.update(relative_histories(events, target, observer))
     return context
 
 
-def context_keys(context, legacy=False):
+def calibration_key(context, rank, shove):
+    strength = hand_strength(rank, context["board_rank"])
+    if strength == "preflop":
+        strength = rank
+    if shove:
+        return f"shove:{context['street']}:{strength}"
+    if context["can_raise"]:
+        return f"open:{context['street']}:{strength}:{context['pot_odds']}"
+    price = context["price_factor"] / 5
+    band = "0-5" if price < .05 else "5-10" if price < .10 else "10-20"
+    return f"fold:{context['street']}:{strength}:{band}"
+
+
+def context_keys(context, legacy=False, v3=False):
     levels = BACKOFF_FIELDS
-    if context["street"] == "postflop" and not legacy:
+    if not legacy and not v3 and context["facing"] == "yes" and "pot_odds" in context:
+        levels = POSTFLOP_PRICES if context["street"] == "postflop" else PREFLOP_PRICES
+    elif context["street"] == "postflop" and not legacy:
         levels = BACKOFF_FIELDS[:6] + STRENGTH_FIELDS
     return [tuple((field, context[field]) for field in fields) for fields in levels]
 
@@ -155,3 +206,17 @@ def extract_server_contexts(record, target_seat, observer_seat):
 
 def observer_contexts(record):
     return replay_contexts(record, record["target"]["seat"], record["observer"]["seat"])
+
+
+def legal_sizes(context):
+    current = context["current_bet"]
+    maximum = context["max_raise_to"]
+    pot = context["pot"]
+    minimum = context["min_raise_to"]
+    # Only the endpoints and integer steps across bucket edges can add outcomes.
+    targets = {minimum, maximum}
+    for edge in spec.RANGE_SIZE_EDGES:
+        boundary = current + int(edge * pot)
+        targets.update([boundary, boundary + 1])
+    return {spec.range_size((target - current) / pot, target == maximum)
+            for target in targets if minimum <= target <= maximum}

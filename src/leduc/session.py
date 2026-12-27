@@ -12,8 +12,14 @@ def play_hand(game, players, writer=None, on_update=None, on_decision=None,
         view = decision_view(game)
         if on_decision:
             on_decision(view)
-        action = players[game.actor].choose_action(view)
+        player = players[game.actor]
+        action = player.choose_action(view)
+        seq = len(game.events)
         game.apply(action)
+        # apply() may also append a board reveal.
+        if hasattr(player, "search_ns"):
+            game.events[seq].update(search_ns=player.search_ns,
+                                    search_seconds=f"{player.search_ns / 1e9:.4f}")
         actions += 1
         if on_update:
             on_update(game)

@@ -189,3 +189,37 @@ def test_replay_into_strength_foundation_preserves_observations(tmp_path):
     assert not model.legacy
     assert model.rank_counts("10", "()", "nuts")["check"] == 1
     assert model.rank_counts("10", "()", "K")["check"] == 1
+
+
+def test_october_counts_are_separate_from_simulated_calibration(tmp_path):
+    from leduc.range.foundation import train_foundation, load_foundation
+    from leduc.range.calibration import build_calibration
+
+    log = tmp_path / "source.jsonl"
+    october, november = server_record(), server_record()
+    october["finished_at"] = "2026-11-01T00:30:00+01:00"
+    november["finished_at"] = "2026-11-01T00:00:00+00:00"
+    log.write_text(json.dumps(october) + "\n" + json.dumps(november))
+    game = Game([91, 91], dealer=1, hole_cards=["Qh", "Ks"], board="Js",
+                bot_types=["probe", "tree"])
+    for move in [{"action": "raise", "target": 89}, {"action": "check_call"},
+                 {"action": "raise", "target": 1}, {"action": "check_call"}]:
+        game.apply(move)
+    probe = tmp_path / "probe.jsonl"
+    probe.write_text(json.dumps(game.server_record()))
+    before, _, _ = train_foundation(log, root=tmp_path, month="2026-10")
+    _, metrics, path = train_foundation(log, root=tmp_path, month="2026-10",
+                                        calibration_logs=[probe])
+    assert metrics["eligible_hands"] == 1
+    assert metrics["decisions"]["outside_month"] == 1
+    after = load_foundation(path)
+    for name in after:
+        assert before[name].counts == after[name].counts
+    assert after["population"].calibration == {
+        "fold:postflop:strong:0-5": [0, 1], "open:preflop:K:50": [0, 1]}
+    assert after["Dominik"].calibration is None
+    assert after["heuristic"].calibration is None
+    with pytest.raises(ValueError, match="repeated"):
+        build_calibration([probe, probe])
+    with pytest.raises(ValueError, match="simulation"):
+        build_calibration([log])

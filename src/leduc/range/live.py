@@ -1,5 +1,11 @@
 from ..game import DECK
-from .model import normalize
+from .model import RangeInference, normalize
+
+
+def start_inference(foundations, target_data, card):
+    if target_data:
+        return LiveBlendedInference(foundations, target_data, card)
+    return RangeInference(foundations["population"], card)
 
 
 class LiveBlendedInference:

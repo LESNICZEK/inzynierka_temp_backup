@@ -9,7 +9,7 @@ from ..tree.artifacts import load_artifact
 from .actions import forecasts
 from .adapt import learn_hand
 from .contexts import observer_contexts
-from .evaluation import start_inference
+from .live import start_inference
 from .foundation import load_foundation
 from .model import event_size
 
@@ -85,6 +85,14 @@ def matches(seed, count, policies, names, artifacts, seat_index):
         yield record, seat
 
 
+def training_data(foundations, matchup, train_hands, seed):
+    data = {}
+    for record, seat in matches(seed + 1, train_hands, *matchup):
+        learn_hand(data, foundations, observer_record(record, 1 - seat))
+
+    return data
+
+
 def evaluate_actions(foundation, target, train_hands, hands=500, seed=42,
                      tree="DominikOctober", root=None):
     if hands < 1 or train_hands < 0:
@@ -95,10 +103,7 @@ def evaluate_actions(foundation, target, train_hands, hands=500, seed=42,
     policies = [tree_bot, "heuristic"]
     names = ["DominikTree", "HeuristicBot"]
     matchup = policies, names, artifacts, names.index(target)
-    data = {}
-    for record, seat in matches(seed + 1, train_hands, *matchup):
-        learn_hand(data, foundations, observer_record(record, 1 - seat))
-
+    data = training_data(foundations, matchup, train_hands, seed)
     groups = defaultdict(list)
     known = []
     estimated = []

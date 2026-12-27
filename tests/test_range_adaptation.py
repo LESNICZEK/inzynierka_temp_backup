@@ -22,13 +22,14 @@ def observed(target="Js", shown=False, game_id="game"):
 
 
 def test_blend_table_and_personal_start():
-    expected = {0: (1, 0, 0), 10: (0.5, 0.5, 0), 70: (0.0625, 0.4375, 0.5)}
+    expected = {0: (1, 0, 0), 10: (0.5, 0.5, 0), 60: (1 / 14, 3 / 7, 0.5)}
     for count, values in expected.items():
         weights = spec.blend_weights(count)
         actual = (weights["population"], weights["archetype"], weights["personal"])
         assert all(math.isclose(one, two) for one, two in zip(actual, values))
-    assert spec.blend_weights(20)["personal"] == 0
-    assert spec.blend_weights(21)["personal"] > 0
+    assert spec.blend_weights(15)["personal"] == 0
+    assert spec.blend_weights(16)["personal"] > 0
+    assert spec.blend_weights(61)["personal"] > .5
 
 
 def test_recency_half_life_exact():
@@ -125,6 +126,7 @@ def test_hidden_postflop_labels_keep_mass_and_preflop_counts():
         pre = get_counts("10", "()", rank)["check"]
         post = get_counts("10", "()", label)
         assert math.isclose(pre, post["check"])
-        assert math.isclose(pre, post["fold"])
-    mass = sum(get_counts("10", "()", label)["fold"] for label in ["weak", "nuts", "strong"])
+        # Facing a bet adds two backoff levels in v4.
+        assert math.isclose(pre, get_counts("12", "()", label)["fold"])
+    mass = sum(get_counts("12", "()", label)["fold"] for label in ["weak", "nuts", "strong"])
     assert math.isclose(mass, spec.NON_SHOWDOWN_WEIGHT)

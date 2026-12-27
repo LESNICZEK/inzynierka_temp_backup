@@ -186,10 +186,10 @@ initially heads-up records:
 ```
 
 The command prints the actual generated destination. By default its version is
-`foundation-v2-` plus the first 12 characters of the source log's SHA-256 hash:
+`foundation-v4-` plus the first 12 characters of the source log's SHA-256 hash:
 
 ```text
-PREDICTORS_MEMORY/_foundations/foundation-v2-<source-hash-prefix>/
+PREDICTORS_MEMORY/_foundations/foundation-v4-<source-hash-prefix>/
 ├── model.json.gz
 ├── metrics.json
 └── provenance.json
@@ -350,7 +350,7 @@ and genuine showdown cards only. Import 100 completed heads-up hands from a serv
 ```bash
 .venv/bin/python -m leduc observe-range --hands 100 \
   --log SIMULATIONS/run-99/games.jsonl --predictor audienceA \
-  --foundation PREDICTORS_MEMORY/_foundations/foundation-v2-SOURCE_HASH
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-v4-SOURCE_HASH
 ```
 
 Every watched hand creates two target-specific records: one for each player. Thus 100 games
@@ -365,7 +365,7 @@ Predictor A uses its persistent spectator memory:
 .venv/bin/python -m leduc evaluate-range --hands 60 --seed 101 --log-every 10 \
   --target-bot heuristic --observer-bot tree:DominikOctober \
   --target-name Heuristic --observer-name TreeDominik \
-  --foundation PREDICTORS_MEMORY/_foundations/foundation-v2-SOURCE_HASH \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-v4-SOURCE_HASH \
   --predictor audienceA --output-dir SIMULATIONS/audienceA-eval-101
 ```
 
@@ -375,7 +375,7 @@ Predictor B omits `--predictor` and therefore starts fresh:
 .venv/bin/python -m leduc evaluate-range --hands 60 --seed 101 --log-every 10 \
   --target-bot heuristic --observer-bot tree:DominikOctober \
   --target-name Heuristic --observer-name TreeDominik \
-  --foundation PREDICTORS_MEMORY/_foundations/foundation-v2-SOURCE_HASH \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-v4-SOURCE_HASH \
   --output-dir SIMULATIONS/freshB-eval-101
 ```
 
@@ -397,7 +397,7 @@ Run a fresh sequential experiment where TreeDominik observes 200 hands against H
 .venv/bin/python -m leduc evaluate-range --hands 200 --seed 42 --log-every 10 \
   --target-bot heuristic --observer-bot tree:DominikOctober \
   --target-name Heuristic --observer-name TreeDominik \
-  --foundation PREDICTORS_MEMORY/_foundations/foundation-v2-SOURCE_HASH
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-v4-SOURCE_HASH
 ```
 
 All four target/observer strategy and nickname arguments are required. `--target-bot` and
@@ -433,8 +433,8 @@ baseline errors and mean gains to make this distinction explicit.
 
 Console logs show the archetype and population/archetype/personal weights actually used
 for that hand. Archetype selection can begin with the first imported hand; it does not wait
-for five hands. At 20 approved hands the weights are 14.3% population, 57.1% archetype,
-and 28.6% personal. Selection compares public-action NLL, not revealed-card accuracy.
+for five hands. At 20 approved hands the weights are 30% population, 60% archetype,
+and 10% personal. The personal weight reaches 50% at 60 hands. Selection compares public-action NLL, not revealed-card accuracy.
 
 The output also contains `predictions.csv`, `summary.json`, `config.json`, audit
 `games.jsonl`, and isolated observer memory under `PREDICTORS_MEMORY/evaluation/`.
@@ -445,7 +445,7 @@ To build upon an existing on-disk predictor instead, provide its ID and a new se
 .venv/bin/python -m leduc evaluate-range --hands 60 --seed 43 --log-every 10 \
   --target-bot heuristic --observer-bot tree:DominikOctober \
   --target-name 'Bot 2 (Heuristic)' --observer-name TreeDominik \
-  --foundation PREDICTORS_MEMORY/_foundations/foundation-v2-SOURCE_HASH \
+  --foundation PREDICTORS_MEMORY/_foundations/foundation-v4-SOURCE_HASH \
   --predictor predictor1 --output-dir SIMULATIONS/range-eval-predictor1-43
 ```
 
@@ -498,18 +498,30 @@ bucket and the two-pot bot limit. Short stacks can still go all-in. A
 heads-up all-in allows only fold and call. The actual all-in flag remains
 in history and in the statistical model even when the GUI groups sizes.
 
-### Use the trained strength models
+### Play ALMM with separate v4 memories
 
-Run these commands from the project root to play against the current tree
-with a predictor trained on 500 simulated hands.
+Run from the project root. ALMM learns from completed hands. Dominik’s
+memory only changes on explicit imports. Look under History for saved trees.
+Search time in the feed, History and ALMM decisions measures one actual
+search in seconds, excluding replay, GUI updates and disk writes. Older
+hands without timing still open. Simulations also save each measurement
+in the action event as search_ns and search_seconds.
 
 ```bash
-F=PREDICTORS_MEMORY/_foundations/foundation-v2-2e0d403bf97c
-.venv/bin/python -B -m leduc gui --foundation "$F" --predictor strength500 --bots tree:DominikOctober --bot-names DominikTree
+F=PREDICTORS_MEMORY/_foundations/foundation-v4-october-calibrated
+.venv/bin/python -B -m leduc gui --foundation "$F" --nickname Dominik --predictor Dominik --bots almm --bot-names ALMM --almm-predictor ALMM
 ```
 
-The v2 foundation also has a replay of `predictor1_online` called
-`predictor1_online_strength`. Existing v1 artifacts remain readable.
+### Rebuild the October population model
+
+Keep the four simulation logs listed below and the original games.jsonl.
+The October counts and synthetic calibration are stored separately.
+Use a fresh version name each time. The complete procedure, data sources
+and queen-hand regression are in [architecture.md](AGENTS/DOCUMENTATION/architecture.md#october-2026-foundation-and-reproducible-calibration).
+
+```bash
+.venv/bin/python -B -m leduc train-foundation --log games.jsonl --month 2026-10 --version october-rebuild-01 --calibration-log SIMULATIONS/october-cal-DominikOctober-91262/games.jsonl --calibration-log SIMULATIONS/october-cal-HeuristicBot-91262/games.jsonl --calibration-log SIMULATIONS/october-short-stack.jsonl --calibration-log SIMULATIONS/october-open-bets.jsonl
+```
 
 ### Rebuild in fresh directories
 
@@ -538,25 +550,25 @@ and leaves saved predictors and game logs untouched.
 **1. DominikTree, population only**
 
 ```bash
-.venv/bin/python -B -m leduc evaluate-actions --tree DominikOctober --foundation PREDICTORS_MEMORY/_foundations/foundation-v2-2e0d403bf97c --target DominikTree --train-hands 0 --hands 500 --seed 42
+.venv/bin/python -B -m leduc evaluate-actions --tree DominikOctober --foundation PREDICTORS_MEMORY/_foundations/foundation-v4-october-calibrated --target DominikTree --train-hands 0 --hands 500 --seed 42
 ```
 
 **2. HeuristicBot, population only**
 
 ```bash
-.venv/bin/python -B -m leduc evaluate-actions --tree DominikOctober --foundation PREDICTORS_MEMORY/_foundations/foundation-v2-2e0d403bf97c --target HeuristicBot --train-hands 0 --hands 500 --seed 42
+.venv/bin/python -B -m leduc evaluate-actions --tree DominikOctober --foundation PREDICTORS_MEMORY/_foundations/foundation-v4-october-calibrated --target HeuristicBot --train-hands 0 --hands 500 --seed 42
 ```
 
 **3. DominikTree, after 500 training hands**
 
 ```bash
-.venv/bin/python -B -m leduc evaluate-actions --tree DominikOctober --foundation PREDICTORS_MEMORY/_foundations/foundation-v2-2e0d403bf97c --target DominikTree --train-hands 500 --hands 500 --seed 42
+.venv/bin/python -B -m leduc evaluate-actions --tree DominikOctober --foundation PREDICTORS_MEMORY/_foundations/foundation-v4-october-calibrated --target DominikTree --train-hands 500 --hands 500 --seed 42
 ```
 
 **4. HeuristicBot, after 500 training hands**
 
 ```bash
-.venv/bin/python -B -m leduc evaluate-actions --tree DominikOctober --foundation PREDICTORS_MEMORY/_foundations/foundation-v2-2e0d403bf97c --target HeuristicBot --train-hands 500 --hands 500 --seed 42
+.venv/bin/python -B -m leduc evaluate-actions --tree DominikOctober --foundation PREDICTORS_MEMORY/_foundations/foundation-v4-october-calibrated --target HeuristicBot --train-hands 500 --hands 500 --seed 42
 ```
 
 Keep the seed fixed to compare identical test hands. Training uses seed + 1.
@@ -582,22 +594,14 @@ Strong and weak are the higher and lower unpaired ranks on that board.
 Facing all-in overlaps these groups. The fold denominator includes only
 decisions with a legal fold. No facing sample means no fold estimate.
 
-### Compare Bayesian versions on identical decisions
+### Compare ALMM versions on identical deals
 
-Use one command per target, training count, seed and foundation. Both
-foundations below use the same source hash (first 807 lines of the current
-log). The current tree uses the current pot-based sizing in both runs. Changing
-the tree would also change the actions and the number of predictions.
-
-```bash
-OLD=PREDICTORS_MEMORY/_foundations/foundation-4ace41bc5518
-NEW=PREDICTORS_MEMORY/_foundations/foundation-v2-4ace41bc5518
-.venv/bin/python -B -m leduc evaluate-actions --tree DominikOctober --foundation "$OLD" --target DominikTree --train-hands 500 --hands 500 --seed 42
-.venv/bin/python -B -m leduc evaluate-actions --tree DominikOctober --foundation "$NEW" --target DominikTree --train-hands 500 --hands 500 --seed 42
-```
-
-Repeat with `--target HeuristicBot`, `--train-hands 0` and seeds 142, 242
-and 342 to compare both foundations on the current tree. Training seeds are 43, 143, 243 and 343.
+See the two ALMM commands in `cheatsheet.txt`. Existing runs in
+`SIMULATIONS/almm-<name>-73129` and `SIMULATIONS/almm-v3-<name>-73129`
+use 6,000 calibration hands per opponent and 1,000 paired test spots.
+Compare `policies.ALMM.mean_net_chips` in results.json. Old v2 counts
+cannot resolve the 200% split. Use a new v4 foundation and replay approved
+observations under a fresh predictor ID when migrating.
 
 ## 12. Practical checklist
 

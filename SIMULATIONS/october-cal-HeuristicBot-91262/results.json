@@ -1,0 +1,75 @@
+{
+  "status": "completed",
+  "base_spots": 500,
+  "rotations": 2,
+  "completed_hands": 1000,
+  "failed_hands": 0,
+  "policies": {
+    "ALMM": {
+      "hands": 1000,
+      "net_chips": 1136,
+      "fold_wins": 603,
+      "showdowns": 219,
+      "split_pots": 45,
+      "all_ins": 34,
+      "actions": {
+        "preflop": {
+          "bet": 682,
+          "raise": 117,
+          "call": 190,
+          "check": 144
+        },
+        "postflop": {
+          "bet": 167,
+          "fold": 178,
+          "check": 196,
+          "call": 29,
+          "raise": 75
+        }
+      },
+      "mean_net_chips": 1.136,
+      "net_chips_95_ci_by_spot": [
+        0.545,
+        1.732
+      ]
+    },
+    "HeuristicBot": {
+      "hands": 1000,
+      "net_chips": -1136,
+      "fold_wins": 178,
+      "showdowns": 219,
+      "split_pots": 45,
+      "all_ins": 28,
+      "actions": {
+        "preflop": {
+          "raise": 112,
+          "call": 211,
+          "bet": 195,
+          "check": 412,
+          "fold": 476
+        },
+        "postflop": {
+          "fold": 127,
+          "bet": 259,
+          "check": 191,
+          "call": 92,
+          "raise": 23
+        }
+      },
+      "mean_net_chips": -1.136,
+      "net_chips_95_ci_by_spot": [
+        -1.727,
+        -0.508
+      ]
+    }
+  },
+  "paired_comparison": {
+    "policy": "ALMM",
+    "opponent": "HeuristicBot",
+    "mean_net_difference": 2.272,
+    "difference_95_ci_by_spot": [
+      1.108,
+      3.44
+    ]
+  }
+}

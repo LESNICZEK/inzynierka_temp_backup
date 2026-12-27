@@ -151,3 +151,97 @@ def test_legacy_foundation_retains_rank_backoff():
     same_rank = dict(spot, board_rank="Q")
     assert model.action_probability("Q", same_rank, "fold", ["fold", "call"]) > 0.9
     assert not model.rank_counts("10", "()", "weak")
+
+
+def test_overbet_counts_learn_separately_and_only_mask_illegal_sizes():
+    from leduc.range.contexts import legal_sizes
+    spot = dict(context(), pot=10, current_bet=0, min_raise_to=2, max_raise_to=40)
+    model = CountModel()
+    model.add(spot, "Q", "bet", spec.range_size(1.9, False), weight=100)
+    model.add(spot, "K", "bet", spec.range_size(2.0, False), weight=100)
+    for rank, preferred in [("Q", "very_big"), ("K", "extreme")]:
+        sizes = model.size_distribution(rank, spot, "bet", legal_sizes(spot))
+        assert max(sizes, key=sizes.get) == preferred + "|false"
+        assert math.isclose(sum(sizes.values()), 1)
+    restricted = legal_sizes(dict(spot, max_raise_to=20))
+    assert "extreme|true" in restricted and "extreme|false" not in restricted
+
+
+def test_sparse_final_call_and_shove_smoothing_yield_to_local_evidence():
+    legal = ["call", "fold"]
+    spot = dict(context("postflop"), board_rank="J", facing="yes",
+                can_raise=False, price_factor=.03, call_to_pot_bucket="(0,.25]")
+    model = CountModel()
+    assert model.action_probability("K", spot, "fold", legal) < .02
+    model.add(spot, "K", "fold", weight=200)
+    assert model.action_probability("K", spot, "fold", legal) > .9
+    sizes = ["big|false", "big|true", "medium|false"]
+    spot = dict(context(), facing="yes", shove_factor=.7)
+    broader = dict(spot, raise_count="3+", position="last")
+    model.add(broader, "K", "raise", "big|false", 50)
+    raw = model.size_distribution("K", dict(spot, shove_factor=0), "raise", sizes)
+    smoothed = model.size_distribution("K", spot, "raise", sizes)
+    assert smoothed["big|true"] > raw["big|true"]
+    assert smoothed["medium|false"] == raw["medium|false"]
+    assert math.isclose(sum(smoothed.values()), 1)
+    model.add(spot, "K", "raise", "big|false", 200)
+    assert model.size_distribution("K", spot, "raise", sizes)["big|true"] < .02
+
+
+def priced_context(bet, stack=100):
+    from leduc.game import Game
+    from leduc.observations import decision_view
+    from leduc.range.contexts import build_context
+    game = Game([100, stack], dealer=1, hole_cards=["Qs", "Kh"], board="Jh")
+    game.apply({"action": "raise", "target": 10})
+    game.apply({"action": "check_call"})
+    game.apply({"action": "raise", "target": bet})
+    return build_context(decision_view(game), 1, 0)
+
+
+def test_pot_odds_bands_and_broader_price_backoff():
+    cheap, nearby, costly = (priced_context(bet) for bet in (4, 5, 11))
+    assert cheap["can_raise"]
+    assert cheap["call_price"] == 4 / 30
+    assert [c["pot_odds"] for c in (cheap, nearby, costly)] == [15, 20, 25]
+    assert [c["price_band"] for c in (cheap, nearby, costly)] == [20, 20, 30]
+    keys = context_keys(cheap)
+    assert keys[7] != context_keys(nearby)[7]
+    assert keys[8] == context_keys(nearby)[8]
+    assert keys[9] != context_keys(costly)[9]
+    assert keys[10] == context_keys(costly)[10]
+    # Facing an overbet with only four chips left, the excess is refunded.
+    short = priced_context(45, 15)
+    assert short["call_price"] == cheap["call_price"]
+    assert short["pot_odds"] == cheap["pot_odds"]
+    assert not short["can_raise"]
+
+
+def test_sparse_open_folds_use_price_and_learn_local_exceptions():
+    legal = ["fold", "call", "raise"]
+    cheap, expensive = priced_context(4), priced_context(33)
+    model = CountModel()
+    small = model.action_distribution("K", cheap, legal)
+    big = model.action_distribution("K", expensive, legal)
+    assert small["fold"] < big["fold"]
+    assert math.isclose(sum(small.values()), 1)
+    assert math.isclose(small["raise"], small["call"])
+    model.add(cheap, "K", "fold", weight=200)
+    assert model.action_probability("K", cheap, "fold", legal) > .9
+    model.add(expensive, "K", "call", weight=200)
+    assert model.action_probability("K", expensive, "fold", legal) < .1
+
+
+def test_open_calibration_separates_price_and_raising_rights():
+    from leduc.range.contexts import calibration_key
+    cheap = priced_context(4)
+    key = calibration_key(cheap, "K", False)
+    assert key != calibration_key(priced_context(5), "K", False)
+    assert key != calibration_key(priced_context(45, 15), "K", False)
+    legal = ["fold", "call", "raise"]
+    model = CountModel(calibration={key: [0, 100]})
+    assert model.action_probability("K", cheap, "fold", legal) < .03
+    assert model.action_probability("K", priced_context(5), "fold", legal) > .1
+    old = CountModel(v3=True)
+    assert old.action_distribution("K", cheap, legal) == old.action_distribution(
+        "K", priced_context(5), legal)

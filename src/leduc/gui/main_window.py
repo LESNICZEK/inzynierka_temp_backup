@@ -1,5 +1,5 @@
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import (QAbstractItemView, QGridLayout, QHBoxLayout,
+from PyQt6.QtWidgets import (QAbstractItemView, QCheckBox, QGridLayout, QHBoxLayout,
                              QHeaderView, QLabel, QMainWindow, QPushButton,
                              QProgressBar, QSpinBox, QSplitter, QTableWidget,
                              QTableWidgetItem, QTextEdit, QVBoxLayout, QWidget)
@@ -43,7 +43,17 @@ class MainWindow(QMainWindow):
         left_layout.addWidget(self.action_feed)
         self.range_bars = {}
         self.range_labels = {}
-        range_panel = QVBoxLayout()
+        sidebar = QVBoxLayout()
+        self.hide_predictions = QCheckBox("Hide opponent predictions")
+        self.hide_predictions.setVisible(bool(controller.foundation and len(controller.players) == 2))
+        sidebar.addWidget(self.hide_predictions)
+        self.predictions = QWidget()
+        range_panel = QVBoxLayout(self.predictions)
+        range_panel.setContentsMargins(0, 0, 0, 0)
+        sidebar.addWidget(self.predictions, 1)
+        size = self.predictions.sizePolicy()
+        size.setRetainSizeWhenHidden(True)
+        self.predictions.setSizePolicy(size)
         self.expert_panel = QWidget()
         expert_grid = QGridLayout(self.expert_panel)
         for column, text in enumerate(["Expert", "Weight", "J", "Q", "K"]):
@@ -114,12 +124,12 @@ class MainWindow(QMainWindow):
         controls.addWidget(self.min_button, 1, 1)
         controls.addWidget(self.pot_button, 1, 2)
         controls.addWidget(self.all_in_button, 1, 3)
-        range_panel.addLayout(controls)
-        range_panel.addWidget(self.restart_button)
-        range_panel.addWidget(self.add_button)
-        range_panel.addWidget(self.status)
+        sidebar.addLayout(controls)
+        sidebar.addWidget(self.restart_button)
+        sidebar.addWidget(self.add_button)
+        sidebar.addWidget(self.status)
         right = QWidget()
-        right.setLayout(range_panel)
+        right.setLayout(sidebar)
         splitter = QSplitter()
         splitter.addWidget(left)
         splitter.addWidget(right)
@@ -131,6 +141,9 @@ class MainWindow(QMainWindow):
         self.minimum = 0
         self.maximum = 0
         self.forecast = ForecastPanel(self)
+        self.hide_predictions.toggled.connect(self.predictions.setHidden)
+        self.hide_predictions.toggled.connect(self.forecast.hide)
+        self.hide_predictions.setChecked("almm" in controller.bot_kinds)
         self.set_controls(False)
         controller.state_changed.connect(self.update_state)
         controller.hand_finished.connect(self.finished)
