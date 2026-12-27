@@ -1,0 +1,17 @@
+Leduc research · Rust workspace
+Read AGENTS/rules.md and AGENTS/DOCUMENTATION/architecture.md first. Run make test in rust_version. Use make linux or make windows to build the single Tauri application. TUTORIAL.md has the native and cross-build instructions and every command. See AGENTS/DOCUMENTATION/comparison.md for the December migration checks.
+
+Primary scientific reference
+/home/lesnik/coding/URZ/inzynierka_research/zrodla_naukowe/applsci-12-12766-v2.pdf
+Gomolka, Dudek-Dyduch and Zeslawska, Generalization of ALMM Based Learning Method for Planning and Scheduling, Applied Sciences 12 (2022), 12766. https://doi.org/10.3390/app122412766
+Original scheduling implementation
+/home/lesnik/coding/URZ/inzynierka_research/ParMachMatlab/PM_ALMM.m
+Inspect F_Fix_Initial_State, F_Gener_U_Possibl, F_Next_State, F_Next_Xstate, F_Next_Time, F_Is_Goal_State, F_Is_Non_Admissible_State, F_Generate_Traject and F_Compute_Traject. These references are for research. Execution needs neither MATLAB nor Python.
+
+Decision objective
+Each real decision starts at t=0. The state contains public game data, our card and a joint distribution over expert identity and opposing rank. Advance one step per move or board observation. Reject illegal transitions. Every completed hand is a goal. Maximize expected final stack, selecting one action for every observable state. Only probability-weighted successors can depend on an unknown card. Folding costs zero further chips. Unmatched bets return to their owner. Keep approximation choices separate from optimistic upper-bound pruning.
+
+Current data
+The default V4 October foundation lives in PREDICTORS_MEMORY/_foundations/foundation-v4-october-calibrated. DominikOctober is the exported imitation policy. ALMM started the migration with 67 approved hands against Dominik. Read current observer logs for current counts. The human memory is separate and manual. Use fresh names in simulations. tests/approved.jsonl fixes the original 67-hand prefix for regression checks.
+
+DOCUMENTATION/archive preserves earlier project notes, including historical hand IDs, old benchmarks and the former workflow. Treat old paths, old commands and historical memory sizes in those files as snapshots.

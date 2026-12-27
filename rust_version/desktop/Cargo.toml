@@ -1,0 +1,16 @@
+[package]
+name = "leduc-desktop"
+version = "0.1.0"
+edition = "2024"
+default-run = "leduc"
+[[bin]]
+name = "leduc"
+path = "src/main.rs"
+[build-dependencies]
+tauri-build = "2"
+[dependencies]
+tauri = "2"
+leduc = { path = ".." }
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

@@ -1,0 +1,9 @@
+Strategy: Dominik
+Decisions: 321
+Features: compact (59)
+Evaluation: untouched_test
+Action accuracy: 0.6765
+Action log loss: 0.7334
+Sizing accuracy: 0.7000
+Sizing pot-ratio MAE: 0.6139
+Joint action+size accuracy: 0.6176

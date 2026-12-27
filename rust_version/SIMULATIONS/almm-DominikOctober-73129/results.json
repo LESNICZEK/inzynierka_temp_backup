@@ -1,0 +1,74 @@
+{
+  "status": "completed",
+  "base_spots": 1000,
+  "rotations": 2,
+  "completed_hands": 2000,
+  "failed_hands": 0,
+  "policies": {
+    "ALMM": {
+      "hands": 2000,
+      "net_chips": 18268,
+      "fold_wins": 174,
+      "showdowns": 1370,
+      "split_pots": 408,
+      "all_ins": 1024,
+      "actions": {
+        "preflop": {
+          "bet": 909,
+          "check": 771,
+          "call": 964,
+          "raise": 157
+        },
+        "postflop": {
+          "check": 603,
+          "raise": 125,
+          "bet": 205,
+          "fold": 456,
+          "call": 21
+        }
+      },
+      "mean_net_chips": 9.134,
+      "net_chips_95_ci_by_spot": [
+        8.3515,
+        9.92
+      ]
+    },
+    "DominikOctober": {
+      "hands": 2000,
+      "net_chips": -18268,
+      "fold_wins": 456,
+      "showdowns": 1370,
+      "split_pots": 408,
+      "all_ins": 517,
+      "actions": {
+        "preflop": {
+          "check": 680,
+          "fold": 55,
+          "bet": 1000,
+          "call": 890,
+          "raise": 121
+        },
+        "postflop": {
+          "check": 432,
+          "bet": 602,
+          "call": 211,
+          "fold": 119
+        }
+      },
+      "mean_net_chips": -9.134,
+      "net_chips_95_ci_by_spot": [
+        -10.001,
+        -8.2845
+      ]
+    }
+  },
+  "paired_comparison": {
+    "policy": "ALMM",
+    "opponent": "DominikOctober",
+    "mean_net_difference": 18.268,
+    "difference_95_ci_by_spot": [
+      16.501,
+      19.953
+    ]
+  }
+}

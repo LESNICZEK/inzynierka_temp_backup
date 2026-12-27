@@ -1,0 +1,27 @@
+{
+  "hands": 500,
+  "starting_target_hands": 0,
+  "predictor": "dominik500",
+  "mean_error": 0.43070713259042515,
+  "baseline_mean_error": 0.6212000000000001,
+  "first_20_mean_error": 0.5455913329987024,
+  "last_20_mean_error": 0.5313405514216407,
+  "first_20_baseline_mean_error": 0.5900000000000001,
+  "last_20_baseline_mean_error": 0.6475,
+  "first_20_mean_gain": 0.04440866700129757,
+  "last_20_mean_gain": 0.11615944857835922,
+  "showdown_hands": 208,
+  "postflop_hands": 316,
+  "archetype_counts": {
+    "none": 1,
+    "Dominik": 499
+  },
+  "next_target_hands": 500,
+  "next_hand_archetype": "Dominik",
+  "next_hand_weights": {
+    "population": 0.0004806305873305827,
+    "archetype": 0.048063058733057745,
+    "personal": 0.9514563106796117
+  },
+  "metric": "0 = exact rank; 1 = no probability assigned to actual rank"
+}

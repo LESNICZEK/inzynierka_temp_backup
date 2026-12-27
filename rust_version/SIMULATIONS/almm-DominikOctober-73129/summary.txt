@@ -1,0 +1,4 @@
+Seed: 73129
+Hands: 2000
+ALMM: 18268 chips, 9.134/hand
+DominikOctober: -18268 chips, -9.134/hand

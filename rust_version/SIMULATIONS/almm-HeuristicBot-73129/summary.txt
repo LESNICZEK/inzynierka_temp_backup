@@ -1,0 +1,4 @@
+Seed: 73129
+Hands: 2000
+ALMM: 3321 chips, 1.661/hand
+HeuristicBot: -3321 chips, -1.661/hand

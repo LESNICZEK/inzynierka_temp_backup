@@ -1,0 +1,66 @@
+{
+  "sources": {
+    "69672da81ed9d2a05908462664d1588905ad06697f35c78bc4f9c04e5a6dc505": {
+      "path": "SIMULATIONS/october-cal-DominikOctober-91262/games.jsonl",
+      "hands": 1000
+    },
+    "138d932fc601c65e39e15bdda0c5c5323a39fd0a62cd4b1e70d23087a883facb": {
+      "path": "SIMULATIONS/october-cal-HeuristicBot-91262/games.jsonl",
+      "hands": 1000
+    },
+    "5eb7d39cffa8791ec4e6f4801701a77861b56388c5a01093a7ca74abff2be504": {
+      "path": "SIMULATIONS/october-short-stack.jsonl",
+      "hands": 1200
+    }
+  },
+  "counts": {
+    "fold:postflop:strong:10-20": [
+      19,
+      95
+    ],
+    "fold:postflop:weak:10-20": [
+      114,
+      115
+    ],
+    "shove:postflop:strong": [
+      11,
+      11
+    ],
+    "fold:postflop:nuts:10-20": [
+      0,
+      49
+    ],
+    "shove:preflop:K": [
+      9,
+      10
+    ],
+    "shove:postflop:nuts": [
+      5,
+      5
+    ],
+    "fold:postflop:weak:5-10": [
+      5,
+      54
+    ],
+    "fold:postflop:nuts:5-10": [
+      0,
+      25
+    ],
+    "fold:postflop:strong:0-5": [
+      18,
+      86
+    ],
+    "fold:postflop:weak:0-5": [
+      2,
+      100
+    ],
+    "fold:postflop:strong:5-10": [
+      4,
+      42
+    ],
+    "fold:postflop:nuts:0-5": [
+      0,
+      41
+    ]
+  }
+}

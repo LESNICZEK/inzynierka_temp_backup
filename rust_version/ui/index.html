@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leduc · Research table</title><link rel="stylesheet" href="style.css">
+<header><strong>♠ &nbsp; Leduc</strong><span id="match"></span><i></i><button id="history">History</button><button id="memory">Predictor memory</button><button id="restart">Restart</button></header>
+<main><section><div id="felt"></div>
+<div class="bar"><b id="status">Dealing…</b><i></i><button id="add">Add to predictor</button><button id="next" class="primary">New hand</button></div>
+<div class="bar" id="controls"><button id="fold">Fold</button><button id="call" class="primary">Check</button><i></i><button id="min">Min</button><button id="pot">Pot</button><button id="all">All-in</button><input id="amount" type="number" aria-label="Raise target"><button id="raise">Raise to</button></div>
+<h3>Hand activity</h3><div id="feed"></div></section>
+<section><div class="bar"><h3>Opponent range</h3><i></i><label><input id="hide" type="checkbox"> Hide predictions</label></div><div id="pred"></div></section></main>
+<dialog id="log"><div class="bar"><h2>Hand history</h2><i></i><button data-close>Close</button></div>
+<div class="split"><aside><input id="query" placeholder="Game ID or nickname"><label>Minimum pot <input id="minimum" type="number" value="0" min="0"></label><div id="hands"></div></aside>
+<section><div class="bar"><button id="back">← Hand</button><button id="forward">Hand →</button><i></i><button id="import">Add to predictor</button><button id="analyse" class="primary">ALMM decisions</button></div><div id="replayState"></div><div id="replay"></div>
+<div class="bar"><button id="prev">← Action</button><input id="step" type="range" min="0"><button id="advance">Action →</button><button id="auto">Autoplay</button></div></section></div></dialog>
+<dialog id="explorer"><div class="bar"><h2>Decision explorer</h2><select id="pick" aria-label="Decision"></select><i></i><button id="parent">Parent</button><button id="root">Root</button><button data-close>Close</button></div>
+<div id="summary"></div><div id="timeline"></div><div id="grid"><table><thead><tr><th>Actor / move</th><th>Next</th><th>Chance</th><th>EV root</th><th>EV step</th><th>Pot</th><th>J</th><th>Q</th><th>K</th><th>Below</th></tr></thead><tbody id="branches"></tbody></table></div><div id="detail"></div>
+<small>★ Best move　 ● Played prefix　 ≤ Pruned upper bound　 Chance after filtering　 EV in chips from root / parent stack　 Below = descendants</small></dialog>
+<dialog id="stats"><div class="bar"><h2>Predictor memory</h2><i></i><button data-close>Close</button></div><select id="entry" aria-label="Observer record"></select><pre></pre></dialog>
+<div id="notice" role="alert" hidden></div><script src="explorer.js"></script><script src="app.js"></script></html>

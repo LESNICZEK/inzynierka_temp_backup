@@ -1,0 +1,16 @@
+Test and build Linux and Windows from the source root
+make bundles
+Build Linux only
+make linux
+Build Windows x64 from Linux
+make windows
+Play the personalized ALMM from inside the extracted Linux directory
+./leduc gui --nickname Dominik --predictor Dominik --bots almm --bot-names ALMM --almm-predictor ALMM
+Play a three-seat table
+./leduc gui --players 3 --bots heuristic,heuristic --bot-names Kuba,Ola
+Run a paired ALMM simulation with a fresh run ID
+./leduc simulate --players 2 --bots almm,tree:DominikOctober --names ALMM,Tree --spots 100 --seed 73129 --run-id paired01
+Evaluate prediction accuracy
+./leduc evaluate-actions --target DominikTree --train-hands 50 --hands 100
+Replay approved observations into a fresh memory
+./leduc replay-range --source ALMM --predictor Replay01
